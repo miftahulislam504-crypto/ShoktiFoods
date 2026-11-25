@@ -1,0 +1,55 @@
+{
+  "color": {
+    "primary": "#1F5A3D",
+    "primaryDark": "#174630",
+    "accent": "#B84E27",
+    "page": "#F2EFE7",
+    "card": "#FFFFFF",
+    "softGreen": "#E5EDE3",
+    "paleSage": "#ECE8DD",
+    "heading": "#1C231F",
+    "body": "#5B645E",
+    "mutedText": "#5F6963",
+    "fieldBorder": "#87938A",
+    "border": "#DDD8CB",
+    "error": "#B3261E"
+  },
+  "font": {
+    "bn": "Hind Siliguri",
+    "en": "Inter",
+    "fallback": "system-ui, sans-serif"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": {
+    "control": 10,
+    "card": 12
+  },
+  "breakpoints": {
+    "sm": 640,
+    "md": 768,
+    "lg": 1024,
+    "xl": 1280
+  },
+  "container": {
+    "max": 1200,
+    "padX": {
+      "mobile": 20,
+      "desktop": 32
+    }
+  },
+  "touchTarget": 44,
+  "motion": {
+    "fastMs": 150,
+    "baseMs": 200,
+    "respectReducedMotion": true
+  }
+}
