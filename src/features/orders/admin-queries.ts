@@ -18,23 +18,24 @@ export interface AdminOrderRow {
   paymentStatus: PaymentStatus | null;
 }
 
-/** Applies the screen's filters to an orders query. Search text was cleaned by cleanSearch. */
-interface Filterable<Q> {
-  eq(column: string, value: string): Q;
-  gte(column: string, value: string): Q;
-  lt(column: string, value: string): Q;
-  or(filters: string): Q;
+/** The few filter methods used below. Not generic on purpose: Supabase's query builder types are so deep that a recursive constraint makes TypeScript give up. */
+interface Filterable {
+  eq(column: string, value: string): Filterable;
+  gte(column: string, value: string): Filterable;
+  lt(column: string, value: string): Filterable;
+  or(filters: string): Filterable;
 }
 
-export function applyFilters<Q extends Filterable<Q>>(query: Q, f: OrderFilters): Q {
-  let q = query;
+/** Applies the screen's filters to an orders query. Search text was cleaned by cleanSearch. */
+export function applyFilters<Q>(query: Q, f: OrderFilters): Q {
+  let q = query as unknown as Filterable;
   if (f.status) q = q.eq("status", f.status);
   if (f.payment) q = q.eq("payments.status", f.payment);
   if (f.method) q = q.eq("payments.method", f.method);
   if (f.from) q = q.gte("created_at", dhakaDayStart(f.from));
   if (f.to) q = q.lt("created_at", dhakaDayStart(dayAfter(f.to)));
   if (f.q) q = q.or(`order_no.ilike.%${f.q}%,customer_name.ilike.%${f.q}%,customer_phone.ilike.%${f.q}%`);
-  return q;
+  return q as unknown as Q;
 }
 
 export const paymentJoin = (f: OrderFilters) => (f.payment || f.method ? "payments!inner" : "payments");
