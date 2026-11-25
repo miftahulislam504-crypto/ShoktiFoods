@@ -36,7 +36,6 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "5mb" } },
   images: {
     remotePatterns: storagePattern(),
-    dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
