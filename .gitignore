@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+.open-next/
+.wrangler/
+.dev.vars

@@ -1,0 +1,32 @@
+{
+  // Cloudflare Workers settings for ShoktiFoods (built with @opennextjs/cloudflare).
+  // Decisions are explained in docs/phase-8/01-launch.md. Do not change "main" or "assets".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shoktifoods",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "shoktifoods"
+    }
+  ],
+  // Image resizing: next/image asks Cloudflare Images for the right size and format.
+  // The first 5,000 unique transformations each month are free.
+  "images": {
+    "binding": "IMAGES"
+  },
+  // Free logs of every request and error (Cloudflare dashboard: Workers, shoktifoods, Logs).
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // Header and footer data is read from the database on every request, so an admin change shows at once.
+    "SHARED_CONTENT_CACHE": "off"
+  }
+}

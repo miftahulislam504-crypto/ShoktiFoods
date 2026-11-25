@@ -1,0 +1,54 @@
+import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { BottomNav } from "@/components/layout/BottomNav";
+import { FloatingContact } from "@/components/layout/FloatingContact";
+import { Footer } from "@/components/layout/Footer";
+import { TopBar } from "@/components/layout/TopBar";
+import { CART_COOKIE, cartCount, parseCart } from "@/features/cart/cookie";
+import { listPublishedCategories } from "@/features/catalog/categories";
+import { getBrandLogo } from "@/features/content/brand";
+import { listPublishedPages } from "@/features/content/pages";
+import { getAnnouncement, getContactInfo } from "@/features/content/settings";
+import { isLocale } from "@/i18n/locales";
+import { getCurrentUser } from "@/lib/auth/session";
+import { whatsappUrl } from "@/lib/contact";
+
+type Props = { children: ReactNode; params: Promise<{ locale: string }> };
+
+/** Storefront chrome: announcement strip, sticky header, page content, footer, the floating WhatsApp button and the phone bottom bar. Account pages and the admin panel have their own layouts. */
+export default async function StoreLayout({ children, params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
+
+  const t = await getTranslations("common");
+  const [logo, user, announcement, categories, pages, contact] = await Promise.all([
+    getBrandLogo(locale),
+    getCurrentUser(),
+    getAnnouncement(locale),
+    listPublishedCategories(locale),
+    listPublishedPages(locale),
+    getContactInfo(locale),
+  ]);
+
+  const count = cartCount(parseCart((await cookies()).get(CART_COOKIE)?.value));
+  const hasAbout = pages.some((p) => p.slug === "about");
+  const whatsapp = contact.whatsapp ? whatsappUrl(contact.whatsapp) : null;
+
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-control focus:bg-white focus:px-4 focus:py-2 focus:text-primary">
+        {t("skipToContent")}
+      </a>
+      {announcement ? <AnnouncementBar text={announcement} /> : null}
+      <TopBar logo={logo} signedIn={Boolean(user)} hasAbout={hasAbout} cartCount={count} />
+      <main id="main" className="min-h-[60vh]">{children}</main>
+      <Footer logo={logo} categories={categories} pages={pages.filter((p) => p.slug !== "about")} hasAbout={hasAbout} contact={contact} />
+      {whatsapp ? <FloatingContact href={whatsapp} /> : null}
+      <BottomNav signedIn={Boolean(user)} cartCount={count} />
+    </>
+  );
+}

@@ -1,0 +1,2 @@
+# Copy to .dev.vars for `npm run cf:preview` (Cloudflare runtime on your computer). Never commit .dev.vars.
+NEXTJS_ENV=development
