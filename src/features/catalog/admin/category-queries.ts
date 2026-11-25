@@ -22,11 +22,11 @@ function toCategory(row: Rec): AdminCategory | null {
 export async function listAdminCategories(): Promise<AdminCategory[]> {
   const { data, error } = await (await createClient()).from("categories").select(SELECT).order("sort_order").order("created_at");
   if (error) throw new Error(`Could not load categories: ${error.message}`);
-  return ((data ?? []) as Rec[]).flatMap((r) => toCategory(r) ?? []);
+  return ((data ?? []) as unknown as Rec[]).flatMap((r) => toCategory(r) ?? []);
 }
 
 export async function getAdminCategory(id: string): Promise<AdminCategory | null> {
   const { data, error } = await (await createClient()).from("categories").select(SELECT).eq("id", id).maybeSingle();
   if (error) throw new Error(`Could not load category: ${error.message}`);
-  return data ? toCategory(data as Rec) : null;
+  return data ? toCategory(data as unknown as Rec) : null;
 }

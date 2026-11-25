@@ -18,7 +18,7 @@ export async function exportOrders(f: OrderFilters): Promise<ExportOrder[]> {
     .range(0, EXPORT_LIMIT - 1);
   if (error) throw new Error(`Could not export orders: ${error.message}`);
 
-  return ((data ?? []) as Rec[]).map((o) => {
+  return ((data ?? []) as unknown as Rec[]).map((o) => {
     const payment = ((o.payments as Rec[] | undefined) ?? [])[0] ?? {};
     const items = ((o.items as Rec[] | undefined) ?? [])
       .map((i) => `${i.sku} ${i.product_name_en} ${i.variant_label_en} x${i.quantity}`)

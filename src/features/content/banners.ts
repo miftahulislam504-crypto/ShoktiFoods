@@ -35,7 +35,7 @@ export async function getBanner(placement: BannerPlacement, locale: Locale): Pro
     .order("sort_order")
     .limit(1)
     .maybeSingle();
-  const row = data as Row | null;
+  const row = data as unknown as Row | null;
   if (!row?.media) return null;
 
   const image = toMediaImage(row.media, getPublicEnv().NEXT_PUBLIC_SUPABASE_URL, locale);

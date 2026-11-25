@@ -33,7 +33,7 @@ export async function notifyOwnerOfOrder(orderNo: string): Promise<void> {
     const to = await recipient(db, mail.to);
     if (!to) return;
     const { data } = await db.from("orders").select(SELECT).eq("order_no", orderNo).maybeSingle();
-    const o = data as Rec | null;
+    const o = data as unknown as Rec | null;
     if (!o) return;
 
     const payment = ((o.payments as Rec[] | undefined) ?? [])[0] ?? {};

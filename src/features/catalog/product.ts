@@ -61,7 +61,7 @@ async function loadProductDetail(slug: string, locale: Locale): Promise<ProductD
   const supabase = await createClient();
   const { data, error } = await supabase.from("products").select(SELECT).eq("slug", slug).eq("status", "published").maybeSingle();
   if (error) throw new Error(`Could not load product: ${error.message}`);
-  const row = data as Row | null;
+  const row = data as unknown as Row | null;
   if (!row?.category || row.variants.length === 0) return null;
 
   const { data: stock, error: stockError } = await supabase

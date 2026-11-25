@@ -50,5 +50,5 @@ export async function getOrderView(orderNo: string, access: OrderAccess, locale:
       : createAdminClient().from("orders").select(ORDER_SELECT).eq("order_no", orderNo).eq("public_token", access.token);
   const { data, error } = await query.maybeSingle();
   if (error) throw new Error(`Could not load order: ${error.message}`);
-  return data ? toOrderView(data as Record<string, unknown>, locale) : null;
+  return data ? toOrderView(data as unknown as Record<string, unknown>, locale) : null;
 }

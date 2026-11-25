@@ -48,7 +48,7 @@ export async function listOrders(f: OrderFilters): Promise<{ rows: AdminOrderRow
     .range(from, from + ORDER_PAGE_SIZE - 1);
   if (error) throw new Error(`Could not load orders: ${error.message}`);
 
-  const rows = ((data ?? []) as Rec[]).flatMap((o) => {
+  const rows = ((data ?? []) as unknown as Rec[]).flatMap((o) => {
     if (!isOrderStatus(o.status)) return [];
     const payment = ((o.payments as Rec[] | undefined) ?? [])[0];
     return [{
@@ -86,7 +86,7 @@ export async function getAdminOrder(orderNo: string, locale: Locale): Promise<Ad
   const supabase = await createClient();
   const { data, error } = await supabase.from("orders").select(ADMIN_SELECT).eq("order_no", orderNo).maybeSingle();
   if (error) throw new Error(`Could not load order: ${error.message}`);
-  const row = data as Rec | null;
+  const row = data as unknown as Rec | null;
   const view = row ? toOrderView(row, locale) : null;
   if (!row || !view) return null;
 
