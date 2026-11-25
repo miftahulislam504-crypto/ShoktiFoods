@@ -73,7 +73,7 @@ async function loadCart(locale: Locale): Promise<CartView> {
   if (error) throw new Error(`Could not load cart: ${error.message}`);
 
   const inStock = new Map((stock ?? []).map((s: { variant_id: string; in_stock: boolean }) => [s.variant_id, s.in_stock]));
-  const byId = new Map(((rows ?? []) as Row[]).map((r) => [r.id, r]));
+  const byId = new Map(((rows ?? []) as unknown as Row[]).map((r) => [r.id, r]));
   const url = getPublicEnv().NEXT_PUBLIC_SUPABASE_URL;
 
   const lines: CartLine[] = [];
