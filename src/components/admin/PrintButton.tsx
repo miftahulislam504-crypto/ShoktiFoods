@@ -1,6 +1,6 @@
 "use client";
 
-import { smallButton } from "./ui";
+import { smallButton } from "./styles";
 
 export function PrintButton({ label }: { label: string }) {
   return <button type="button" onClick={() => window.print()} className={`${smallButton} print:hidden`}>{label}</button>;

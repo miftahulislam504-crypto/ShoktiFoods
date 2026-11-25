@@ -1,17 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { adminT } from "@/features/admin/lang";
+import { smallButton } from "./styles";
 
 // Small shared pieces of the admin screens. Plain server components.
-
-export const tableClass = "w-full min-w-[640px] text-left text-[15px]";
-export const thClass = "border-b border-line px-3 py-2 text-sm font-medium text-muted";
-export const tdClass = "border-b border-line px-3 py-2.5 align-top";
-export const linkClass = "font-medium text-primary underline-offset-2 hover:underline";
-export const smallButton =
-  "inline-flex min-h-9 items-center justify-center rounded-control border border-primary bg-white px-3 text-sm font-medium text-primary hover:bg-soft disabled:opacity-50";
-export const dangerButton =
-  "inline-flex min-h-9 items-center justify-center rounded-control border border-error bg-white px-3 text-sm font-medium text-error hover:bg-sage";
+// Client components must import class names from "./styles", not from this file.
+export { tableClass, thClass, tdClass, linkClass, smallButton, dangerButton } from "./styles";
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
