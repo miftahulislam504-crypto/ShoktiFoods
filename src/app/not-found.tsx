@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
@@ -10,13 +11,13 @@ export default function NotFound() {
         <main className="mx-auto max-w-md px-5 py-24 text-center">
           <h1 className="text-2xl font-semibold text-heading">Page not found</h1>
           <p className="mt-2" lang="bn">পাতাটি পাওয়া যায়নি</p>
-          <a href="/en" className="mt-6 inline-block text-primary underline">
+          <Link href="/en" className="mt-6 inline-block text-primary underline">
             English
-          </a>
+          </Link>
           <span className="mx-2 text-muted">|</span>
-          <a href="/bn" lang="bn" className="text-primary underline">
+          <Link href="/bn" lang="bn" className="text-primary underline">
             বাংলা
-          </a>
+          </Link>
         </main>
       </body>
     </html>

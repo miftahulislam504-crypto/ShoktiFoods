@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Field } from "@/components/ui/Field";
 import { SelectField } from "@/components/ui/FieldControls";
 import { adminT } from "@/features/admin/lang";
@@ -23,7 +24,7 @@ export async function OrderFilterForm({ filters }: { filters: OrderFilters }) {
       <Field name="to" type="date" label={t("to")} defaultValue={filters.to ?? ""} />
       <div className="flex items-end gap-2 sm:col-span-2">
         <button type="submit" className={`${smallButton} min-h-11 px-5`}>{t("apply")}</button>
-        <a href="/admin/orders" className={`${smallButton} min-h-11 px-5`}>{t("reset")}</a>
+        <Link href="/admin/orders" className={`${smallButton} min-h-11 px-5`}>{t("reset")}</Link>
       </div>
     </form>
   );
