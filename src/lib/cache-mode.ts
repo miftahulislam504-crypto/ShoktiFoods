@@ -4,7 +4,7 @@
 // the pages are rendered per request anyway, an admin change then shows at once, and no R2 bucket,
 // Durable Object queue or D1 tag table is needed. See docs/phase-8/01-launch.md.
 
-export function isSharedCacheEnabled(env: { SHARED_CONTENT_CACHE?: string | undefined }): boolean {
+export function isSharedCacheEnabled(env: Readonly<Record<string, string | undefined>>): boolean {
   const value = env.SHARED_CONTENT_CACHE?.trim().toLowerCase();
   return !(value === "off" || value === "0" || value === "false");
 }

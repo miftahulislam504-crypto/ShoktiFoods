@@ -19,7 +19,7 @@ test("breadcrumbs are numbered from 1", () => {
 
 test("single-variant product gives one Offer with BDT price and availability", () => {
   const ld = productLd({ ...base, variants: [{ sku: "H-500", label: "500 g", priceMinor: 45000, inStock: true }] });
-  assert.equal(ld.sku, "H-500");
+  assert.equal("sku" in ld ? ld.sku : undefined, "H-500");
   const offer = ld.offers as { price: string; priceCurrency: string; availability: string };
   assert.equal(offer.price, "450.00");
   assert.equal(offer.priceCurrency, "BDT");
