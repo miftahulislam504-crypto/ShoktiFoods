@@ -66,7 +66,7 @@ export default async function HomePage({ params }: Props) {
 
       {categories.length > 0 ? (
         <section aria-labelledby="categories-title" className="mx-auto max-w-[1200px] px-4 pt-7 lg:px-8 lg:pt-12">
-          <h2 id="categories-title" className="mb-5 text-center text-2xl font-bold leading-8 text-heading lg:text-3xl lg:leading-10">{t("categoriesTitle")}</h2>
+          <h2 id="categories-title" className="mb-6 text-center text-[22px] font-medium leading-8 tracking-tight text-heading lg:text-[28px] lg:leading-10">{t("categoriesTitle")}</h2>
           <CategoryScroller categories={categories} />
         </section>
       ) : null}

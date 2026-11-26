@@ -51,7 +51,7 @@ export function BannerSlider({ banners }: { banners: Banner[] }) {
       onPointerEnter={(e) => e.pointerType === "mouse" && hold()} onPointerLeave={(e) => e.pointerType === "mouse" && release()}
       onTouchStart={hold} onTouchEnd={release} onTouchCancel={release}
       onFocus={(e) => e.target.matches(":focus-visible") && hold()} onBlur={release}>
-      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl shadow-[0_4px_18px_rgba(28,35,31,0.12)]">
+      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-3xl shadow-[0_8px_26px_rgba(28,35,31,0.14)]">
         {banners.map(({ image, linkUrl }, i) => {
           const picture = (
             <Image src={image.src} alt={image.alt} fill priority={i === 0} sizes={SIZES} className="object-cover" />

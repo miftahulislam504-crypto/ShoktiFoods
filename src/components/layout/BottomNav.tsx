@@ -38,15 +38,15 @@ export function BottomNav({ cartCount }: { cartCount: number }) {
 
   return (
     <nav aria-label={t("common.bottomNav")} data-bottom-nav
-      className="fixed inset-x-0 bottom-0 z-30 bg-primary pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.12)] lg:hidden">
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
+      className="fixed inset-x-0 bottom-0 z-30 rounded-t-3xl bg-gradient-to-b from-primary to-primary-dark pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(23,70,48,0.28)] lg:hidden">
+      <ul className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-1">
         {items.map(({ href, label, Icon, sections, badge }) => {
           const active = href === "/" ? pathname === "/" : sections.some((s) => pathname === s || pathname.startsWith(`${s}/`));
           return (
             <li key={href}>
               <Link href={href} aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${
-                  active ? "bg-primary-dark font-semibold text-white" : "text-white/75 hover:text-white"
+                className={`mx-0.5 flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] transition duration-200 ease-out active:scale-95 ${
+                  active ? "bg-white/15 font-semibold text-white" : "text-white/70 hover:text-white"
                 }`}>
                 <span className="relative">
                   <Icon className="h-6 w-6" />

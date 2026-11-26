@@ -28,13 +28,13 @@ export function ProductCard({ product, priority = false }: Props) {
     <article className="relative h-full">
       <Link
         href={`/products/${product.slug}`}
-        className="group flex h-full flex-col rounded-2xl border border-line/70 bg-white p-2.5 shadow-[0_2px_14px_rgba(28,35,31,0.07)] transition-shadow hover:shadow-[0_6px_22px_rgba(28,35,31,0.13)] sm:p-3"
+        className="group flex h-full flex-col rounded-2xl border border-line/50 bg-white p-2.5 shadow-[0_2px_16px_rgba(28,35,31,0.06)] transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(28,35,31,0.12)] active:scale-[0.985] sm:p-3"
       >
         <div className="relative aspect-square overflow-hidden rounded-xl bg-soft">
           {product.image ? (
             <Image src={product.image.src} alt={product.image.alt} fill priority={priority}
               sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
           ) : null}
           {percent ? (
             <span className="absolute left-2 top-2 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold leading-none text-white">
@@ -57,7 +57,7 @@ export function ProductCard({ product, priority = false }: Props) {
             </span>
           ) : null}
         </div>
-        <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-primary bg-white px-3 text-[15px] font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+        <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/80 bg-white px-3 text-[15px] font-medium text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
           {t("viewDetails")}
         </span>
       </Link>
