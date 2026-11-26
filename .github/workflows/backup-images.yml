@@ -1,0 +1,67 @@
+# Weekly, encrypted copy of the image files in Supabase Storage (product photos,
+# banners). Database backups do not contain them.
+# Setup and restore steps: docs/phase-8/03-backup.md
+name: Backup images
+
+on:
+  schedule:
+    - cron: "30 21 * * 6" # Saturday 21:30 UTC, Sunday 03:30 in Bangladesh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-images
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the secrets exist
+        env:
+          SUPABASE_URL: ${{ secrets.BACKUP_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.BACKUP_SUPABASE_SECRET_KEY }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          for name in SUPABASE_URL SUPABASE_SECRET_KEY BACKUP_PASSPHRASE; do
+            [ -n "${!name}" ] || { echo "::error::Secret for $name is missing (see docs/phase-8/03-backup.md)"; exit 1; }
+          done
+
+      - name: Download every file from Storage
+        env:
+          SUPABASE_URL: ${{ secrets.BACKUP_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.BACKUP_SUPABASE_SECRET_KEY }}
+        run: |
+          node scripts/backup/storage-backup.mjs storage
+          echo "STAMP=$(date -u +%Y-%m-%d_%H%M)" >> "$GITHUB_ENV"
+
+      - name: Compress and encrypt (AES-256)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          tar -czf "images-${STAMP}.tar.gz" -C storage .
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output "images-${STAMP}.tar.gz.gpg" "images-${STAMP}.tar.gz"
+          rm -rf storage "images-${STAMP}.tar.gz"
+          ls -l "images-${STAMP}.tar.gz.gpg"
+          # GitHub Free keeps 500 MB of artifacts in total; warn early.
+          size=$(stat -c %s "images-${STAMP}.tar.gz.gpg")
+          [ "$size" -lt 120000000 ] || echo "::warning::The image backup is over 120 MB; three weekly copies may fill the GitHub storage allowance."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ env.STAMP }}
+          path: images-${{ env.STAMP }}.tar.gz.gpg
+          retention-days: 21
+          compression-level: 0
+          if-no-files-found: error

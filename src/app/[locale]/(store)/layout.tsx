@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { TopBar } from "@/components/layout/TopBar";
@@ -13,6 +14,7 @@ import { getBrandLogo } from "@/features/content/brand";
 import { listPublishedPages } from "@/features/content/pages";
 import { getAnnouncement, getContactInfo } from "@/features/content/settings";
 import { isLocale } from "@/i18n/locales";
+import { parseWishlist, WISHLIST_COOKIE } from "@/features/wishlist/cookie";
 import { getCurrentUser } from "@/lib/auth/session";
 import { whatsappUrl } from "@/lib/contact";
 
@@ -34,12 +36,14 @@ export default async function StoreLayout({ children, params }: Props) {
     getContactInfo(locale),
   ]);
 
-  const count = cartCount(parseCart((await cookies()).get(CART_COOKIE)?.value));
+  const jar = await cookies();
+  const count = cartCount(parseCart(jar.get(CART_COOKIE)?.value));
+  const wishlistIds = parseWishlist(jar.get(WISHLIST_COOKIE)?.value);
   const hasAbout = pages.some((p) => p.slug === "about");
   const whatsapp = contact.whatsapp ? whatsappUrl(contact.whatsapp) : null;
 
   return (
-    <>
+    <WishlistProvider initialIds={wishlistIds}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-control focus:bg-white focus:px-4 focus:py-2 focus:text-primary">
         {t("skipToContent")}
       </a>
@@ -49,6 +53,6 @@ export default async function StoreLayout({ children, params }: Props) {
       <Footer logo={logo} categories={categories} pages={pages.filter((p) => p.slug !== "about")} hasAbout={hasAbout} contact={contact} />
       {whatsapp ? <FloatingContact href={whatsapp} /> : null}
       <BottomNav signedIn={Boolean(user)} cartCount={count} />
-    </>
+    </WishlistProvider>
   );
 }

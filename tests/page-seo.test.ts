@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 const STORE = "src/app/[locale]/(store)";
 // Pages that must never appear in search results.
-const PRIVATE = ["account/orders/page.tsx", "account/orders/[orderNo]/page.tsx", "cart/page.tsx", "checkout/page.tsx", "checkout/confirmation/[orderNo]/page.tsx", "search/page.tsx"];
+const PRIVATE = ["account/orders/page.tsx", "account/orders/[orderNo]/page.tsx", "cart/page.tsx", "checkout/page.tsx", "checkout/confirmation/[orderNo]/page.tsx", "search/page.tsx", "wishlist/page.tsx", "track-order/page.tsx"];
 
 function pages(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

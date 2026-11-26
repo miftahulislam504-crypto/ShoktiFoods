@@ -7,6 +7,7 @@ import { InfoRows } from "@/components/product/InfoRows";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductSections } from "@/components/product/ProductSections";
 import { PurchasePanel } from "@/components/product/PurchasePanel";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { listProducts } from "@/features/catalog/listing";
 import { getProductDetail } from "@/features/catalog/product";
@@ -82,6 +83,7 @@ export default async function ProductPage({ params }: Props) {
               phoneText={contact.phone ? formatPhone(contact.phone, locale) : null}
               phoneHref={e164 ? `tel:${e164}` : null}
             />
+            <div className="mt-2"><WishlistButton productId={product.id} name={product.name} variant="text" /></div>
           </div>
           <InfoRows delivery={delivery} wallets={wallets} />
           <ProductSections description={product.description} origin={product.origin}

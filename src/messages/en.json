@@ -584,7 +584,9 @@
     "categories": "Categories",
     "about": "About us",
     "contact": "Contact",
-    "account": "Account"
+    "account": "Account",
+    "wishlist": "Wishlist",
+    "trackOrder": "Track order"
   },
   "card": {
     "viewDetails": "View details",
@@ -801,5 +803,45 @@
     "myOrders": "My orders",
     "noOrders": "You have not placed any orders yet.",
     "itemCount": "{count, plural, one {{shown} item} other {{shown} items}}"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "count": "{count, plural, one {# saved item} other {# saved items}}",
+    "empty": "Your wishlist is empty",
+    "emptyText": "Tap the heart on a product to keep it here for later.",
+    "browse": "Browse products",
+    "buttonNamed": "Save {name} to wishlist",
+    "save": "Save to wishlist",
+    "saved": "Saved to wishlist",
+    "link": "Wishlist",
+    "linkWithCount": "{count, plural, one {Wishlist, # item} other {Wishlist, # items}}",
+    "removedNotice": "Some saved products are no longer available and are not shown.",
+    "deviceNote": "Your wishlist is kept in this browser. It does not appear on other phones or computers."
+  },
+  "trackOrder": {
+    "title": "Track your order",
+    "intro": "Enter your order number and the phone number you gave when you ordered.",
+    "orderNo": "Order number",
+    "orderNoHint": "As shown on your confirmation, for example SF-1001",
+    "phone": "Phone number",
+    "submit": "Track order",
+    "placedOn": "Placed on {date}",
+    "statusNote": {
+      "pending": "We have received your order and will confirm it soon.",
+      "confirmed": "Your order is confirmed.",
+      "processing": "We are preparing your parcel.",
+      "shipped": "Your parcel has been handed to the courier.",
+      "delivered": "Your parcel was delivered. Thank you for shopping with us.",
+      "cancelled": "This order was cancelled. Call or message us if you have a question.",
+      "returned": "This order was returned."
+    },
+    "accountHint": "Have an account?",
+    "errors": {
+      "orderNoInvalid": "Enter the order number as shown on your confirmation, like SF-1001.",
+      "phoneInvalid": "Enter the 11-digit mobile number you used for the order.",
+      "notFound": "We could not find an order with that number and phone number. Check both and try again, or call us.",
+      "tooManyAttempts": "Too many attempts. Please wait a few minutes and try again.",
+      "failed": "Something went wrong. Please try again."
+    }
   }
 }

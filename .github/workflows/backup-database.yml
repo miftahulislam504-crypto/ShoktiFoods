@@ -1,0 +1,75 @@
+# Daily, encrypted copy of the Supabase data (orders, customers, products, content,
+# customer sign-ins). Supabase's free plan keeps no backups of its own.
+# Setup and restore steps: docs/phase-8/03-backup.md
+name: Backup database
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:30 in Bangladesh, every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-database
+  cancel-in-progress: false
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # pg_dump must be at least as new as the Supabase database. If the log says
+      # "server version mismatch", set this to the number it names.
+      PG_MAJOR: "17"
+    steps:
+      - name: Check the secrets exist
+        env:
+          BACKUP_DB_URL: ${{ secrets.BACKUP_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          [ -n "$BACKUP_DB_URL" ] || { echo "::error::Secret BACKUP_DB_URL is missing"; exit 1; }
+          [ -n "$BACKUP_PASSPHRASE" ] || { echo "::error::Secret BACKUP_PASSPHRASE is missing"; exit 1; }
+
+      - name: Install the PostgreSQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq "postgresql-client-${PG_MAJOR}"
+
+      - name: Dump the data
+        env:
+          BACKUP_DB_URL: ${{ secrets.BACKUP_DB_URL }}
+        run: |
+          set -euo pipefail
+          DUMP="/usr/lib/postgresql/${PG_MAJOR}/bin/pg_dump"
+          mkdir out
+          # Data only: the structure comes from supabase/setup/all-in-one.sql in this repository.
+          "$DUMP" "$BACKUP_DB_URL" --data-only --no-owner --schema=public --exclude-table-data=public.rate_limits -f out/public-data.sql
+          # Customer sign-in accounts, so people can still log in after a restore.
+          "$DUMP" "$BACKUP_DB_URL" --data-only --no-owner --table=auth.users --table=auth.identities -f out/auth-data.sql
+          for file in out/public-data.sql out/auth-data.sql; do
+            tail -n 5 "$file" | grep -q "PostgreSQL database dump complete" || { echo "::error::$file is incomplete"; exit 1; }
+          done
+          echo "STAMP=$(date -u +%Y-%m-%d_%H%M)" >> "$GITHUB_ENV"
+
+      - name: Compress and encrypt (AES-256)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          tar -czf "database-${STAMP}.tar.gz" -C out .
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output "database-${STAMP}.tar.gz.gpg" "database-${STAMP}.tar.gz"
+          rm -rf out "database-${STAMP}.tar.gz"
+          ls -l "database-${STAMP}.tar.gz.gpg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-${{ env.STAMP }}
+          path: database-${{ env.STAMP }}.tar.gz.gpg
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

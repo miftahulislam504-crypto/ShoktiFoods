@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ProductCard as Card } from "@/features/catalog/product-card";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { Link } from "@/i18n/navigation";
 import { discountPercent, Price } from "./Price";
 
@@ -11,8 +12,9 @@ interface Props {
 }
 
 /**
- * Product card. The whole card is one link to the product page. The cart
- * button replaces "View details" when the cart is built (Phase 5).
+ * Product card. The whole card is one link to the product page. The wishlist
+ * heart sits over the image corner but outside the link (a button cannot be
+ * nested in a link).
  */
 export function ProductCard({ product, priority = false }: Props) {
   const t = useTranslations("card");
@@ -20,7 +22,7 @@ export function ProductCard({ product, priority = false }: Props) {
   const detail = product.variantCount > 1 ? t("options", { count: product.variantCount }) : product.variantLabel;
 
   return (
-    <article className="h-full">
+    <article className="relative h-full">
       <Link
         href={`/products/${product.slug}`}
         className="group flex h-full flex-col rounded-card border border-line bg-white p-2.5 transition-colors hover:border-primary sm:p-3"
@@ -51,6 +53,7 @@ export function ProductCard({ product, priority = false }: Props) {
           {t("viewDetails")}
         </span>
       </Link>
+      <WishlistButton productId={product.id} name={product.name} />
     </article>
   );
 }

@@ -13,3 +13,7 @@ supabase/.branches/
 .open-next/
 .wrangler/
 .dev.vars
+
+# Backups are customer data: never commit a dump, an archive or a decrypted copy
+*.gpg
+/backup-restore/

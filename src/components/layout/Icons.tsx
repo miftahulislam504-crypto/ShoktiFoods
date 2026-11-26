@@ -53,3 +53,11 @@ export const FacebookIcon = (p: IconProps) => (
 export const WhatsAppIcon = (p: IconProps) => (
   <Icon {...p}><path d="M7.9 20A9 9 0 104 16.1L2 22z" /><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2.1-1-1 .9a4.5 4.5 0 01-2-2l.9-1-1-2.1z" /></Icon>
 );
+// Heart: outline, or filled when the product is saved to the wishlist.
+export const HeartIcon = ({ filled = false, ...p }: IconProps & { filled?: boolean }) => (
+  <Icon {...p} fill={filled ? "currentColor" : "none"}><path d="M12 20.5s-8-4.8-8-11A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5c0 6.2-8 11-8 11z" /></Icon>
+);
+// Delivery van: the track-order link.
+export const TruckIcon = (p: IconProps) => (
+  <Icon {...p}><path d="M2 6h11v10H2z" /><path d="M13 9h4l3 3v4h-7" /><circle cx="6.5" cy="17.5" r="1.8" /><circle cx="16.5" cy="17.5" r="1.8" /></Icon>
+);

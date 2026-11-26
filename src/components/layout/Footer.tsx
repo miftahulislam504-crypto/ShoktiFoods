@@ -69,6 +69,7 @@ export async function Footer({ logo, categories, pages, hasAbout, contact }: Foo
             {pages.map((p) => (
               <li key={p.slug} className="break-inside-avoid"><Link href={`/pages/${p.slug}`} className={link}>{p.title}</Link></li>
             ))}
+            <li className="break-inside-avoid"><Link href="/track-order" className={link}>{nav("trackOrder")}</Link></li>
             <li className="break-inside-avoid"><Link href="/account/orders" className={link}>{common("orders")}</Link></li>
           </ul>
         </nav>

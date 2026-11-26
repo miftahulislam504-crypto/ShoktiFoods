@@ -34,7 +34,7 @@ The owner asked for the best choice. Reasons below come from the OpenNext and Cl
 10. **Search Console.** Add the domain, submit `https://shoktifoods.com/sitemap.xml`.
 11. **Analytics.** Cloudflare dashboard > Web Analytics > add the site (cookie-free). The browser security policy already allows it. If the screen asks for a snippet, send it to me instead of pasting it.
 12. **Logs and errors.** `observability` is on, so every request and error is in Workers > shoktifoods > Logs without extra code. Check it after the first orders. (Sentry was named in the plan as an option; it is not needed to launch.)
-13. **Backups.** The Supabase free plan does not include scheduled database backups (check your plan page; paid plans do). Until you choose a paid plan, export the `orders`, `order_items`, `products`, `product_variants` and `customers`/`profiles` tables as CSV from the Table Editor every week. This is your decision to make before real orders arrive.
+13. **Backups.** The Supabase free plan keeps no backups. The project now makes its own encrypted copies on GitHub (database every day, images every week): follow `docs/phase-8/03-backup.md` once, run both workflows by hand, and do one restore drill before real orders arrive. A paid Supabase plan adds its own daily backups; the weekly CSV export from the Table Editor is no longer needed.
 
 ## Launch acceptance (plan section 14)
 
@@ -56,14 +56,14 @@ The owner asked for the best choice. Reasons below come from the OpenNext and Cl
 | In the file | Done | Note |
 |---|---|---|
 | Deep green `#1F5A3D`, off-white page `#F2EFE7`, white cards with `#DDD8CB` border, text `#1C231F` / `#5B645E`, one terracotta accent | Yes (`globals.css`, `design-tokens.json`, `docs/phase-2/02-design-system.md`) | Accent darkened to `#B84E27` and muted text to `#5F6963` so small text reaches 4.5:1 contrast; tested |
-| Header: menu, centred logo, cart with badge, full-width search below | Yes | Language switch stays in the header. "Track order" is left out: no tracking page exists |
-| Bottom bar of four | Yes: Home, Shop, Cart, Account | Wishlist is a later enhancement in the plan and is not built; Home replaces it. Hidden on the product page (purchase bar) and in checkout |
+| Header: menu, centred logo, track order and cart with badge, full-width search below | Yes | Language switch stays in the header. Track order is a van icon beside the menu button on phones and in the icon row on desktop (`docs/phase-8/02-wishlist-track-order.md`) |
+| Bottom bar of four | Yes: Shop, Wishlist, Cart, Account | Home is the logo (Home was in the bar before the wishlist was added). Hidden on the product page (purchase bar) and in checkout |
 | One floating contact button (WhatsApp) | Yes | Drawn only when a valid WhatsApp number is saved in admin settings |
 | Deep green full-width band in the middle | Yes: the brand story section | Appears when the owner writes the story |
-| Product card: discount badge top left, full-width solid green button | Yes (terracotta badge) | Button says "View details" (confirmed in Phase 5); no wishlist icon |
+| Product card: discount badge top left, full-width solid green button | Yes (terracotta badge) | Button says "View details" (confirmed in Phase 5); heart icon top right saves to the wishlist |
 | Footer complete and well designed | Yes | See `docs/phase-2/03-page-layouts.md`, "Phase 8 revision" |
-| Hero slider and two small promo banners side by side | Not done | Needs several banners and a slider in admin; today one hero and one campaign banner exist. Ask if you want it |
-| Category cards as a horizontal scroll | Not done | The five approved photo tiles are kept. Ask if you want a scroll row |
+| Hero slider and two small promo banners side by side | Dropped (owner, 2026-11-26) | Not needed. The one hero image slot and one campaign banner stay as they are |
+| Category cards as a horizontal scroll | Dropped (owner, 2026-11-26) | The five approved photo tiles are kept |
 | No gradients, glow, glass, blurry shadows; one radius; Lucide-style stroke icons; no emoji | Yes | Radius 10 and 12 as before; new icons follow the same stroke style |
 
 ## Later (optional, not needed to launch)

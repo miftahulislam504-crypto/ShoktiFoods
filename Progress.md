@@ -2,7 +2,7 @@
 
 Project: ShoktiFoods.com
 Plan: `docs/ShoktiFoods_Website_Development_Plan.md` (v1.0)
-Last updated: 2026-11-25
+Last updated: 2026-11-26
 Design canvas (Phase 2): https://claude.ai/artifact/1SorXMU8AFT63sr9HiUiBg
 
 ## Phase status
@@ -16,7 +16,7 @@ Design canvas (Phase 2): https://claude.ai/artifact/1SorXMU8AFT63sr9HiUiBg
 | 5 | Commerce functionality | Built. Not run: needs `npm install`, a local Supabase and a browser check (see "Not verified") |
 | 6 | Admin dashboard | Built. Not run: needs `npm install`, the four new migrations and a browser check (see "Not verified"). Decisions confirmed 2026-11-24 |
 | 7 | SEO, performance and QA | Built. Not run: needs `npm install`, the two new migrations, the three SQL check scripts, the smoke command, a Lighthouse pass and a real-phone pass (see "Not verified") |
-| 8 | Launch and improvement | Built (launch files, one SQL file, Cloudflare settings) together with the design revision. Not run: needs `npm install`, a Cloudflare build and a browser check (see "Not verified"). The launch itself (domain, Search Console, backups) is the owner's checklist in `docs/phase-8/01-launch.md` |
+| 8 | Launch and improvement | Built (launch files, one SQL file, Cloudflare settings) together with the design revision. Not run: needs `npm install`, a Cloudflare build and a browser check (see "Not verified"). The launch itself (domain, Search Console) is the owner's checklist in `docs/phase-8/01-launch.md`. Phase 8.1 (2026-11-26) adds the wishlist, the track-order page and automatic encrypted backups (`docs/phase-8/02-wishlist-track-order.md`, `docs/phase-8/03-backup.md`); not run, see "Not verified" |
 
 ## Owner decisions recorded
 
@@ -31,7 +31,9 @@ Design canvas (Phase 2): https://claude.ai/artifact/1SorXMU8AFT63sr9HiUiBg
 - Deployment (2026-11-24): push to GitHub, deploy on Cloudflare instead of Vercel, run the `.sql` files in the Supabase SQL editor, no Docker. Phase 7 was written to fit this; the rest is Phase 8.
 - Phase 7 decisions confirmed by the owner (2026-11-25): permanent redirects stay 308 (not understood, recommended choice applies); checkout limit 5 per phone and 10 per address per 10 minutes, sign-in 5 per e-mail per 15 minutes (changed in `src/lib/rate-limit/policy.ts`); slugs may change after publishing (keep).
 - Phase 8 Cloudflare decisions (2026-11-25, the owner said "do whatever is best"): image resizing through the Cloudflare Images binding (`IMAGES` in `wrangler.jsonc`, no code); no shared-content cache on Cloudflare for launch (`SHARED_CONTENT_CACHE=off`, no R2/D1/Durable Object); one combined SQL file `supabase/setup/all-in-one.sql`.
-- Design revision (2026-11-25): the owner's "UI/UX DESIGN" file now drives the look: deep green `#1F5A3D`, warm off-white page `#F2EFE7`, white cards with `#DDD8CB` borders, one terracotta accent, header with centred logo and a full-width search row, phone bottom bar (Home, Shop, Cart, Account), one floating WhatsApp button, deep green full-width band (brand story), complete footer modelled on the greenobd.net reference. Not done, asked about: hero slider with two promo banners, horizontal category scroll, wishlist tab, track-order page.
+- Design revision (2026-11-25): the owner's "UI/UX DESIGN" file now drives the look: deep green `#1F5A3D`, warm off-white page `#F2EFE7`, white cards with `#DDD8CB` borders, one terracotta accent, header with centred logo and a full-width search row, phone bottom bar, one floating WhatsApp button, deep green full-width band (brand story), complete footer modelled on the greenobd.net reference. Answered 2026-11-26: add the wishlist and a track-order page; the hero slider with two promo banners and the horizontal category scroll are not wanted (see the two lines below).
+- Phase 8.1 decisions (2026-11-26): add Wishlist and Track order. No hero slider, no two small promo banners, no horizontal category scroll. The phone bottom bar follows the owner's file again: Shop, Wishlist, Cart, Account (Home is the logo). The wishlist is a browser cookie, no sign-in and no database change. Track order asks for order number plus phone number and shows no address.
+- Backups (2026-11-26): the owner noted the Supabase free plan has no regular backups and asked the assistant to do what can be done. Built: daily encrypted database copy and weekly image copy on GitHub Actions (`docs/phase-8/03-backup.md`). The owner must make the repository private, add four secrets, run both workflows once and do a restore drill.
 - Delivery charge 120 taka across Bangladesh. Delivery is free for orders of 2,999 taka or more (editable in admin).
 - Payments: Cash on Delivery, and transaction-ID payment through bKash and Nagad (manual verification by Owner or Manager). Online gateway later.
 - bKash and Nagad receiving number: the contact number already shown (01632-352550) for both. Stored in `site_settings.payment_wallets`, editable in admin.
@@ -57,7 +59,8 @@ Design canvas (Phase 2): https://claude.ai/artifact/1SorXMU8AFT63sr9HiUiBg
 7. Decisions to confirm from Phase 4: see `docs/phase-4/01-storefront.md`, section "Decisions to confirm" (card action, search page, About link, hidden home headline, filters). The WhatsApp link is now confirmed.
 9. (Confirmed 2026-11-23) Decisions from Phase 5: see `docs/phase-5/01-commerce.md`, section "Decisions to confirm" (when stock is deducted, stock after a failed delivery, no online cancellation, guest confirmation page, owner email in Phase 6, admin language).
 10. (Confirmed 2026-11-25) Decisions from Phase 7: see `docs/phase-7/01-seo-performance-qa.md`, section "Decisions to confirm" (redirect status 308, search page, rate limit numbers, security policy, cache time, slug changes, sitemap size), and the three Cloudflare questions, now settled (see Owner decisions recorded).
-11. Decisions to confirm from Phase 8: see `docs/phase-8/01-launch.md`, section "Design revision" (hero slider with two promo banners, horizontal category scroll, wishlist and track-order are not built; Home replaces Wishlist in the bottom bar), and the owner's launch checklist (backups plan, domain, Search Console).
+11. (Answered 2026-11-26) Phase 8 design questions: wishlist and track order added; slider, two promo banners and category scroll dropped. Still the owner's launch checklist: domain, Search Console, and the backup set-up in `docs/phase-8/03-backup.md` (private repository, four secrets, one manual run of each workflow, one restore drill) before the first real order.
+12. Wishlist is per browser. Say if it should follow the customer's account (needs a small table with row level security).
 8. Brand story text, banner image, product photos and the first product list are still needed from the owner; those blocks stay hidden until the data exists.
 
 ## Phase 3 tasks (from plan)
@@ -255,6 +258,8 @@ Design canvas (Phase 2): https://claude.ai/artifact/1SorXMU8AFT63sr9HiUiBg
 
 ## Not verified (do this first)
 
+Phase 8.1 additions: nothing was run in a browser, on GitHub or against Supabase, and the sandbox cannot install the project's packages, so `npm run typecheck`, `npm run lint` and `npm run build` were not run. The new unit tests were run with Node's own test runner and a small stand-in for the `@/` imports (see "Phase 8.1 checks" below). Untested: the heart button position over the card photo at 390 px and 1280 px, the header with the extra van icon at 360 px, the bottom bar with four items and a count badge, cookies set inside the Server Action together with the provider refreshing the count, `useActionState` on the track-order form with and without JavaScript, `getLocale()` inside that action, the new `trackOrder` rate-limit bucket against the real `rate_limit_hit`, both GitHub workflows, `pg_dump` through the Session pooler, and a full restore into a new project (`docs/phase-8/03-backup.md`, "Before you rely on it").
+
 Phase 8 additions: nothing was run against Cloudflare, Supabase or a real browser. Untested: `npm install` of `@opennextjs/cloudflare` and `wrangler` (versions guessed from the OpenNext documentation), the first Cloudflare build and the Worker size limit, `wrangler.jsonc` as written, the Images binding resizing `/_next/image` requests, `SHARED_CONTENT_CACHE=off`, pasting `all-in-one.sql` into the SQL editor, and every new component in a browser (header grid, bottom bar and floating button positions, the footer on a real phone, the product page hiding the bottom bar through `:has()`). Follow `docs/phase-8/01-launch.md`, "Not verified".
 
 Phase 7 additions: nothing was run in a browser or against a database. Untested: both migrations (the triggers that record redirects, `resolve_slug_redirect`, `rate_limit_hit`); `permanentRedirect` from a page that also builds metadata; `unstable_cache` with the cookie-free Supabase client and the tag refresh from Server Actions; the security policy in a real browser (images from Storage, the filter dialog, Server Action posts, any font); `sitemap.xml` and `robots.txt` output format; the middleware change; and, on Cloudflare, whether the shared-content cache and image resizing need their own settings. Follow "How to run the checks" in `docs/phase-7/01-seo-performance-qa.md`.
@@ -267,6 +272,10 @@ Phase 4 additions to the list below: no page was rendered in a browser, so visua
 Phase 5 additions: no cart, checkout, confirmation or order page was rendered. Untested: the SQL functions and triggers, `rpc("create_order")` through the service role, cookies set inside Server Actions, the redirect after checkout, the guest confirmation cookie, the nested selects in `ORDER_SELECT` and `load.ts`, React 19 form reset on a failed checkout, and the stock effects of status changes. See "Trying it locally" in `docs/phase-5/01-commerce.md`.
 
 The sandbox has no network, so none of this could be run: `npm install`, `npx supabase db reset`, `npm run verify`, `npm run dev`, `npm run seed:media`. The migrations and the Next.js code were written carefully but never executed. Run the Setup steps in `README.md` and send any error output back. Expect small fixes (for example library version differences).
+
+## Phase 8.1 checks
+
+Run 2026-11-26 without the project's packages: `node scripts/check-project.mjs` (file sizes, hardcoded images, migrations, web quality, emoji); the new test files `wishlist`, `track-order`, `backup-storage`, `backup-workflows`; and the existing tests that need no framework. Run `npm run verify` on a machine with network before relying on any of it.
 
 ## Change log
 
@@ -281,3 +290,4 @@ The sandbox has no network, so none of this could be run: `npm install`, `npx su
 - 2026-11-24: Phase 6 built: admin shell with English default and Bengali toggle, dashboard, orders (search, filters, status history, payments, print, CSV), products with variants and images, categories, controlled stock, pages, banners, settings, reviews, customers, staff and audit log, owner e-mail on new orders, four migrations, 62 new unit tests (163 total).
 - 2026-11-24: Phase 7 built: sitemap and robots.txt, slug redirects (slug lock removed), database rate limiting on checkout and sign-in, security policy and HSTS, shared-content cache, page titles for sign-in pages, web quality rules in `npm run check`, smoke command for a running site, three SQL check scripts, QA checklist, two migrations, 49 new unit tests (212 total).
 - 2026-11-25: Phase 8 built: Phase 7 answers applied (checkout 10 per address, sign-in 5 per e-mail), Cloudflare settings (Images binding, no cache), one combined SQL file, launch checklist, and the design revision from the owner's UI/UX file (palette, header, bottom bar, floating contact button, green band, complete footer).
+- 2026-11-26: Phase 8.1: wishlist (heart on cards and product page, `/wishlist`, bottom bar and header), track-order page (order number plus phone, no address shown, rate limited), phone bottom bar back to Shop, Wishlist, Cart, Account; hero slider, two promo banners and category scroll dropped by the owner; automatic encrypted backups on GitHub Actions (database daily, images weekly) with restore scripts and guide; new tests `wishlist`, `track-order`, `backup-storage`, `backup-workflows`.

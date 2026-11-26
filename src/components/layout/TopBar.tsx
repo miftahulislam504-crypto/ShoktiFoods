@@ -4,7 +4,8 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
 import { formatNumber } from "@/lib/format";
 import type { MediaImage } from "@/lib/media";
-import { CartIcon, SearchIcon } from "./Icons";
+import { WishlistLink } from "@/components/wishlist/WishlistLink";
+import { CartIcon, SearchIcon, TruckIcon } from "./Icons";
 import { HeaderSearch } from "./HeaderSearch";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
@@ -24,8 +25,8 @@ const iconButton = "inline-flex h-11 w-11 items-center justify-center text-headi
 const textLink = "inline-flex min-h-11 items-center px-2 text-sm font-medium";
 
 /**
- * Sticky header. Phones: menu, centred logo, language and cart, with a full-width search field under it that scrolls away.
- * From 1024 px: logo, main menu, language, search, cart and account in one row.
+ * Sticky header. Phones: menu and track order, centred logo, language and cart, with a full-width search field under it that scrolls away.
+ * From 1024 px: logo, main menu, language, search, track order, wishlist, cart and account in one row.
  */
 export async function TopBar({ logo, signedIn, hasAbout, cartCount }: TopBarProps) {
   const t = await getTranslations();
@@ -54,6 +55,7 @@ export async function TopBar({ logo, signedIn, hasAbout, cartCount }: TopBarProp
         <div className="mx-auto grid h-16 max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center px-2 lg:flex lg:h-20 lg:justify-between lg:gap-2 lg:px-8">
           <div className="flex items-center lg:hidden">
             <MobileMenu items={items}>{account}</MobileMenu>
+            <Link href="/track-order" aria-label={t("nav.trackOrder")} className={iconButton}><TruckIcon /></Link>
           </div>
           <Link href="/" aria-label={t("common.home")} className="px-1 lg:order-first">
             {logo?.width && logo.height ? (
@@ -67,6 +69,8 @@ export async function TopBar({ logo, signedIn, hasAbout, cartCount }: TopBarProp
           <div className="flex items-center justify-end">
             <LanguageSwitcher />
             <Link href="/search" aria-label={t("common.search")} className={`${iconButton} hidden lg:inline-flex`}><SearchIcon /></Link>
+            <Link href="/track-order" aria-label={t("nav.trackOrder")} title={t("nav.trackOrder")} className={`${iconButton} hidden lg:inline-flex`}><TruckIcon /></Link>
+            <WishlistLink className="hidden lg:inline-flex" />
             <Link href="/cart" aria-label={cartCount > 0 ? t("common.cartWithCount", { count: cartCount }) : t("common.cart")} className={`${iconButton} relative`}>
               <CartIcon />
               {cartCount > 0 ? (

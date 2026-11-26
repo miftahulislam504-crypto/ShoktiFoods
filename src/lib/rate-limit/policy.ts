@@ -11,6 +11,8 @@ export const RATE_POLICIES = {
   checkout: { ip: { limit: 10, windowSeconds: 600 }, id: { limit: 5, windowSeconds: 600 } },
   signIn: { ip: { limit: 30, windowSeconds: 900 }, id: { limit: 5, windowSeconds: 900 } },
   signUp: { ip: { limit: 10, windowSeconds: 3600 } },
+  // id = the order number: five wrong phone numbers per order per window, however many addresses are used.
+  trackOrder: { ip: { limit: 30, windowSeconds: 900 }, id: { limit: 5, windowSeconds: 900 } },
   forgotPassword: { ip: { limit: 10, windowSeconds: 3600 }, id: { limit: 3, windowSeconds: 3600 } },
 } as const satisfies Record<string, { ip: Limit; id?: Limit }>;
 

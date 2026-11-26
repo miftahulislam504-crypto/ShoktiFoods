@@ -4,8 +4,11 @@ import type { Locale } from "@/i18n/locales";
 import { formatPhone } from "@/lib/contact";
 import { formatDateTime } from "@/lib/format";
 
-/** Delivery address, payment status and the dated status history of one order. */
-export function OrderInfo({ order }: { order: OrderView }) {
+/**
+ * Delivery address, payment status and the dated status history of one order.
+ * `hideDelivery` leaves the address block out (the track-order page).
+ */
+export function OrderInfo({ order, hideDelivery = false }: { order: OrderView; hideDelivery?: boolean }) {
   const t = useTranslations("order");
   const locale = useLocale() as Locale;
   const payment = order.payment;
@@ -14,12 +17,14 @@ export function OrderInfo({ order }: { order: OrderView }) {
 
   return (
     <div className="space-y-6">
-      <section>
-        <h2 className="mb-1 text-lg font-semibold text-heading">{t("deliveryTo")}</h2>
-        <p className="text-[15px] text-heading">{order.customerName} &middot; {formatPhone(order.customerPhone, locale)}</p>
-        <p className="text-[15px]">{place}</p>
-        {order.note ? <p className="mt-1 text-sm text-muted">{t("noteLabel")}: {order.note}</p> : null}
-      </section>
+      {hideDelivery ? null : (
+        <section>
+          <h2 className="mb-1 text-lg font-semibold text-heading">{t("deliveryTo")}</h2>
+          <p className="text-[15px] text-heading">{order.customerName} &middot; {formatPhone(order.customerPhone, locale)}</p>
+          <p className="text-[15px]">{place}</p>
+          {order.note ? <p className="mt-1 text-sm text-muted">{t("noteLabel")}: {order.note}</p> : null}
+        </section>
+      )}
 
       {payment && paymentKey ? (
         <section>
