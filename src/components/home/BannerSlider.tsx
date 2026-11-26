@@ -51,7 +51,7 @@ export function BannerSlider({ banners }: { banners: Banner[] }) {
       onPointerEnter={(e) => e.pointerType === "mouse" && hold()} onPointerLeave={(e) => e.pointerType === "mouse" && release()}
       onTouchStart={hold} onTouchEnd={release} onTouchCancel={release}
       onFocus={(e) => e.target.matches(":focus-visible") && hold()} onBlur={release}>
-      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain lg:rounded-card">
+      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl shadow-[0_4px_18px_rgba(28,35,31,0.12)]">
         {banners.map(({ image, linkUrl }, i) => {
           const picture = (
             <Image src={image.src} alt={image.alt} fill priority={i === 0} sizes={SIZES} className="object-cover" />
@@ -59,7 +59,7 @@ export function BannerSlider({ banners }: { banners: Banner[] }) {
           return (
             <li key={`${image.src}-${i}`} role="group" aria-roledescription="slide"
               aria-label={t("bannerOf", { number: formatNumber(i + 1, locale), total: formatNumber(count, locale) })}
-              className="relative aspect-[16/10] w-full flex-none snap-center bg-soft sm:aspect-[2/1] lg:aspect-[11/5]">
+              className="relative aspect-[16/9] w-full flex-none snap-center bg-soft sm:aspect-[2/1] lg:aspect-[11/5]">
               {!linkUrl ? picture : linkUrl.startsWith("/") ? (
                 <Link href={linkUrl} className="absolute inset-0 block">{picture}</Link>
               ) : (
@@ -70,7 +70,7 @@ export function BannerSlider({ banners }: { banners: Banner[] }) {
         })}
       </ul>
       {count > 1 ? (
-        <div className="absolute inset-x-0 bottom-2 flex justify-center">
+        <div className="absolute inset-x-0 bottom-1.5 flex justify-center">
           {banners.map(({ image }, i) => (
             <button key={`${image.src}-${i}`} type="button" onClick={() => show(i)}
               aria-label={t("bannerGo", { number: formatNumber(i + 1, locale) })} aria-current={i === index}

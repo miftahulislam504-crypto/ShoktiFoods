@@ -17,8 +17,8 @@ export function Price({ minor, compareAtMinor = null, from = false, large = fals
   const t = useTranslations("common");
   const price = formatTaka(minor, locale);
   return (
-    <p className="flex flex-wrap items-baseline gap-x-2 font-semibold text-heading">
-      <span className={large ? "text-2xl" : "text-base"}>{from ? t("priceFrom", { price }) : price}</span>
+    <p className="flex flex-wrap items-baseline gap-x-2 font-bold text-primary">
+      <span className={large ? "text-2xl" : "text-[17px]"}>{from ? t("priceFrom", { price }) : price}</span>
       {compareAtMinor ? <s className="text-sm font-normal text-muted">{formatTaka(compareAtMinor, locale)}</s> : null}
     </p>
   );

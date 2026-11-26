@@ -11,9 +11,9 @@ export function Banner({ banner, priority = false }: { banner: BannerData; prior
   const picture =
     image.width && image.height ? (
       <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={priority}
-        sizes="(min-width: 1200px) 1136px, 100vw" className="block h-auto w-full rounded-card" />
+        sizes="(min-width: 1200px) 1136px, 100vw" className="block h-auto w-full rounded-2xl" />
     ) : (
-      <div className="relative aspect-[21/9] overflow-hidden rounded-card bg-soft">
+      <div className="relative aspect-[21/9] overflow-hidden rounded-2xl bg-soft">
         <Image src={image.src} alt={image.alt} fill priority={priority} sizes="(min-width: 1200px) 1136px, 100vw" className="object-cover" />
       </div>
     );

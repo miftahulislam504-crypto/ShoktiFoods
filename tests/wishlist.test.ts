@@ -54,10 +54,10 @@ test("the heart button sits next to the product link, never inside it", () => {
   assert.ok(card.indexOf("</Link>") < card.indexOf("<WishlistButton"));
 });
 
-test("the phone bottom bar is Shop, Wishlist, Cart, Account", () => {
+test("the phone bottom bar is Home, Shop, Wishlist, Cart, Account", () => {
   const nav = read("src/components/layout/BottomNav.tsx");
   const hrefs = [...nav.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ["/shop", "/wishlist", "/cart", "/account"]);
+  assert.deepEqual(hrefs, ["/", "/shop", "/wishlist", "/cart", "/account"]);
 });
 
 test("every Server Action file with a wishlist write checks the product exists before adding", () => {

@@ -21,12 +21,12 @@ interface TopBarProps {
   cartCount: number;
 }
 
-const iconButton = "inline-flex h-11 w-11 items-center justify-center text-heading transition-colors hover:text-primary";
+const iconButton = "h-11 w-11 items-center justify-center text-heading transition-colors hover:text-primary";
 const textLink = "inline-flex min-h-11 items-center px-2 text-sm font-medium";
 
 /**
  * Sticky header. Phones: menu, centred logo and cart, with a full-width search field under it that scrolls away
- * (language, track order and the rest of the settings are on the Account screen).
+ * (search and wishlist are not repeated in the bar; language and the rest of the settings are on the Account screen).
  * From 1024 px: logo, main menu, language, search, track order, wishlist, cart and account in one row.
  */
 export async function TopBar({ categories, signedIn, hasAbout, cartCount }: TopBarProps) {
@@ -65,10 +65,10 @@ export async function TopBar({ categories, signedIn, hasAbout, cartCount }: TopB
           </nav>
           <div className="flex items-center justify-end">
             <div className="hidden lg:block"><LanguageSwitcher /></div>
-            <Link href="/search" aria-label={t("common.search")} className={`${iconButton} hidden lg:inline-flex`}><SearchIcon /></Link>
-            <Link href="/track-order" aria-label={t("nav.trackOrder")} title={t("nav.trackOrder")} className={`${iconButton} hidden lg:inline-flex`}><TruckIcon /></Link>
+            <Link href="/search" aria-label={t("common.search")} className={`${iconButton} hidden lg:flex`}><SearchIcon /></Link>
+            <Link href="/track-order" aria-label={t("nav.trackOrder")} title={t("nav.trackOrder")} className={`${iconButton} inline-flex`}><TruckIcon /></Link>
             <WishlistLink className="hidden lg:inline-flex" />
-            <Link href="/cart" aria-label={cartCount > 0 ? t("common.cartWithCount", { count: cartCount }) : t("common.cart")} className={`${iconButton} relative`}>
+            <Link href="/cart" aria-label={cartCount > 0 ? t("common.cartWithCount", { count: cartCount }) : t("common.cart")} className={`${iconButton} relative inline-flex`}>
               <CartIcon />
               {cartCount > 0 ? (
                 <span aria-hidden="true" className="absolute right-0 top-1 min-w-[18px] rounded-full bg-primary px-1 text-center text-[11px] font-semibold leading-[18px] text-white">

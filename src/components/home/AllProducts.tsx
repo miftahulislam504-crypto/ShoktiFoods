@@ -8,8 +8,8 @@ export async function AllProducts({ products, total }: { products: ProductCard[]
   if (products.length === 0) return null;
   const t = await getTranslations("home");
   return (
-    <section aria-labelledby="products-title" className="mx-auto max-w-[1200px] px-5 pt-8 lg:px-8 lg:pt-12">
-      <h2 id="products-title" className="mb-5 text-[22px] font-semibold leading-8 text-heading lg:text-3xl lg:leading-10">{t("allProductsTitle")}</h2>
+    <section aria-labelledby="products-title" className="mx-auto max-w-[1200px] px-4 pt-9 lg:px-8 lg:pt-14">
+      <h2 id="products-title" className="mb-5 text-center text-2xl font-bold leading-8 text-heading lg:text-3xl lg:leading-10">{t("allProductsTitle")}</h2>
       <ProductGrid products={products} />
       {total > products.length ? (
         <div className="mt-6 flex justify-center">

@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { ProductCard as Card } from "@/features/catalog/product-card";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/locales";
+import { formatTaka } from "@/lib/format";
 import { discountPercent, Price } from "./Price";
 
 interface Props {
@@ -18,6 +20,7 @@ interface Props {
  */
 export function ProductCard({ product, priority = false }: Props) {
   const t = useTranslations("card");
+  const locale = useLocale() as Locale;
   const percent = discountPercent(product.priceMinor, product.compareAtMinor);
   const detail = product.variantCount > 1 ? t("options", { count: product.variantCount }) : product.variantLabel;
 
@@ -25,31 +28,36 @@ export function ProductCard({ product, priority = false }: Props) {
     <article className="relative h-full">
       <Link
         href={`/products/${product.slug}`}
-        className="group flex h-full flex-col rounded-card border border-line bg-white p-2.5 transition-colors hover:border-primary sm:p-3"
+        className="group flex h-full flex-col rounded-2xl border border-line/70 bg-white p-2.5 shadow-[0_2px_14px_rgba(28,35,31,0.07)] transition-shadow hover:shadow-[0_6px_22px_rgba(28,35,31,0.13)] sm:p-3"
       >
-        <div className="relative aspect-square overflow-hidden rounded-card bg-soft">
+        <div className="relative aspect-square overflow-hidden rounded-xl bg-soft">
           {product.image ? (
             <Image src={product.image.src} alt={product.image.alt} fill priority={priority}
               sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
               className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
           ) : null}
           {percent ? (
-            <span className="absolute left-2 top-2 rounded-control bg-accent px-2 py-0.5 text-xs font-semibold text-white">
+            <span className="absolute left-2 top-2 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold leading-none text-white">
               {t("discount", { percent })}
             </span>
           ) : null}
           {!product.inStock ? (
-            <span className="absolute bottom-2 left-2 rounded-control bg-white px-2 py-0.5 text-xs font-medium text-heading">
+            <span className="absolute bottom-2 left-2 rounded-full bg-white px-2.5 py-1 text-xs font-medium leading-none text-heading">
               {t("outOfStock")}
             </span>
           ) : null}
         </div>
-        <h3 className="mt-2.5 text-[15px] font-semibold leading-6 text-heading sm:text-[17px] sm:leading-[26px]">{product.name}</h3>
+        <h3 className="mt-3 line-clamp-2 min-h-12 text-[15px] font-semibold leading-6 text-heading sm:text-base">{product.name}</h3>
         {detail ? <p className="mt-0.5 text-[13px] text-muted">{detail}</p> : null}
-        <div className="mb-3 mt-1.5">
+        <div className="mb-3 mt-1.5 min-h-[3.25rem]">
           <Price minor={product.priceMinor} compareAtMinor={product.compareAtMinor} from={product.variantCount > 1} />
+          {percent && product.compareAtMinor ? (
+            <span className="mt-1.5 inline-block rounded-full bg-soft px-2.5 py-0.5 text-xs font-medium text-primary">
+              {t("save", { amount: formatTaka(product.compareAtMinor - product.priceMinor, locale) })}
+            </span>
+          ) : null}
         </div>
-        <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-control border border-primary bg-primary px-3 text-[15px] font-medium text-white transition-colors group-hover:border-primary-dark group-hover:bg-primary-dark">
+        <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-primary bg-white px-3 text-[15px] font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
           {t("viewDetails")}
         </span>
       </Link>
