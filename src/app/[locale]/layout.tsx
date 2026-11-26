@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} className={fontVariables}>
-      <body className="bg-page font-sans text-body antialiased">
+      <body className="bg-white font-sans text-body antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

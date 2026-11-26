@@ -67,7 +67,7 @@ Hosted Supabase settings to match `supabase/config.toml`: Site URL and redirect 
 
 ## Images
 
-Upload goes to Storage `media/<folder>/<name>.<hash>.<ext>` and a `media_assets` row. The logo is `site_settings.brand.logo_media_id`; category photos are `categories.image_id`. `next/image` loads them from the Supabase public URL (allowed in `next.config.ts`). The bucket is public for reading by URL, only staff can list, upload or delete, SVG is refused, 5 MB limit.
+Upload goes to Storage `media/<folder>/<name>.<hash>.<ext>` and a `media_assets` row. Category photos are `categories.image_id`. (Phase 9: the logo is no longer in the database; it is the file `public/brand/shoktifoods-logo.webp`, named in `src/lib/brand-logo.ts`.) `next/image` loads them from the Supabase public URL (allowed in `next.config.ts`). The bucket is public for reading by URL, only staff can list, upload or delete, SVG is refused, 5 MB limit.
 
 ## Not in Phase 3 (and where it goes)
 

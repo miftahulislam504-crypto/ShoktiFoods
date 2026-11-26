@@ -32,7 +32,11 @@
     "noCategories": "No categories have been added yet.",
     "srHeading": "ShoktiFoods: honey, ghee, jaggery, nuts and dry foods",
     "featuredTitle": "Featured products",
-    "viewAll": "View all products"
+    "viewAll": "View all products",
+    "allProductsTitle": "All products",
+    "bannerOf": "Banner {number} of {total}",
+    "bannerGo": "Show banner {number}",
+    "bannerRegion": "Offers and news"
   },
   "auth": {
     "fields": {
@@ -490,7 +494,9 @@
       "address": "Address",
       "hours": "Opening hours",
       "ownerOnly": "Delivery, payment numbers and contact",
-      "ownerOnlyHint": "Only the Owner can change these settings."
+      "ownerOnlyHint": "Only the Owner can change these settings.",
+      "adminAccount": "Your admin account",
+      "accountHint": "Language, role and sign out for this admin session."
     },
     "reviews": {
       "title": "Reviews",
@@ -586,7 +592,8 @@
     "contact": "Contact",
     "account": "Account",
     "wishlist": "Wishlist",
-    "trackOrder": "Track order"
+    "trackOrder": "Track order",
+    "allCategories": "All categories"
   },
   "card": {
     "viewDetails": "View details",
@@ -843,5 +850,17 @@
       "tooManyAttempts": "Too many attempts. Please wait a few minutes and try again.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "account": {
+    "title": "Account",
+    "guestTitle": "Welcome to ShoktiFoods",
+    "guestHint": "Sign in to see your orders and save your details.",
+    "signedInAs": "Signed in as {email}",
+    "myActivity": "My activity",
+    "settings": "Settings",
+    "language": "Language",
+    "languageHint": "Choose the language of the shop.",
+    "help": "Help and information",
+    "signOut": "Sign out"
   }
 }

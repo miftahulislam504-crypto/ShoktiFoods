@@ -1,14 +1,30 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CloseIcon, MenuIcon } from "./Icons";
-import { NavLinks, type NavItem } from "./NavLinks";
+import { Link, usePathname } from "@/i18n/navigation";
+import { ChevronDownIcon, CloseIcon, MenuIcon } from "./Icons";
+import type { NavItem } from "./NavLinks";
 
-/** Slide-in menu for screens below 1024 px, built on the native <dialog> (focus trap and Esc come with it). */
-export function MobileMenu({ items, children }: { items: NavItem[]; children?: ReactNode }) {
+export interface MenuCategory {
+  slug: string;
+  name: string;
+}
+
+const row = "flex min-h-11 w-full items-center justify-between rounded-control border-b border-line px-1 py-3 text-lg transition-colors hover:text-primary";
+
+/**
+ * Slide-in menu for screens below 1024 px, built on the native <dialog> (focus trap and Esc come with it).
+ * "Categories" opens the category list right under it; every other entry is a plain link.
+ */
+export function MobileMenu({ items, categories }: { items: NavItem[]; categories: MenuCategory[] }) {
   const t = useTranslations("common");
+  const nav = useTranslations("nav");
+  const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+
   return (
     <div className="lg:hidden">
       <button type="button" aria-label={t("menu")} onClick={() => dialog.current?.showModal()}
@@ -31,9 +47,37 @@ export function MobileMenu({ items, children }: { items: NavItem[]; children?: R
           </button>
         </div>
         <nav aria-label={t("primaryNav")}>
-          <NavLinks items={items} column />
+          <ul>
+            {items.map(({ href, label }) => {
+              const tone = isActive(href) ? "font-semibold text-primary" : "text-heading";
+              if (href !== "/categories" || categories.length === 0) {
+                return (
+                  <li key={href}>
+                    <Link href={href} aria-current={isActive(href) ? "page" : undefined} className={`${row} ${tone}`}>{label}</Link>
+                  </li>
+                );
+              }
+              return (
+                <li key={href}>
+                  <button type="button" aria-expanded={open} aria-controls="menu-categories" onClick={() => setOpen(!open)} className={`${row} ${tone}`}>
+                    {label}
+                    <ChevronDownIcon className={`h-5 w-5 transition-transform ${open ? "rotate-180" : ""}`} />
+                  </button>
+                  <ul id="menu-categories" hidden={!open} className="border-b border-line bg-page/60 py-1 pl-4">
+                    {categories.map((c) => (
+                      <li key={c.slug}>
+                        <Link href={`/categories/${c.slug}`} className="flex min-h-11 items-center px-1 text-base text-body hover:text-primary">{c.name}</Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href="/categories" className="flex min-h-11 items-center px-1 text-base font-medium text-primary">{nav("allCategories")}</Link>
+                    </li>
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
-        <div className="mt-4 flex flex-col">{children}</div>
       </dialog>
     </div>
   );

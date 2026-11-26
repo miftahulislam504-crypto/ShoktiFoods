@@ -32,7 +32,11 @@
     "noCategories": "এখনো কোনো ক্যাটাগরি যোগ করা হয়নি।",
     "srHeading": "ShoktiFoods: মধু, ঘি, গুড়, বাদাম ও ড্রাই ফুড",
     "featuredTitle": "নির্বাচিত পণ্য",
-    "viewAll": "সব পণ্য দেখুন"
+    "viewAll": "সব পণ্য দেখুন",
+    "allProductsTitle": "সব পণ্য",
+    "bannerOf": "ব্যানার {number} / {total}",
+    "bannerGo": "ব্যানার {number} দেখুন",
+    "bannerRegion": "অফার ও খবর"
   },
   "auth": {
     "fields": {
@@ -490,7 +494,9 @@
       "address": "ঠিকানা",
       "hours": "খোলার সময়",
       "ownerOnly": "ডেলিভারি, পেমেন্টের নম্বর ও যোগাযোগ",
-      "ownerOnlyHint": "এই সেটিংস শুধু মালিক বদলাতে পারেন।"
+      "ownerOnlyHint": "এই সেটিংস শুধু মালিক বদলাতে পারেন।",
+      "adminAccount": "আপনার অ্যাডমিন অ্যাকাউন্ট",
+      "accountHint": "এই অ্যাডমিন সেশনের ভাষা, ভূমিকা ও সাইন আউট।"
     },
     "reviews": {
       "title": "রিভিউ",
@@ -586,7 +592,8 @@
     "contact": "যোগাযোগ",
     "account": "অ্যাকাউন্ট",
     "wishlist": "পছন্দ",
-    "trackOrder": "অর্ডার ট্র্যাক"
+    "trackOrder": "অর্ডার ট্র্যাক",
+    "allCategories": "সব ক্যাটাগরি"
   },
   "card": {
     "viewDetails": "বিস্তারিত দেখুন",
@@ -843,5 +850,17 @@
       "tooManyAttempts": "অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
       "failed": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।"
     }
+  },
+  "account": {
+    "title": "অ্যাকাউন্ট",
+    "guestTitle": "ShoktiFoods-এ স্বাগতম",
+    "guestHint": "আপনার অর্ডার দেখতে ও তথ্য সংরক্ষণ করতে সাইন ইন করুন।",
+    "signedInAs": "{email} হিসেবে সাইন ইন করা আছে",
+    "myActivity": "আমার কার্যক্রম",
+    "settings": "সেটিংস",
+    "language": "ভাষা",
+    "languageHint": "দোকানের ভাষা বেছে নিন।",
+    "help": "সাহায্য ও তথ্য",
+    "signOut": "সাইন আউট"
   }
 }

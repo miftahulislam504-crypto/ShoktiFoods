@@ -53,7 +53,7 @@ cp .env.example .env.local          # fill in values
 npx supabase start                  # local database, auth, storage (needs Docker)
 npx supabase db reset               # applies supabase/migrations and seed.sql
 npm run types:generate              # writes src/types/database.ts
-npm run seed:media                  # uploads logo and category photos to Storage
+npm run seed:media                  # uploads the category photos to Storage (the logo is a file in public/brand)
 npm run seed:pages                  # inserts policy pages as drafts
 npm run publish:pages               # makes the reviewed policy pages public
 # optional, development only: three marked test products

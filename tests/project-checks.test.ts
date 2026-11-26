@@ -21,6 +21,12 @@ test("image check flags base64, file names and /images/ paths", () => {
   assert.equal(findHardcodedImages("a.tsx", 'import x from "./image-size"').length, 0);
 });
 
+test("image check lets only the logo file name an image", () => {
+  const line = 'src: "/brand/shoktifoods-logo.webp",';
+  assert.equal(findHardcodedImages("src/lib/brand-logo.ts", line).length, 0);
+  assert.equal(findHardcodedImages("src/components/layout/TopBar.tsx", line).length, 1);
+});
+
 test("migration check: table without RLS or policy fails", () => {
   const sql = "create table public.things (id int primary key);";
   const issues = checkMigrations(mig(sql));

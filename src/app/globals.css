@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Design tokens from docs/phase-2/design-tokens.json (palette revised in Phase 8 from the owner's UI/UX file).
-   Warm off-white page, white cards with a thin border, deep green for action, one terracotta accent for offers. */
+   White page, warm off-white footer, white cards with a thin border, deep green for action, one terracotta accent for offers. */
 @theme {
   --color-primary: #1f5a3d;
   --color-primary-dark: #174630;
@@ -57,4 +57,13 @@ main { animation: page-in 200ms ease-out; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Rows that scroll sideways (home banners and categories) show no scrollbar; touch and the mouse wheel still work. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* The footer is only on the home page, so every other page leaves room for the fixed bottom bar itself. */
+@media (max-width: 1023px) {
+  main:not(:has(+ footer)) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 }

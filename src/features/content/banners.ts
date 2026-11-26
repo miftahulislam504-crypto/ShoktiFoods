@@ -20,12 +20,15 @@ interface Row {
   media: MediaRow | null;
 }
 
+/** The home slider shows at most this many banners. */
+const MAX_BANNERS = 8;
+
 /**
- * The first active banner for a placement, or null. The database policy already
- * hides drafts and banners outside their start and end dates, so an empty
- * result means the section is simply not drawn.
+ * Active banners for a placement, in the order set in the admin panel. The database
+ * policy already hides drafts and banners outside their start and end dates, so an
+ * empty list means the section is simply not drawn.
  */
-export async function getBanner(placement: BannerPlacement, locale: Locale): Promise<Banner | null> {
+export async function getBanners(placement: BannerPlacement, locale: Locale, limit = MAX_BANNERS): Promise<Banner[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("banners")
@@ -33,12 +36,18 @@ export async function getBanner(placement: BannerPlacement, locale: Locale): Pro
     .eq("placement", placement)
     .eq("status", "published")
     .order("sort_order")
-    .limit(1)
-    .maybeSingle();
-  const row = data as unknown as Row | null;
-  if (!row?.media) return null;
+    .limit(limit);
 
-  const image = toMediaImage(row.media, getPublicEnv().NEXT_PUBLIC_SUPABASE_URL, locale);
-  const title = pickLocalized(row as unknown as Record<string, unknown>, "title", locale);
-  return { image: { ...image, alt: image.alt || title || "" }, linkUrl: row.link_url };
+  const supabaseUrl = getPublicEnv().NEXT_PUBLIC_SUPABASE_URL;
+  return ((data ?? []) as unknown as Row[]).flatMap((row) => {
+    if (!row.media) return [];
+    const image = toMediaImage(row.media, supabaseUrl, locale);
+    const title = pickLocalized(row as unknown as Record<string, unknown>, "title", locale);
+    return [{ image: { ...image, alt: image.alt || title || "" }, linkUrl: row.link_url }];
+  });
+}
+
+/** The first active banner for a placement, or null (the single campaign banner). */
+export async function getBanner(placement: BannerPlacement, locale: Locale): Promise<Banner | null> {
+  return (await getBanners(placement, locale, 1))[0] ?? null;
 }

@@ -32,7 +32,7 @@ test("readImageInfo reads the supplied category photos and logo", () => {
     "categories/jaggery.jpg": [343, 344],
     "categories/nuts-dry-foods.jpg": [368, 369],
     "categories/others.jpg": [367, 368],
-    "brand/shoktifoods-logo-transparent.png": [1817, 926],
+    "brand/shoktifoods-logo.png": [1080, 543],
   };
   for (const [file, [width, height]] of Object.entries(expected)) {
     const info = readImageInfo(readFileSync(`${dir}/${file}`));

@@ -2,23 +2,13 @@ import { resolve } from "node:path";
 import { scriptClient } from "./lib/admin-client";
 import { uploadImage } from "./lib/upload";
 
-// Uploads the supplied logo and category photos to Supabase Storage and links
-// them in the database. Source files live in supabase/seed-assets (seed input
+// Uploads the supplied category photos to Supabase Storage and links them in the
+// database. The logo is not uploaded: it is a file in public/brand (src/lib/brand-logo.ts). Source files live in supabase/seed-assets (seed input
 // only; the website never reads them). Safe to run again.
 const ASSETS = resolve(process.cwd(), "supabase/seed-assets");
 
 async function main() {
   const db = scriptClient();
-
-  const logoId = await uploadImage(db, {
-    file: `${ASSETS}/brand/shoktifoods-logo-transparent.png`,
-    folder: "brand", name: "logo", altBn: "ShoktiFoods", altEn: "ShoktiFoods",
-  });
-  const { error: settingError } = await db
-    .from("site_settings")
-    .upsert({ key: "brand", value: { logo_media_id: logoId }, is_public: true }, { onConflict: "key" });
-  if (settingError) throw new Error(`brand setting failed: ${settingError.message}`);
-  console.log("logo uploaded and linked");
 
   const { data: categories, error } = await db.from("categories").select("id, slug, name_bn, name_en");
   if (error) throw new Error(`Could not read categories: ${error.message}`);

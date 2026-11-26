@@ -18,10 +18,10 @@ interface Item {
 }
 
 /**
- * Four-button bar fixed to the bottom of phone screens: Shop, Wishlist, Cart, Account (Home is the logo).
+ * Four-button bar fixed to the bottom of phone screens: Shop, Wishlist, Cart, Account (Home is the logo; the Account screen holds the settings).
  * Hidden from 1024 px up, during checkout, and on the product page (its purchase bar takes the place).
  */
-export function BottomNav({ signedIn, cartCount }: { signedIn: boolean; cartCount: number }) {
+export function BottomNav({ cartCount }: { cartCount: number }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -32,7 +32,7 @@ export function BottomNav({ signedIn, cartCount }: { signedIn: boolean; cartCoun
     { href: "/shop", label: t("nav.shop"), Icon: BagIcon, sections: ["/shop", "/categories", "/products", "/search"] },
     { href: "/wishlist", label: t("nav.wishlist"), Icon: HeartIcon, sections: ["/wishlist"], badge: wishlistCount },
     { href: "/cart", label: t("common.cart"), Icon: CartIcon, sections: ["/cart"], badge: cartCount },
-    { href: signedIn ? "/account/orders" : "/auth/sign-in", label: t("nav.account"), Icon: UserIcon, sections: ["/account", "/auth"] },
+    { href: "/account", label: t("nav.account"), Icon: UserIcon, sections: ["/account", "/auth"] },
   ];
 
   return (

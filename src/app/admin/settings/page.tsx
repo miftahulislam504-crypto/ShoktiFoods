@@ -1,3 +1,4 @@
+import { AdminAccountPanel } from "@/components/admin/AdminAccountPanel";
 import { AnnouncementPanel, BrandStoryPanel } from "@/components/admin/SettingsPanels";
 import { OwnerSettings } from "@/components/admin/OwnerSettings";
 import { PageHeader, Panel } from "@/components/admin/ui";
@@ -14,6 +15,7 @@ export default async function AdminSettingsPage() {
     <>
       <PageHeader title={t("title")} />
       <div className="space-y-6">
+        <AdminAccountPanel role={role} />
         <AnnouncementPanel value={s.announcement ?? {}} />
         <BrandStoryPanel value={s.brand_story ?? {}} />
         {canEditShopSettings(role)

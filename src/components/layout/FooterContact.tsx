@@ -46,11 +46,11 @@ export function FooterContact({ contact, locale, headingClass, linkClass }: Cont
   ].filter((row) => row !== null);
   if (rows.length === 0) return null;
   return (
-    <section aria-labelledby="footer-contact" className="col-span-2 lg:col-span-1">
+    <section aria-labelledby="footer-contact">
       <h2 id="footer-contact" className={headingClass}>{t("getInTouch")}</h2>
       <ul className="space-y-1.5">
         {rows.map(({ key, Icon, node }) => (
-          <li key={key} className="flex items-start gap-3">
+          <li key={key} className="flex items-start gap-2.5">
             <Icon className="mt-[7px] h-5 w-5 shrink-0 text-primary" />
             {node}
           </li>

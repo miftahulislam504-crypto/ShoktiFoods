@@ -7,10 +7,10 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
+import { HomeOnly } from "@/components/layout/HomeOnly";
 import { TopBar } from "@/components/layout/TopBar";
 import { CART_COOKIE, cartCount, parseCart } from "@/features/cart/cookie";
 import { listPublishedCategories } from "@/features/catalog/categories";
-import { getBrandLogo } from "@/features/content/brand";
 import { listPublishedPages } from "@/features/content/pages";
 import { getAnnouncement, getContactInfo } from "@/features/content/settings";
 import { isLocale } from "@/i18n/locales";
@@ -20,15 +20,14 @@ import { whatsappUrl } from "@/lib/contact";
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
-/** Storefront chrome: announcement strip, sticky header, page content, footer, the floating WhatsApp button and the phone bottom bar. Account pages and the admin panel have their own layouts. */
+/** Storefront chrome: announcement strip (large screens only), sticky header, page content, the footer (home page only), the floating WhatsApp button and the phone bottom bar. Account pages and the admin panel have their own layouts. */
 export default async function StoreLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
 
   const t = await getTranslations("common");
-  const [logo, user, announcement, categories, pages, contact] = await Promise.all([
-    getBrandLogo(locale),
+  const [user, announcement, categories, pages, contact] = await Promise.all([
     getCurrentUser(),
     getAnnouncement(locale),
     listPublishedCategories(locale),
@@ -48,11 +47,11 @@ export default async function StoreLayout({ children, params }: Props) {
         {t("skipToContent")}
       </a>
       {announcement ? <AnnouncementBar text={announcement} /> : null}
-      <TopBar logo={logo} signedIn={Boolean(user)} hasAbout={hasAbout} cartCount={count} />
+      <TopBar categories={categories.map(({ slug, name }) => ({ slug, name }))} signedIn={Boolean(user)} hasAbout={hasAbout} cartCount={count} />
       <main id="main" className="min-h-[60vh]">{children}</main>
-      <Footer logo={logo} categories={categories} pages={pages.filter((p) => p.slug !== "about")} hasAbout={hasAbout} contact={contact} />
+      <HomeOnly><Footer hasAbout={hasAbout} contact={contact} /></HomeOnly>
       {whatsapp ? <FloatingContact href={whatsapp} /> : null}
-      <BottomNav signedIn={Boolean(user)} cartCount={count} />
+      <BottomNav cartCount={count} />
     </WishlistProvider>
   );
 }
