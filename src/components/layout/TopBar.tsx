@@ -26,7 +26,7 @@ const iconButton = "h-11 w-11 items-center justify-center text-heading transitio
 const textLink = "inline-flex min-h-11 items-center px-2 text-sm font-medium";
 
 /**
- * Sticky header. Phones: menu, centred logo and cart, with a full-width search field under it that scrolls away
+ * Sticky header. Phones: menu and logo side by side on the left, track order and cart on the right, with a full-width search field under it that scrolls away
  * (search and wishlist are not repeated in the bar; language and the rest of the settings are on the Account screen).
  * From 1024 px: logo, main menu, language, search, track order, wishlist, cart and account in one row.
  */
@@ -54,13 +54,13 @@ export async function TopBar({ categories, signedIn, hasAbout, cartCount }: TopB
   return (
     <>
       <header className="glass-header sticky top-0 z-30 border-b border-line/70">
-        <div className="mx-auto grid h-16 max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center px-2 lg:flex lg:h-20 lg:justify-between lg:gap-2 lg:px-8">
-          <div className="flex items-center lg:hidden">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-1 px-2 lg:h-20 lg:gap-2 lg:px-8">
+          <div className="flex items-center">
             <MobileMenu items={items} categories={categories} />
+            <Link href="/" aria-label={t("common.home")} className="px-1">
+              <BrandLogo priority className="h-11 w-auto saturate-[.7] brightness-[1.1] lg:h-14" />
+            </Link>
           </div>
-          <Link href="/" aria-label={t("common.home")} className="px-1 lg:order-first">
-            <BrandLogo priority className="h-12 w-auto lg:h-14" />
-          </Link>
           <nav aria-label={t("common.primaryNav")} className="hidden lg:block">
             <NavLinks items={items} />
           </nav>
