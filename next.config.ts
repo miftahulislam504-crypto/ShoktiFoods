@@ -18,9 +18,9 @@ function storagePattern() {
   ];
 }
 
+// X-Frame-Options is set in src/middleware.ts, together with the CSP frame-ancestors rule (see ALLOWED_FRAME_ANCESTORS).
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];

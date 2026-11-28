@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { buildCsp, cspHeaderName } from "@/lib/csp";
+import { allowsFraming, buildCsp, cspHeaderName, parseFrameAncestors } from "@/lib/csp";
 
 const SUPABASE = "https://abcd.supabase.co";
 const directive = (csp: string, name: string) => csp.split("; ").find((d) => d.startsWith(`${name} `)) ?? "";
@@ -50,4 +50,24 @@ test("middleware puts the policy on every response, and production sends HSTS", 
   const middleware = readFileSync("src/middleware.ts", "utf8");
   assert.match(middleware, /response\.headers\.set\(\s*cspHeaderName\(process\.env\.CSP_REPORT_ONLY\)/);
   assert.match(readFileSync("next.config.ts", "utf8"), /Strict-Transport-Security[\s\S]*NODE_ENV|NODE_ENV[\s\S]*Strict-Transport-Security/);
+});
+
+test("framing is blocked unless ALLOWED_FRAME_ANCESTORS names sites", () => {
+  for (const frameAncestors of [undefined, null, "", "   ", "javascript:alert(1)", "not a site"]) {
+    assert.equal(directive(buildCsp({ frameAncestors }), "frame-ancestors"), "frame-ancestors 'none'");
+    assert.equal(allowsFraming(frameAncestors), false);
+  }
+  assert.equal(directive(buildCsp({ frameAncestors: "*" }), "frame-ancestors"), "frame-ancestors *");
+  assert.equal(directive(buildCsp({ frameAncestors: "https://a.example.com, https://*.b.dev http://localhost:3000" }), "frame-ancestors"),
+    "frame-ancestors https://a.example.com https://*.b.dev http://localhost:3000");
+  assert.deepEqual(parseFrameAncestors("https://a.example.com *"), ["*"]);
+  assert.deepEqual(parseFrameAncestors("https://a.example.com; script-src *"), []);
+  assert.deepEqual(parseFrameAncestors("https://a.example.com typo *"), []);
+  assert.equal(allowsFraming("https://a.example.com"), true);
+});
+
+test("X-Frame-Options comes from the middleware, only while framing is not allowed", () => {
+  const middleware = readFileSync("src/middleware.ts", "utf8");
+  assert.match(middleware, /if \(!allowsFraming\(frameAncestors\)\) response\.headers\.set\("X-Frame-Options", "DENY"\)/);
+  assert.ok(!readFileSync("next.config.ts", "utf8").includes('"X-Frame-Options"'));
 });

@@ -27,6 +27,9 @@
   },
   "vars": {
     // Header and footer data is read from the database on every request, so an admin change shows at once.
-    "SHARED_CONTENT_CACHE": "off"
+    "SHARED_CONTENT_CACHE": "off",
+    // Sites that may show the store in an iframe: only the owner's project preview page (GitHub Pages).
+    // Add more origins separated by a space, or set it to "" to block framing again.
+    "ALLOWED_FRAME_ANCESTORS": "https://miftahulislam504-crypto.github.io"
   }
 }
