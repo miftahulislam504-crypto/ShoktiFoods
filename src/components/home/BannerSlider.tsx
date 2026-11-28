@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "@/components/ui/FadeImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Banner } from "@/features/content/banners";
@@ -54,7 +54,7 @@ export function BannerSlider({ banners }: { banners: Banner[] }) {
       <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-3xl shadow-[0_8px_26px_rgba(28,35,31,0.14)]">
         {banners.map(({ image, linkUrl }, i) => {
           const picture = (
-            <Image src={image.src} alt={image.alt} fill priority={i === 0} sizes={SIZES} className="object-cover" />
+            <FadeImage src={image.src} alt={image.alt} fill priority={i === 0} sizes={SIZES} className="object-cover" />
           );
           return (
             <li key={`${image.src}-${i}`} role="group" aria-roledescription="slide"

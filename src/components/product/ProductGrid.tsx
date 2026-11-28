@@ -15,7 +15,7 @@ export function ProductGrid({ products, withSidebar = false }: Props) {
   return (
     <ul className={withSidebar ? NARROW : FULL}>
       {products.map((product, index) => (
-        <li key={product.id}>
+        <li key={product.id} className="reveal">
           <ProductCard product={product} priority={index < 2} />
         </li>
       ))}

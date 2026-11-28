@@ -12,6 +12,7 @@
     "test": "tsx --test \"tests/**/*.test.ts\"",
     "check": "node scripts/check-project.mjs",
     "qa:smoke": "node scripts/qa/smoke.mjs",
+    "lighthouse": "npm run build && npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.json",
     "verify": "npm run check && npm run typecheck && npm run lint && npm test",
     "types:generate": "supabase gen types typescript --local > src/types/database.ts",
     "seed:media": "tsx --env-file=.env.local scripts/seed-media.ts",

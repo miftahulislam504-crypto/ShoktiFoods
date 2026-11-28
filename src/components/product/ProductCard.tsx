@@ -1,8 +1,9 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ProductCard as Card } from "@/features/catalog/product-card";
+import { QuickAdd } from "@/components/cart/QuickAdd";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
-import { Link } from "@/i18n/navigation";
+import { FadeImage } from "@/components/ui/FadeImage";
+import { IntentLink } from "@/components/ui/IntentLink";
 import type { Locale } from "@/i18n/locales";
 import { formatTaka } from "@/lib/format";
 import { discountPercent, Price } from "./Price";
@@ -22,19 +23,21 @@ export function ProductCard({ product, priority = false }: Props) {
   const t = useTranslations("card");
   const locale = useLocale() as Locale;
   const percent = discountPercent(product.priceMinor, product.compareAtMinor);
+  // One size and in stock: the card adds it straight to the cart. Several sizes need a choice, so those keep "View details".
+  const quickAdd = product.inStock && product.variantCount === 1;
   const detail = product.variantCount > 1 ? t("options", { count: product.variantCount }) : product.variantLabel;
 
   return (
     <article className="relative h-full">
-      <Link
+      <IntentLink
         href={`/products/${product.slug}`}
         className="group flex h-full flex-col rounded-2xl border border-line/50 bg-white p-2.5 shadow-[0_2px_16px_rgba(28,35,31,0.06)] transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(28,35,31,0.12)] active:scale-[0.985] sm:p-3"
       >
         <div className="relative aspect-square overflow-hidden rounded-xl bg-soft">
           {product.image ? (
-            <Image src={product.image.src} alt={product.image.alt} fill priority={priority}
+            <FadeImage src={product.image.src} alt={product.image.alt} fill priority={priority}
               sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+              className="object-cover group-hover:scale-[1.04]" />
           ) : null}
           {percent ? (
             <span className="absolute left-2 top-2 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold leading-none text-white">
@@ -42,7 +45,7 @@ export function ProductCard({ product, priority = false }: Props) {
             </span>
           ) : null}
           {!product.inStock ? (
-            <span className="absolute bottom-2 left-2 rounded-full bg-white px-2.5 py-1 text-xs font-medium leading-none text-heading">
+            <span className="absolute bottom-2 left-2 rounded-full bg-white/75 px-2.5 py-1 text-xs font-medium leading-none text-heading backdrop-blur-md">
               {t("outOfStock")}
             </span>
           ) : null}
@@ -57,11 +60,16 @@ export function ProductCard({ product, priority = false }: Props) {
             </span>
           ) : null}
         </div>
-        <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/80 bg-white px-3 text-[15px] font-medium text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-          {t("viewDetails")}
-        </span>
-      </Link>
+        {quickAdd ? (
+          <span aria-hidden="true" className="mt-auto block min-h-11" />
+        ) : (
+          <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/80 bg-white px-3 text-[15px] font-medium text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+            {t("viewDetails")}
+          </span>
+        )}
+      </IntentLink>
       <WishlistButton productId={product.id} name={product.name} />
+      {quickAdd ? <QuickAdd productId={product.id} /> : null}
     </article>
   );
 }

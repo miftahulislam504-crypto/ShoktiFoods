@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FadeImage } from "@/components/ui/FadeImage";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CloseIcon } from "@/components/layout/Icons";
@@ -20,8 +21,8 @@ export function Gallery({ images, name }: { images: MediaImage[]; name: string }
     <div>
       <button type="button" aria-label={t("zoom")} onClick={() => dialog.current?.showModal()}
         className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-card bg-soft">
-        <Image src={current.src} alt={alt} fill priority={index === 0} sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105" />
+        <FadeImage src={current.src} alt={alt} fill priority={index === 0} sizes="(min-width: 1024px) 560px, 100vw"
+          className="object-cover group-hover:scale-105" />
       </button>
 
       {images.length > 1 ? (
@@ -33,7 +34,7 @@ export function Gallery({ images, name }: { images: MediaImage[]; name: string }
                 className={`relative block h-16 w-16 overflow-hidden rounded-control bg-soft ${
                   i === index ? "border-2 border-primary" : "border border-line"
                 }`}>
-                <Image src={image.src} alt="" fill sizes="64px" className="object-cover" />
+                <FadeImage src={image.src} alt="" fill sizes="64px" className="object-cover" />
               </button>
             </li>
           ))}

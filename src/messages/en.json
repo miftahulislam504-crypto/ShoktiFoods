@@ -600,7 +600,11 @@
     "outOfStock": "Out of stock",
     "options": "{count, number} options",
     "discount": "{percent, number}% off",
-    "save": "Save {amount}"
+    "save": "Save {amount}",
+    "addToCart": "Add to cart",
+    "adding": "Adding...",
+    "added": "Added",
+    "addFailed": "Could not add. Try again."
   },
   "listing": {
     "shopTitle": "All products",
@@ -718,7 +722,11 @@
     "unavailableLine": "Out of stock. Remove it to continue.",
     "removedNotice": "Some items in your cart are no longer available and were left out.",
     "fixStock": "Remove the out-of-stock items to continue.",
-    "deliveryUnavailable": "Checkout is not available right now. Please call us to order."
+    "deliveryUnavailable": "Checkout is not available right now. Please call us to order.",
+    "drawerTitle": "Your cart",
+    "viewCart": "View cart",
+    "freeReached": "You get free delivery.",
+    "loadFailed": "Could not load your cart. Please try again."
   },
   "error": {
     "title": "Something went wrong",

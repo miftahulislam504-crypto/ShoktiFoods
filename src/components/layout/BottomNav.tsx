@@ -51,7 +51,7 @@ export function BottomNav({ cartCount }: { cartCount: number }) {
                 <span className="relative">
                   <Icon className="h-6 w-6" />
                   {badge ? (
-                    <span aria-hidden="true" className="absolute -right-2.5 -top-1.5 min-w-[18px] rounded-full bg-accent px-1 text-center text-[11px] font-semibold leading-[18px] text-white">
+                    <span key={badge} aria-hidden="true" className="badge-pop absolute -right-2.5 -top-1.5 min-w-[18px] rounded-full bg-accent px-1 text-center text-[11px] font-semibold leading-[18px] text-white">
                       {formatNumber(badge, locale)}
                     </span>
                   ) : null}

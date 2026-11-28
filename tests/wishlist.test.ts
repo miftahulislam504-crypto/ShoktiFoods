@@ -51,7 +51,7 @@ test("the wishlist and track-order pages are private: no robots access and a noi
 
 test("the heart button sits next to the product link, never inside it", () => {
   const card = read("src/components/product/ProductCard.tsx");
-  assert.ok(card.indexOf("</Link>") < card.indexOf("<WishlistButton"));
+  assert.ok(card.search(/<\/(?:Intent)?Link>/) < card.indexOf("<WishlistButton"));
 });
 
 test("the phone bottom bar is Home, Shop, Wishlist, Cart, Account", () => {

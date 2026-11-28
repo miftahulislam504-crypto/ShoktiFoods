@@ -26,7 +26,7 @@ export function checkWebQuality(files) {
 
     for (const m of text.matchAll(/<img[\s>]/g)) add(file, text, m.index, "use next/image, not a raw <img> (sizes, formats and lazy loading)");
 
-    for (const m of text.matchAll(/<Image\b/g)) {
+    for (const m of text.matchAll(/<(?:Fade)?Image\b/g)) {
       const tag = tagAt(text, m.index);
       if (!/\balt=/.test(tag)) add(file, text, m.index, "<Image> without alt (use alt=\"\" for decoration)");
       if (!/\bsizes=/.test(tag)) add(file, text, m.index, "<Image> without sizes (the browser would download the largest file)");

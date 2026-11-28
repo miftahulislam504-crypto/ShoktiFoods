@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/ui/FadeImage";
 import type { CategoryCard } from "@/features/catalog/categories";
 import { Link } from "@/i18n/navigation";
 import { isWideImage } from "@/lib/category-label";
@@ -18,7 +18,7 @@ export function CategoryScroller({ categories }: { categories: CategoryCard[] })
             <Link href={`/categories/${slug}`} className="group block">
               <span className="relative block aspect-square overflow-hidden rounded-[22px] bg-soft shadow-[0_3px_14px_rgba(28,35,31,0.08)] ring-1 ring-line/70 transition duration-300 ease-out group-hover:shadow-[0_8px_22px_rgba(28,35,31,0.14)] group-hover:ring-primary/60 group-active:scale-[0.97]">
                 {image ? (
-                  <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 144px, 112px"
+                  <FadeImage src={image.src} alt="" fill sizes="(min-width: 1024px) 144px, 112px"
                     className={`object-cover ${wide ? "object-[25%_50%]" : "origin-bottom scale-[1.35] object-bottom"}`} />
                 ) : null}
               </span>
