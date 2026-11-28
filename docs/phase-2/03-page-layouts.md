@@ -43,7 +43,7 @@ Roles at start: Owner and Manager. New orders trigger an email to the owner and 
 Order: pending, confirmed, processing, dispatched, delivered, cancelled. Payment: unpaid (COD), pending verification, paid, failed, refunded.
 
 ## Phase 8 revision: header, bottom bar, footer
-- **Header, phones:** menu button, centred logo, language and cart (with count badge); a full-width search field sits under it and scrolls away, so the sticky part stays 64 px. From 1024 px the header is one row (logo, menu, language, search, cart, account). "Track order" is not in the header: there is no tracking page (guests see their confirmation page for one day; customers use My orders).
+- **Header, phones:** menu button with the logo beside it (left), language and cart (right) (with count badge); a full-width search field sits under it and scrolls away, so the sticky part stays 64 px. From 1024 px the header is one row (logo, menu, language, search, cart, account). "Track order" is not in the header: there is no tracking page (guests see their confirmation page for one day; customers use My orders).
 - **Bottom bar, phones:** Home, Shop, Cart (badge), Account. The owner's file lists Wishlist as the second tab; a wishlist is a later enhancement in the plan and is not built, so Home takes its place. The bar is hidden on the product page (its purchase bar takes the bottom) and in checkout.
 - **Floating contact button:** one round WhatsApp button, drawn only when a valid WhatsApp number is saved. Above the bottom bar on phones, bottom right on desktop.
 - **Brand story:** the deep green full-width band in the middle of the home page (white text). Not drawn until the owner writes a story.

@@ -596,9 +596,7 @@
     "allCategories": "All categories"
   },
   "card": {
-    "viewDetails": "View details",
     "outOfStock": "Out of stock",
-    "options": "{count, number} options",
     "discount": "{percent, number}% off",
     "save": "Save {amount}",
     "addToCart": "Add to cart",

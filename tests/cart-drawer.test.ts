@@ -30,9 +30,10 @@ test("the free-delivery bar reaches 100 only when delivery is free, and hides wh
   assert.equal(freeDeliveryPercent({ ...cart, remainingForFreeMinor: null }), null);
 });
 
-test("the card adds straight to the cart only for one in-stock size, outside the card link", () => {
+test("the card adds straight to the cart for every in-stock product, outside the card link", () => {
   const card = read("src/components/product/ProductCard.tsx");
-  assert.match(card, /product\.inStock && product\.variantCount === 1/);
+  assert.match(card, /const quickAdd = product\.inStock;/);
+  assert.doesNotMatch(card, /viewDetails/);
   assert.ok(card.search(/<\/(?:Intent)?Link>/) < card.indexOf("<QuickAdd"));
 });
 

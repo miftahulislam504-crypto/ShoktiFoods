@@ -56,7 +56,7 @@ The owner asked for the best choice. Reasons below come from the OpenNext and Cl
 | In the file | Done | Note |
 |---|---|---|
 | Deep green `#1F5A3D`, off-white page `#F2EFE7`, white cards with `#DDD8CB` border, text `#1C231F` / `#5B645E`, one terracotta accent | Yes (`globals.css`, `design-tokens.json`, `docs/phase-2/02-design-system.md`) | Accent darkened to `#B84E27` and muted text to `#5F6963` so small text reaches 4.5:1 contrast; tested |
-| Header: menu, centred logo, track order and cart with badge, full-width search below | Yes | Language switch stays in the header. Track order is a van icon beside the menu button on phones and in the icon row on desktop (`docs/phase-8/02-wishlist-track-order.md`) |
+| Header: menu and logo side by side (left), track order and cart (right) with badge, full-width search below | Yes | Language switch stays in the header. Track order is a van icon beside the menu button on phones and in the icon row on desktop (`docs/phase-8/02-wishlist-track-order.md`) |
 | Bottom bar of four | Yes: Shop, Wishlist, Cart, Account | Home is the logo (Home was in the bar before the wishlist was added). Hidden on the product page (purchase bar) and in checkout |
 | One floating contact button (WhatsApp) | Yes | Drawn only when a valid WhatsApp number is saved in admin settings |
 | Deep green full-width band in the middle | Yes: the brand story section | Appears when the owner writes the story |

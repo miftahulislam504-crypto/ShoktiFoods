@@ -23,9 +23,8 @@ export function ProductCard({ product, priority = false }: Props) {
   const t = useTranslations("card");
   const locale = useLocale() as Locale;
   const percent = discountPercent(product.priceMinor, product.compareAtMinor);
-  // One size and in stock: the card adds it straight to the cart. Several sizes need a choice, so those keep "View details".
-  const quickAdd = product.inStock && product.variantCount === 1;
-  const detail = product.variantCount > 1 ? t("options", { count: product.variantCount }) : product.variantLabel;
+  // Every in-stock product gets "Add to cart" on the card. For a product with several sizes it adds the cheapest in-stock size.
+  const quickAdd = product.inStock;
 
   return (
     <article className="relative h-full">
@@ -51,9 +50,8 @@ export function ProductCard({ product, priority = false }: Props) {
           ) : null}
         </div>
         <h3 className="mt-3 line-clamp-2 min-h-12 text-[15px] font-semibold leading-6 text-heading sm:text-base">{product.name}</h3>
-        {detail ? <p className="mt-0.5 text-[13px] text-muted">{detail}</p> : null}
         <div className="mb-3 mt-1.5 min-h-[3.25rem]">
-          <Price minor={product.priceMinor} compareAtMinor={product.compareAtMinor} from={product.variantCount > 1} />
+          <Price minor={product.priceMinor} compareAtMinor={product.compareAtMinor} />
           {percent && product.compareAtMinor ? (
             <span className="mt-1.5 inline-block rounded-full bg-soft px-2.5 py-0.5 text-xs font-medium text-primary">
               {t("save", { amount: formatTaka(product.compareAtMinor - product.priceMinor, locale) })}
@@ -63,8 +61,8 @@ export function ProductCard({ product, priority = false }: Props) {
         {quickAdd ? (
           <span aria-hidden="true" className="mt-auto block min-h-11" />
         ) : (
-          <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/80 bg-white px-3 text-[15px] font-medium text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-            {t("viewDetails")}
+          <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-soft px-3 text-[15px] font-medium text-muted">
+            {t("outOfStock")}
           </span>
         )}
       </IntentLink>

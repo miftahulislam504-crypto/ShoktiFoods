@@ -33,7 +33,7 @@ export interface ProductCard {
   priceMinor: number;
   /** Previous price. Present only when it is higher than the current price. */
   compareAtMinor: number | null;
-  /** Size or weight of the cheapest variant; shown on the card only for single-variant products. */
+  /** Size or weight of the cheapest variant. The product card no longer shows it. */
   variantLabel: string | null;
   variantCount: number;
   inStock: boolean;

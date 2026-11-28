@@ -596,9 +596,7 @@
     "allCategories": "সব ক্যাটাগরি"
   },
   "card": {
-    "viewDetails": "বিস্তারিত দেখুন",
     "outOfStock": "স্টক শেষ",
-    "options": "{count, number}টি অপশন",
     "discount": "{percent, number}% ছাড়",
     "save": "{amount} সাশ্রয়",
     "addToCart": "কার্টে যোগ করুন",

@@ -6,7 +6,7 @@ import { getCart } from "./load";
 import { readCartEntries, writeCartEntries } from "./cart-store";
 import { addEntry, cartCount, isUuid, MAX_QUANTITY, removeEntry, setEntryQuantity } from "./cookie";
 
-export type AddToCartResult = { ok: true; count: number } | { ok: false; error: "invalid" | "unavailable" | "options" };
+export type AddToCartResult = { ok: true; count: number } | { ok: false; error: "invalid" | "unavailable" };
 
 /** Add to cart from the product page. Only variants that are published, active and in stock can be added. */
 export async function addToCartAction(variantId: string, quantity: number): Promise<AddToCartResult> {
@@ -41,17 +41,27 @@ export async function updateCartLineAction(formData: FormData): Promise<void> {
 }
 
 /**
- * Quick add from a product card: one piece of the product's only size. Products with several sizes need a choice,
- * so they answer "options" and the card sends the customer to the product page instead.
+ * Quick add from a product card: one piece. A product with one size adds that size; a product with several sizes
+ * adds the cheapest one that is in stock (the same size the card's price comes from). The customer can change
+ * the size or quantity in the cart.
  */
 export async function quickAddAction(productId: string): Promise<AddToCartResult> {
   if (!isUuid(productId)) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { data } = await supabase.from("variant_availability").select("variant_id, in_stock").eq("product_id", productId);
-  const variants = data ?? [];
-  if (variants.length > 1) return { ok: false, error: "options" };
-  if (variants.length === 0 || !variants[0].in_stock) return { ok: false, error: "unavailable" };
-  return addToCartAction(variants[0].variant_id, 1);
+  const inStock = (data ?? []).filter((v) => v.in_stock).map((v) => v.variant_id);
+  if (inStock.length === 0) return { ok: false, error: "unavailable" };
+  if (inStock.length === 1) return addToCartAction(inStock[0], 1);
+
+  const { data: cheapest } = await supabase
+    .from("product_variants")
+    .select("id")
+    .in("id", inStock)
+    .order("price_minor", { ascending: true })
+    .order("sort_order", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return addToCartAction(cheapest?.id ?? inStock[0], 1);
 }
 
 export interface DrawerLine {
