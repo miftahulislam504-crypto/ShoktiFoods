@@ -7,8 +7,8 @@ interface Props {
   withSidebar?: boolean;
 }
 
-const FULL = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4";
-const NARROW = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4";
+const FULL = "grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-4";
+const NARROW = "grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 xl:grid-cols-4";
 
 /** 2 columns on phones, 3 from 768 px, 4 from 1024 px (1280 px beside the sidebar). */
 export function ProductGrid({ products, withSidebar = false }: Props) {
