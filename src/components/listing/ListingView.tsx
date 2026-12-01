@@ -46,7 +46,7 @@ export async function ListingView({ locale, basePath, params, title, intro, crum
   );
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-4 lg:px-8">
+    <div className="mx-auto max-w-[1200px] px-2.5 pb-16 pt-4 sm:px-5 lg:px-8">
       <Breadcrumbs items={crumbs} />
       <header className="py-4">
         <h1 className="text-[28px] font-semibold leading-[38px] text-heading lg:text-4xl lg:leading-[46px]">{title}</h1>

@@ -35,9 +35,9 @@ export function QuickAdd({ productId }: { productId: string }) {
 
   const label = pending ? t("adding") : state === "added" ? t("added") : state === "error" ? t("addFailed") : t("addToCart");
   return (
-    <div className="absolute inset-x-2 bottom-2 sm:inset-x-2.5 sm:bottom-2.5">
+    <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3">
       <button type="button" onClick={add} disabled={pending}
-        className={`inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border-[1.5px] px-2 text-sm font-semibold transition duration-200 ease-out active:scale-[0.97] disabled:opacity-70 ${
+        className={`inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border-[1.5px] px-2 text-sm font-medium transition duration-200 ease-out active:scale-[0.97] disabled:opacity-70 ${
           state === "error" ? "border-error bg-white text-error" : state === "added" ? "border-primary bg-primary text-white" : "border-primary bg-white text-primary hover:bg-primary hover:text-white"
         }`}>
         {state === "added" ? (

@@ -27,16 +27,16 @@ export function ProductCard({ product, priority = false }: Props) {
     <article className="relative h-full">
       <IntentLink
         href={`/products/${product.slug}`}
-        className="group flex h-full flex-col rounded-[10px] border border-line/60 bg-white p-2 shadow-[0_1px_3px_rgba(28,35,31,0.06),0_6px_18px_rgba(31,90,61,0.08)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_26px_rgba(31,90,61,0.18)] active:scale-[0.985] sm:p-2.5"
+        className="group flex h-full flex-col rounded-[10px] border border-line/60 bg-white p-2.5 shadow-[0_1px_3px_rgba(28,35,31,0.06),0_6px_18px_rgba(31,90,61,0.08)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_26px_rgba(31,90,61,0.18)] active:scale-[0.985] sm:p-3"
       >
-        <div className="shine relative aspect-square overflow-hidden rounded-lg bg-gradient-to-b from-white to-soft/70">
+        <div className="shine relative aspect-[100/110] overflow-hidden rounded-lg bg-gradient-to-b from-white to-soft/70">
           {product.image ? (
             <FadeImage src={product.image.src} alt={product.image.alt} fill priority={priority}
               sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
               className="object-cover group-hover:scale-[1.04]" />
           ) : null}
           {percent ? (
-            <span className="absolute left-0 top-2 z-[1] rounded-r-md bg-gradient-to-br from-[#3ccf86] to-[#1b8a52] py-1 pl-2 pr-2.5 text-[11px] font-bold leading-none text-white shadow-[0_2px_6px_rgba(27,138,82,0.4)] sm:text-xs">
+            <span className="absolute left-0 top-2 z-[1] rounded-r-md bg-gradient-to-br from-[#3ccf86] to-[#1b8a52] py-1 pl-2 pr-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_6px_rgba(27,138,82,0.4)] sm:text-xs">
               {t("discount", { percent })}
             </span>
           ) : null}
@@ -46,14 +46,14 @@ export function ProductCard({ product, priority = false }: Props) {
             </span>
           ) : null}
         </div>
-        <h3 className="mt-2.5 line-clamp-2 min-h-10 text-[14px] font-medium leading-5 text-heading sm:min-h-11 sm:text-[15px] sm:leading-[22px]">{product.name}</h3>
-        <div className="mb-2.5 mt-1 min-h-7">
+        <h3 className="mt-3.5 line-clamp-2 min-h-[2.75rem] text-[14px] font-normal leading-[22px] text-heading sm:min-h-12 sm:text-[15px] sm:leading-6">{product.name}</h3>
+        <div className="mb-3.5 mt-2 min-h-8">
           <Price minor={product.priceMinor} compareAtMinor={product.compareAtMinor} />
         </div>
         {quickAdd ? (
-          <span aria-hidden="true" className="mt-auto block min-h-10" />
+          <span aria-hidden="true" className="mt-auto block min-h-11" />
         ) : (
-          <span className="mt-auto inline-flex min-h-10 items-center justify-center rounded-lg border border-line bg-soft px-3 text-sm font-medium text-muted">
+          <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-soft px-3 text-sm font-medium text-muted">
             {t("outOfStock")}
           </span>
         )}

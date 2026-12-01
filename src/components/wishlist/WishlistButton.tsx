@@ -27,7 +27,7 @@ export function WishlistButton({ productId, name, variant = "icon" }: { productI
   }
   return (
     <button type="button" aria-pressed={saved} aria-label={t("buttonNamed", { name })} onClick={toggle}
-      className="group/heart absolute right-2.5 top-2.5 z-10 inline-flex h-11 w-11 items-center justify-center sm:right-3 sm:top-3">
+      className="group/heart absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center sm:right-3.5 sm:top-3.5">
       <span className={`inline-flex h-8 w-8 items-center justify-center rounded-full border bg-white shadow-[0_2px_6px_rgba(28,35,31,0.12)] transition-colors group-hover/heart:border-primary ${
         saved ? "border-primary text-primary" : "border-line text-heading"
       }`}>
