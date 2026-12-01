@@ -10,7 +10,7 @@ import { isWideImage } from "@/lib/category-label";
  */
 export function CategoryScroller({ categories }: { categories: CategoryCard[] }) {
   return (
-    <ul className="no-scrollbar -mx-2.5 flex scroll-px-2.5 snap-x gap-2.5 overflow-x-auto scroll-smooth px-2.5 pb-2 lg:scroll-px-0 lg:mx-0 lg:gap-4 lg:px-0">
+    <ul className="no-scrollbar -mx-2 flex scroll-px-2 snap-x gap-2.5 overflow-x-auto scroll-smooth px-2 pb-2 lg:scroll-px-0 lg:mx-0 lg:gap-4 lg:px-0">
       {categories.map(({ slug, name, image }) => {
         const wide = isWideImage(image?.width ?? null, image?.height ?? null);
         return (

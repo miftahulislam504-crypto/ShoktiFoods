@@ -59,13 +59,13 @@ export default async function HomePage({ params }: Props) {
       <h1 className="sr-only">{t("srHeading")}</h1>
 
       {heroes.length > 0 ? (
-        <div className="mx-auto max-w-[1200px] px-2.5 pt-3 sm:px-5 lg:px-8 lg:pt-6">
+        <div className="mx-auto max-w-[1200px] px-2 pt-3 sm:px-5 lg:px-8 lg:pt-6">
           <BannerSlider banners={heroes} />
         </div>
       ) : null}
 
       {categories.length > 0 ? (
-        <section aria-labelledby="categories-title" className="mx-auto max-w-[1200px] px-2.5 pt-6 sm:px-4 lg:px-8 lg:pt-12">
+        <section aria-labelledby="categories-title" className="mx-auto max-w-[1200px] px-2 pt-6 sm:px-4 lg:px-8 lg:pt-12">
           <h2 id="categories-title" className="mb-6 text-center text-[22px] font-medium leading-8 tracking-tight text-heading lg:text-[28px] lg:leading-10">{t("categoriesTitle")}</h2>
           <CategoryScroller categories={categories} />
         </section>

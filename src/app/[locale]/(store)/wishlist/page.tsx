@@ -25,7 +25,7 @@ export default async function WishlistPage({ params }: Props) {
   const unavailable = ids.length - products.length;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-2.5 pb-16 pt-6 sm:px-5 lg:px-8">
+    <div className="mx-auto max-w-[1200px] px-2 pb-16 pt-6 sm:px-5 lg:px-8">
       <h1 className="text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("title")}</h1>
       {products.length > 0 ? <p className="mt-1 text-[15px]">{t("count", { count: products.length })}</p> : null}
       {unavailable > 0 ? <p role="status" className="mt-4 rounded-control bg-soft px-3 py-2 text-sm text-heading">{t("removedNotice")}</p> : null}
