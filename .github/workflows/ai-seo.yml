@@ -2,6 +2,8 @@
 # or category is published. It only calls the site; the work happens in the site
 # (src/app/api/seo/run) and the Groq key never leaves Cloudflare.
 # Setup: docs/phase-9/02-ai-seo.md
+# Cloudflare's free Bot Fight Mode challenges calls from GitHub to shoktifoods.com and cannot be skipped by a rule,
+# so set the repository variable SITE_URL to the Worker's workers.dev address (it has no bot check).
 name: AI SEO text
 
 on:
@@ -34,7 +36,7 @@ jobs:
               -H "Authorization: Bearer $SEO_CRON_SECRET" "$site/api/seo/run" || true)
             echo "call $call: HTTP $code $(cat response.json 2>/dev/null)"
             if [ "$code" != "200" ]; then
-              echo "::error::HTTP $code. 401 = secret differs from Cloudflare, 503 = GROQ_API_KEY missing, 403 = Cloudflare firewall blocked GitHub (see docs/phase-9/02-ai-seo.md)"
+              echo "::error::HTTP $code. 401 = secret differs from Cloudflare, 503 = GROQ_API_KEY missing, 403 = Cloudflare showed a bot check to GitHub: set the repository variable SITE_URL to the workers.dev address (see docs/phase-9/02-ai-seo.md)"
               exit 1
             fi
             claimed=$(sed -n 's/.*"claimed":\([0-9][0-9]*\).*/\1/p' response.json)

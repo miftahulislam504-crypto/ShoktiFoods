@@ -43,7 +43,7 @@ The Groq key lives only in Cloudflare. GitHub holds only the shared secret that 
 | `GROQ_MODEL` | Optional |
 
    Deploy again after adding them.
-4. **GitHub** (Settings, Secrets and variables, Actions): add the secret `SEO_CRON_SECRET` with **the same value**. Optional variable `SITE_URL` if the address is not `https://shoktifoods.com`.
+4. **GitHub** (Settings, Secrets and variables, Actions): add the secret `SEO_CRON_SECRET` with **the same value**. Then, on the **Variables** tab, add `SITE_URL` = the Worker's workers.dev address, for example `https://shoktifoods.<your-name>.workers.dev` (Cloudflare, Workers, shoktifoods, Settings, Domains & routes shows it; switch the workers.dev route on if it is off). Without this, Cloudflare's free Bot Fight Mode usually shows GitHub a bot check (HTTP 403). The page canonical links still point to `shoktifoods.com`, so the workers.dev address does not create duplicate pages for Google.
 5. **Try it.** Actions, AI SEO text, Run workflow. A line like `call 1: HTTP 200 {"claimed":0,"done":0,"retry":0}` means it works and nothing was due.
 
 ## Test it with one product
@@ -69,7 +69,7 @@ Use `'category'` and `public.categories` for categories. The workflow then works
 | Workflow says HTTP 401 | `SEO_CRON_SECRET` differs between GitHub and Cloudflare, or is shorter than 24 characters. |
 | HTTP 503 | `GROQ_API_KEY` is not set on Cloudflare (or the site was not deployed after adding it). |
 | HTTP 502 | Groq refused the key. Check it and the model name. The jobs are given back and no try is used up. |
-| HTTP 403 | Cloudflare's firewall blocked GitHub. Add a WAF custom rule that skips challenges for the path `/api/seo/run` with the header `Authorization` present. |
+| HTTP 403 and a page full of `__cf_chl` in the log | Cloudflare's bot check answered instead of the site. On the free plan, Bot Fight Mode **cannot be skipped by a WAF rule** (Cloudflare's own documentation says so). Fix: set the GitHub variable `SITE_URL` to the workers.dev address (step 4). Other ways: turn Bot Fight Mode off (Security, Settings, Bot traffic), which weakens protection for the whole shop, or use a paid plan with Super Bot Fight Mode, which accepts a skip rule. |
 | A job keeps `tries = 4` | Look at `last_error` in `ai_seo_jobs`. After fixing the cause: `update public.ai_seo_jobs set tries = 0, claimed_at = null where done_at is null;` |
 | Bad Bengali | Try another `GROQ_MODEL`. Models differ a lot in Bengali. Compare on three or four products first. |
 
