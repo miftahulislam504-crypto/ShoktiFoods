@@ -15,6 +15,7 @@ import { redirectIfRenamed } from "@/features/catalog/redirects";
 import { getContactInfo, getDeliveryInfo, getPaymentWallets } from "@/features/content/settings";
 import { isLocale } from "@/i18n/locales";
 import { formatPhone, toE164 } from "@/lib/contact";
+import { BRAND_NAME } from "@/lib/brand-name";
 import { getPublicEnv } from "@/lib/env";
 import { breadcrumbLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -108,7 +109,7 @@ export default async function ProductPage({ params }: Props) {
         description: product.summary ?? product.description?.slice(0, 300) ?? null,
         url,
         images: product.images.map((image) => image.src),
-        brand: "ShoktiFoods",
+        brand: BRAND_NAME,
         variants: product.variants.map((v) => ({ sku: v.sku, label: v.label, priceMinor: v.priceMinor, inStock: v.inStock })),
       })} />
     </div>

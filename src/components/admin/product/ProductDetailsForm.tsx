@@ -30,6 +30,10 @@ export async function ProductDetailsForm({ product, categories }: { product: Adm
       <BilingualField name="storage" label={t("storage")} values={r} area rows={2} maxLength={500} />
       <BilingualField name="seo_title" label={t("seoTitle")} values={r} maxLength={70} />
       <BilingualField name="seo_description" label={t("seoDescription")} values={r} area rows={2} maxLength={170} />
+      <div>
+        <Field name="search_keywords" label={t("searchKeywords")} defaultValue={String(r.search_keywords ?? "")} maxLength={400} />
+        <p className="mt-1 text-sm text-muted">{t("searchKeywordsHint")}</p>
+      </div>
       <CheckField name="is_featured" label={t("featured")} checked={r.is_featured} />
     </AdminForm>
   );

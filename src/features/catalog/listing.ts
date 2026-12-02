@@ -50,7 +50,7 @@ export async function listProducts(options: ListOptions): Promise<ListResult> {
     if (params.q) {
       const term = `*${params.q}*`;
       query = query.or(
-        `name_bn.ilike.${term},name_en.ilike.${term},summary_bn.ilike.${term},summary_en.ilike.${term}`,
+        `name_bn.ilike.${term},name_en.ilike.${term},summary_bn.ilike.${term},summary_en.ilike.${term},search_keywords.ilike.${term}`,
       );
     }
     if (params.minTaka !== null) query = query.gte("price_minor", params.minTaka * 100);

@@ -7,5 +7,5 @@ export const BRAND_LOGO = {
   src: "/brand/shoktifoods-logo.webp",
   width: 600,
   height: 302,
-  alt: "ShoktiFoods",
+  alt: "Shokti Foods",
 } as const;

@@ -24,11 +24,12 @@ export function breadcrumbLd(crumbs: Crumb[]) {
   };
 }
 
-export function websiteLd(input: { name: string; url: string; searchUrlTemplate: string; language: string }) {
+export function websiteLd(input: { name: string; alternateName?: string[]; url: string; searchUrlTemplate: string; language: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: input.name,
+    ...(input.alternateName?.length ? { alternateName: input.alternateName } : {}),
     url: input.url,
     inLanguage: input.language,
     potentialAction: {
@@ -41,6 +42,7 @@ export function websiteLd(input: { name: string; url: string; searchUrlTemplate:
 
 export interface OrganizationInput {
   name: string;
+  alternateName?: string[];
   url: string;
   logoUrl: string | null;
   telephone: string | null; // E.164
@@ -53,6 +55,7 @@ export function organizationLd(input: OrganizationInput) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: input.name,
+    ...(input.alternateName?.length ? { alternateName: input.alternateName } : {}),
     url: input.url,
     ...(input.logoUrl ? { logo: input.logoUrl } : {}),
     ...(input.telephone

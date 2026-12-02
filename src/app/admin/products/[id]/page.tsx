@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AiSeoNote } from "@/components/admin/product/AiSeoNote";
 import { AttributesPanel } from "@/components/admin/product/AttributesPanel";
 import { ImagesPanel } from "@/components/admin/product/ImagesPanel";
 import { ProductDetailsForm } from "@/components/admin/product/ProductDetailsForm";
@@ -26,6 +27,7 @@ export default async function EditProductPage({ params, searchParams }: Props) {
       <Notice saved={sp.saved} error={sp.error} />
       <div className="space-y-6">
         <StatusPanel product={product} />
+        <AiSeoNote productId={product.row.id} row={product.row} />
         <Panel title={t("details")}><ProductDetailsForm product={product} categories={categories} /></Panel>
         <VariantsPanel product={product} />
         <ImagesPanel product={product} />

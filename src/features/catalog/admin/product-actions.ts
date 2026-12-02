@@ -12,7 +12,7 @@ import { isUuid } from "@/features/cart/cookie";
 import { isPublishStatus } from "./queries";
 import { newProductSchema, OPTIONAL_TEXT, productSchema, PRODUCT_FIELDS } from "./schemas";
 
-const optionalKeys = OPTIONAL_TEXT.flatMap((n) => [`${n}_bn`, `${n}_en`]);
+const optionalKeys = [...OPTIONAL_TEXT.flatMap((n) => [`${n}_bn`, `${n}_en`]), "search_keywords"];
 
 /** Creates a draft product (slug, category, names) and opens it for the rest of the details. */
 export async function createProductAction(_prev: FormState, fd: FormData): Promise<FormState> {

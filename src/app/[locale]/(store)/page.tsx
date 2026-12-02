@@ -13,6 +13,7 @@ import { getBrandStory } from "@/features/content/brand-story";
 import { getContactInfo } from "@/features/content/settings";
 import { isLocale } from "@/i18n/locales";
 import { BRAND_LOGO } from "@/lib/brand-logo";
+import { BRAND_ALTERNATE_NAMES, BRAND_NAME } from "@/lib/brand-name";
 import { toE164 } from "@/lib/contact";
 import { getPublicEnv } from "@/lib/env";
 import { organizationLd, websiteLd } from "@/lib/seo/json-ld";
@@ -52,7 +53,8 @@ export default async function HomePage({ params }: Props) {
     getContactInfo(locale),
   ]);
 
-  const homeUrl = localeUrl(siteUrl, locale, "/");
+  // Google wants the site name on the home page of the domain: the root address, not /en or /bn.
+  const rootUrl = new URL("/", siteUrl).toString();
   return (
     <>
       {/* The owner removed the visible headline; this heading is for screen readers and search engines only. */}
@@ -76,16 +78,18 @@ export default async function HomePage({ params }: Props) {
       {campaign ? <section className="mx-auto mt-12 max-w-[1200px] px-5 lg:mt-16 lg:px-8"><Banner banner={campaign} /></section> : null}
 
       <JsonLd data={organizationLd({
-        name: "ShoktiFoods",
-        url: homeUrl,
+        name: BRAND_NAME,
+        alternateName: BRAND_ALTERNATE_NAMES,
+        url: rootUrl,
         logoUrl: new URL(BRAND_LOGO.src, siteUrl).toString(),
         telephone: contact.phone ? toE164(contact.phone) : null,
         address: contact.address,
         sameAs: contact.facebookUrl ? [contact.facebookUrl] : [],
       })} />
       <JsonLd data={websiteLd({
-        name: "ShoktiFoods",
-        url: homeUrl,
+        name: BRAND_NAME,
+        alternateName: BRAND_ALTERNATE_NAMES,
+        url: rootUrl,
         searchUrlTemplate: `${localeUrl(siteUrl, locale, "/search")}?q={search_term_string}`,
         language: locale,
       })} />

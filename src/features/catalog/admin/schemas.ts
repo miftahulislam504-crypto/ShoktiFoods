@@ -10,7 +10,7 @@ export const BILINGUAL = ["name", "summary", "description", "origin", "ingredien
 export const OPTIONAL_TEXT = BILINGUAL.filter((n) => n !== "name");
 
 export const PRODUCT_FIELDS = [
-  "slug", "category_id", "sort_order",
+  "slug", "category_id", "sort_order", "search_keywords",
   ...BILINGUAL.flatMap((n) => [`${n}_bn`, `${n}_en`]),
 ] as const;
 
@@ -26,6 +26,7 @@ export const productSchema = z.object({
   storage_bn: text(500), storage_en: text(500),
   seo_title_bn: text(70, "seoTitleLong"), seo_title_en: text(70, "seoTitleLong"),
   seo_description_bn: text(170, "seoDescriptionLong"), seo_description_en: text(170, "seoDescriptionLong"),
+  search_keywords: text(400),
 });
 
 export const newProductSchema = productSchema.pick({ slug: true, category_id: true, name_bn: true, name_en: true });

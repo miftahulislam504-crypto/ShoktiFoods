@@ -10,6 +10,7 @@ const productInput = () => ({
   slug: "pure-honey", category_id: ID, sort_order: "1", name_bn: "খাঁটি মধু", name_en: "Pure honey",
   summary_bn: "", summary_en: "", description_bn: "", description_en: "", origin_bn: "", origin_en: "",
   ingredients_bn: "", ingredients_en: "", storage_bn: "", storage_en: "", seo_title_bn: "", seo_title_en: "", seo_description_bn: "", seo_description_en: "",
+  search_keywords: "",
 });
 const errorsOf = (r: { success: boolean; error?: unknown }) => (r.success ? {} : fieldErrorsFrom(r.error as Parameters<typeof fieldErrorsFrom>[0]));
 
@@ -20,6 +21,11 @@ test("a product needs a clean slug, a category and names in both languages", () 
   assert.equal(errorsOf(productSchema.safeParse({ ...productInput(), name_bn: " " })).name_bn, "nameRequired");
   assert.equal(errorsOf(productSchema.safeParse({ ...productInput(), seo_title_en: "x".repeat(71) })).seo_title_en, "seoTitleLong");
   assert.equal(errorsOf(productSchema.safeParse({ ...productInput(), sort_order: "1.5" })).sort_order, "orderInvalid");
+});
+
+test("search keywords are optional and capped at 400 characters", () => {
+  assert.ok(productSchema.safeParse({ ...productInput(), search_keywords: "modhu, madhu, honey" }).success);
+  assert.equal(productSchema.safeParse({ ...productInput(), search_keywords: "a".repeat(401) }).success, false);
 });
 
 test("the new-product form needs only slug, category and names", () => {

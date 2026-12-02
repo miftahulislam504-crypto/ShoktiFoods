@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteName": "ShoktiFoods",
+    "siteName": "Shokti Foods",
     "description": "Honey, ghee, jaggery, nuts and dry foods. Delivery across Bangladesh."
   },
   "common": {
@@ -30,7 +30,7 @@
   "home": {
     "categoriesTitle": "Categories",
     "noCategories": "No categories have been added yet.",
-    "srHeading": "ShoktiFoods: honey, ghee, jaggery, nuts and dry foods",
+    "srHeading": "Shokti Foods",
     "featuredTitle": "Featured products",
     "viewAll": "View all products",
     "allProductsTitle": "Just for You",
@@ -265,6 +265,10 @@
       "storage": "Storage instructions",
       "seoTitle": "SEO title",
       "seoDescription": "SEO description",
+      "searchKeywords": "Search keywords",
+      "searchKeywordsHint": "Words people type that are not in the name, for example Banglish spellings. Separate with commas. Used by the shop search only; the AI fills this for you.",
+      "aiNoteTitle": "Written by AI",
+      "aiNoteBody": "These fields were still empty an hour after publishing, so the AI filled them. Read them and change anything that is not right. Once you edit a field it is yours and is not listed here. The AI never changes text you wrote.",
       "variantsHint": "A variant is one size or pack with its own SKU and price. Prices are in taka. Stock is changed on the Stock page.",
       "newVariant": "Add a variant",
       "addVariant": "Add variant",
