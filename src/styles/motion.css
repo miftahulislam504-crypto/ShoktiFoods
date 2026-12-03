@@ -24,10 +24,14 @@ main { animation: page-in 200ms ease-out; }
   dialog[data-sheet][open] { animation: sheet-in-start 280ms var(--ease-out) both; }
   dialog[data-sheet="bottom"][open] { animation-name: sheet-in-bottom; }
   dialog[data-sheet][open]::backdrop { animation: backdrop-in 240ms ease-out both; }
+  /* The offer popup grows in from slightly smaller while the backdrop fades. */
+  dialog[data-popup][open] { animation: popup-in 280ms var(--ease-out) both; }
+  dialog[data-popup][open]::backdrop { animation: backdrop-in 240ms ease-out both; }
 }
 @keyframes sheet-in-start { from { transform: translateX(-100%); } }
 @keyframes sheet-in-bottom { from { transform: translateY(100%); } }
 @keyframes backdrop-in { from { opacity: 0; } }
+@keyframes popup-in { from { opacity: 0; transform: translateY(12px) scale(0.94); } }
 
 /* Cart and wishlist badges pop when the number changes (the element is re-created with a new key). */
 @keyframes badge-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }

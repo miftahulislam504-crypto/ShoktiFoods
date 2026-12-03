@@ -5,7 +5,7 @@ import { pickLocalized } from "@/lib/localized";
 import { toMediaImage, type MediaImage, type MediaRow } from "@/lib/media";
 import { createClient } from "@/lib/supabase/server";
 
-export type BannerPlacement = "home_hero" | "home_campaign";
+export type BannerPlacement = "home_hero" | "home_campaign" | "home_popup";
 
 export interface Banner {
   image: MediaImage;

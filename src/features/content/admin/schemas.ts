@@ -17,7 +17,7 @@ export const newPageSchema = pageSchema.pick({ slug: true, title_bn: true, title
 
 // A banner link is a path on this site or an https address, like the database check.
 const link = z.string().trim().max(300, "textLong").refine((v) => v === "" || /^(\/(?!\/)|https:\/\/)\S*$/.test(v), "linkInvalid");
-export const BANNER_PLACEMENTS = ["home_hero", "home_campaign"] as const;
+export const BANNER_PLACEMENTS = ["home_hero", "home_campaign", "home_popup"] as const;
 export const BANNER_FIELDS = ["placement", "title_bn", "title_en", "link_url", "sort_order", "status", "starts_at", "ends_at"] as const;
 export const bannerSchema = z.object({
   placement: z.string().refine((v) => (BANNER_PLACEMENTS as readonly string[]).includes(v), "invalid"),

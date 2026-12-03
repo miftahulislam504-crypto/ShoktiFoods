@@ -32,6 +32,8 @@
     "noCategories": "No categories have been added yet.",
     "srHeading": "Shokti Foods",
     "heroEyebrow": "Fresh. Natural. Premium.",
+    "popupLabel": "Special offer",
+    "popupClose": "Close offer",
     "featuredTitle": "Featured products",
     "viewAll": "View all products",
     "allProductsTitle": "Just for You",
@@ -452,7 +454,8 @@
       "until": "until {date}",
       "placements": {
         "home_hero": "Home page: main banner",
-        "home_campaign": "Home page: campaign banner"
+        "home_campaign": "Home page: campaign banner",
+        "home_popup": "Home page: offer popup"
       },
       "statuses": {
         "draft": "Draft",
@@ -469,6 +472,7 @@
       "link": "Link (optional)",
       "startsAt": "Starts (Dhaka time)",
       "endsAt": "Ends (Dhaka time)",
+      "popupHint": "Offer popup: opens over the home page once per visit, about a second after it loads, with an X to close it. Only the first published popup (lowest sort order) is shown. A picture close to 4:3 or square works best, with large, clear offer text. Add a link to open a page when the picture is tapped.",
       "scheduleHint": "Leave both empty to show the banner whenever it is published."
     },
     "settings": {

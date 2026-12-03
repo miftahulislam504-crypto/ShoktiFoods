@@ -85,6 +85,7 @@ test("banner links must be a site path or an https address", () => {
   for (const bad of ["//evil.com", "http://example.com", "javascript:alert(1)", "evil.com"]) {
     assert.equal(errorsOf(bannerSchema.safeParse({ ...base, link_url: bad })).link_url, "linkInvalid", bad);
   }
+  assert.ok(bannerSchema.safeParse({ ...base, placement: "home_popup" }).success);
   assert.ok(!bannerSchema.safeParse({ ...base, placement: "footer" }).success);
 });
 

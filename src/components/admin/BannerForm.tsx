@@ -38,6 +38,7 @@ export async function BannerForm({ banner }: { banner?: AdminBanner }) {
           options={PUBLISH_STATUSES.map((s) => ({ value: s, label: t(`statuses.${s}`) }))} />
         <Field name="sort_order" type="number" label={t("sortOrder")} defaultValue={banner?.sort_order ?? 0} required />
       </div>
+      <p className="text-sm text-muted">{t("popupHint")}</p>
       <BilingualField name="title" label={t("bannerTitle")} values={banner} maxLength={120} />
       <Field name="link_url" label={t("link")} defaultValue={banner?.link_url ?? ""} maxLength={300} placeholder="/bn/categories/honey" />
       <div className="grid gap-4 sm:grid-cols-2">

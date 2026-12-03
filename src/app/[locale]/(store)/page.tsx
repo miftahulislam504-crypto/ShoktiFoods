@@ -5,6 +5,7 @@ import { Banner } from "@/components/home/Banner";
 import { BrandStory } from "@/components/home/BrandStory";
 import { CategoryScroller } from "@/components/home/CategoryScroller";
 import { Hero } from "@/components/home/Hero";
+import { PromoPopup } from "@/components/home/PromoPopup";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { listPublishedCategories } from "@/features/catalog/categories";
@@ -46,12 +47,13 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "home" });
   const nav = await getTranslations({ locale, namespace: "nav" });
   const siteUrl = getPublicEnv().NEXT_PUBLIC_SITE_URL;
-  const [heroes, categories, products, story, campaign, contact] = await Promise.all([
+  const [heroes, categories, products, story, campaign, popup, contact] = await Promise.all([
     getBanners("home_hero", locale),
     listPublishedCategories(locale),
     listProducts({ locale, limit: HOME_PRODUCT_LIMIT }),
     getBrandStory(locale),
     getBanner("home_campaign", locale),
+    getBanner("home_popup", locale),
     getContactInfo(locale),
   ]);
 
@@ -60,6 +62,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <Hero banners={heroes} />
+      {popup ? <PromoPopup banner={popup} /> : null}
 
       {categories.length > 0 ? (
         <section aria-labelledby="categories-title" className="sf-container pt-10 lg:pt-16">
