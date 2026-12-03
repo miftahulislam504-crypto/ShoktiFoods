@@ -13,5 +13,5 @@ const tone: Record<OrderStatus, string> = {
 
 export function StatusBadge({ status }: { status: OrderStatus }) {
   const t = useTranslations("order.status");
-  return <span className={`inline-flex rounded-control px-2.5 py-1 text-sm font-medium ${tone[status]}`}>{t(status)}</span>;
+  return <span className={`inline-flex rounded-full px-3 py-1 text-sm font-medium ${tone[status]}`}>{t(status)}</span>;
 }

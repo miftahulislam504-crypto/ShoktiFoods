@@ -1,0 +1,42 @@
+/* Shared surfaces: page container, white card, frosted glass, hover lift and image zoom.
+   They sit in the components layer, so any Tailwind utility on the element still wins. */
+@layer components {
+  .sf-container { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: 1rem; }
+  @media (min-width: 640px) { .sf-container { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .sf-container { padding-inline: 2rem; } }
+
+  /* White card with a thin green-grey border and a soft shadow. */
+  .sf-surface {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Frosted glass for the header, bottom bar and floating panels. A plain white fallback keeps text readable
+     where backdrop-filter is missing. */
+  .sf-glass, .glass-header { background: #fff; }
+  @supports (backdrop-filter: blur(1px)) {
+    .sf-glass, .glass-header {
+      background: var(--sf-glass-bg);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      backdrop-filter: saturate(160%) blur(16px);
+    }
+  }
+
+  /* Soft botanical tint behind the home hero: two faint colour washes over white-to-soft-green. */
+  .sf-hero {
+    background:
+      radial-gradient(60% 90% at 100% 0%, rgb(63 138 91 / 0.16), transparent 70%),
+      radial-gradient(45% 70% at 0% 100%, rgb(184 138 46 / 0.1), transparent 70%),
+      linear-gradient(180deg, #fff, var(--color-soft));
+  }
+
+  /* Card lift and photo zoom run on mouse devices only, so touch screens never get a stuck hover. */
+  .sf-lift { transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out); }
+  .sf-zoom img { transition: transform 600ms var(--ease-out); }
+  @media (hover: hover) {
+    .sf-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+    .group:hover .sf-zoom img { transform: scale(1.04); }
+  }
+}

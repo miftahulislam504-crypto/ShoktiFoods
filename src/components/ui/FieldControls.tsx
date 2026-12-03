@@ -1,7 +1,8 @@
 import type { ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 // Same look as Field (components/ui/Field.tsx) for select and textarea.
-const control = "w-full rounded-control border border-field bg-white px-3 text-base text-heading";
+const control =
+  "w-full rounded-control border border-field bg-white px-3.5 text-base text-heading transition-colors duration-150 placeholder:text-muted hover:border-primary/60 aria-[invalid=true]:border-error";
 
 function Wrapper({ label, name, error, children }: { label: string; name: string; error?: string; children: ReactNode }) {
   return (

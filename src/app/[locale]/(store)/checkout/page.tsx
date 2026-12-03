@@ -38,8 +38,8 @@ export default async function CheckoutPage({ params }: Props) {
   const items = cart.lines.map((l) => ({ key: l.variantId, name: l.name, label: l.label, quantity: l.quantity, lineTotalMinor: l.lineTotalMinor, image: l.image }));
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-6 lg:px-8">
-      <h1 className="mb-6 text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("title")}</h1>
+    <div className="sf-container pb-16 pt-6">
+      <h1 className="mb-6 text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[36px]">{t("title")}</h1>
       <CheckoutForm districts={districtOptions(locale)} wallets={wallets} defaults={defaults}
         summary={<OrderSummary items={items} totals={cart.totals} deliveryMinor={cart.totals.deliveryMinor} hint />} />
     </div>

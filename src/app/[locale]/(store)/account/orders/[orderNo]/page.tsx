@@ -32,15 +32,15 @@ export default async function OrderDetailPage({ params }: Props) {
   if (!order) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-16 pt-6 lg:px-8">
+    <div className="sf-container max-w-3xl pb-16 pt-6">
       <Breadcrumbs items={[{ label: nav("home"), href: "/" }, { label: t("myOrders"), href: "/account/orders" }, { label: order.orderNo }]} />
-      <h1 className="mt-4 text-[28px] font-semibold leading-10 text-heading">{t("orderNumber", { number: order.orderNo })}</h1>
+      <h1 className="mt-4 text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[34px]">{t("orderNumber", { number: order.orderNo })}</h1>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted"><StatusBadge status={order.status} /> {formatDateTime(order.createdAt, locale)}</p>
-      <div className="mt-8 grid gap-8">
-        <OrderSummary items={order.items.map((i) => ({ key: i.sku, name: i.name, label: i.label, quantity: i.quantity, lineTotalMinor: i.lineTotalMinor }))}
+      <div className="mt-6 grid gap-5">
+        <div className="sf-surface p-5 sm:p-6"><OrderSummary items={order.items.map((i) => ({ key: i.sku, name: i.name, label: i.label, quantity: i.quantity, lineTotalMinor: i.lineTotalMinor }))}
           totals={{ subtotalMinor: order.subtotalMinor, totalMinor: order.totalMinor, remainingForFreeMinor: null }}
-          deliveryMinor={order.deliveryMinor} discountMinor={order.discountMinor} />
-        <OrderInfo order={order} />
+          deliveryMinor={order.deliveryMinor} discountMinor={order.discountMinor} /></div>
+        <div className="sf-surface p-5 sm:p-6"><OrderInfo order={order} /></div>
       </div>
     </div>
   );

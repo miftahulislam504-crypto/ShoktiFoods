@@ -30,8 +30,8 @@ export function OrderSummary({ items, totals, deliveryMinor, discountMinor = 0, 
         {items.map((item) => (
           <li key={item.key} className="flex items-center gap-3 py-3">
             {item.image !== undefined ? (
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-control bg-soft">
-                {item.image ? <Image src={item.image.src} alt={item.image.alt} fill sizes="56px" className="object-cover" /> : null}
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-surface-muted ring-1 ring-line">
+                {item.image ? <Image src={item.image.src} alt={item.image.alt} fill sizes="56px" className="object-contain" /> : null}
               </div>
             ) : null}
             <div className="min-w-0 flex-1">

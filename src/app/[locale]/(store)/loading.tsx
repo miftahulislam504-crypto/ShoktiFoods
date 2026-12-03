@@ -5,7 +5,7 @@
  */
 export default function Loading() {
   return (
-    <div aria-busy="true" className="skeleton mx-auto max-w-[1200px] px-4 pb-16 pt-6 lg:px-8">
+    <div aria-busy="true" className="sf-container skeleton pb-16 pt-6">
       <div className="h-4 w-40 rounded bg-soft" />
       <div className="mt-4 h-9 w-64 rounded bg-soft" />
       <div className="mt-8 h-40 rounded-card bg-soft" />

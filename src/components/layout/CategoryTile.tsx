@@ -15,7 +15,7 @@ export function CategoryTile({ category }: { category: CategoryCard }) {
 
   return (
     <li className={wide ? "col-span-2" : undefined}>
-      <Link href={`/categories/${slug}`} className="group relative block overflow-hidden rounded-card bg-soft [container-type:inline-size]">
+      <Link href={`/categories/${slug}`} className="sf-lift group relative block overflow-hidden rounded-2xl bg-soft shadow-card ring-1 ring-line [container-type:inline-size]">
         {image && width && height ? (
           <>
             <Image src={image.src} alt="" width={width} height={height}

@@ -7,10 +7,12 @@ import { Button } from "@/components/ui/Button";
 export default function StoreError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const t = useTranslations("error");
   return (
-    <div role="alert" className="mx-auto max-w-md px-5 py-24 text-center">
-      <h1 className="text-2xl font-semibold text-heading">{t("title")}</h1>
-      <p className="mt-2">{t("text")}</p>
-      <Button type="button" onClick={reset} className="mt-6 w-auto">{t("retry")}</Button>
+    <div role="alert" className="sf-container max-w-md py-16 text-center lg:py-24">
+      <div className="sf-surface px-6 py-12">
+        <h1 className="text-2xl font-semibold text-heading">{t("title")}</h1>
+        <p className="mt-2">{t("text")}</p>
+        <Button type="button" onClick={reset} className="mt-6 w-auto px-7">{t("retry")}</Button>
+      </div>
     </div>
   );
 }

@@ -26,7 +26,7 @@ export function ActiveFilters({ basePath, params }: { basePath: string; params: 
         <li key={chip.label}>
           <Link href={{ pathname: basePath, query: listingQuery(params, { ...chip.without, page: 1 }) }}
             aria-label={t("removeFilter", { label: chip.label })}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-soft px-3 text-sm text-heading transition-colors hover:bg-primary hover:text-white">
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-soft px-3.5 text-sm text-heading transition-colors hover:border-primary hover:bg-primary hover:text-white">
             {chip.label}
             <CloseIcon className="h-4 w-4" />
           </Link>

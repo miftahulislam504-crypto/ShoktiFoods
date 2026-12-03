@@ -15,7 +15,7 @@ export function LanguageChoice() {
         <Link key={locale} href={pathname} locale={locale} hrefLang={locale} lang={locale}
           aria-current={locale === current ? "true" : undefined}
           className={`inline-flex min-h-11 items-center justify-center rounded-control border px-4 font-medium transition-colors ${
-            locale === current ? "border-primary bg-primary text-white" : "border-line text-heading hover:border-primary hover:text-primary"
+            locale === current ? "border-primary bg-primary text-white" : "border-line bg-white text-heading hover:border-primary hover:text-primary"
           }`}>
           {t(locale)}
         </Link>

@@ -27,18 +27,18 @@ export default async function MyOrdersPage({ params }: Props) {
   const [t, orders] = await Promise.all([getTranslations("order"), listMyOrders(user.id)]);
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-16 pt-8 lg:px-8">
-      <h1 className="text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("myOrders")}</h1>
+    <div className="sf-container max-w-3xl pb-16 pt-8">
+      <h1 className="text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[36px]">{t("myOrders")}</h1>
       {orders.length === 0 ? (
-        <div className="py-12">
+        <div className="sf-surface mt-5 px-6 py-12 text-center">
           <p>{t("noOrders")}</p>
-          <Link href="/shop" className="mt-4 inline-flex min-h-11 items-center rounded-control border border-primary px-5 font-medium text-primary hover:bg-soft">{t("continueShopping")}</Link>
+          <Link href="/shop" className="mt-4 inline-flex min-h-11 items-center rounded-control border border-primary bg-white px-5 font-medium text-primary transition-colors hover:bg-soft">{t("continueShopping")}</Link>
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-line border-y border-line">
+        <ul className="sf-surface mt-5 divide-y divide-line overflow-hidden">
           {orders.map((o) => (
             <li key={o.orderNo}>
-              <Link href={`/account/orders/${o.orderNo}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 hover:bg-sage">
+              <Link href={`/account/orders/${o.orderNo}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-surface-muted">
                 <span>
                   <span className="block font-semibold text-heading">{o.orderNo}</span>
                   <span className="text-sm text-muted">{formatDateTime(o.createdAt, locale)} &middot; {t("itemCount", { count: o.itemCount, shown: formatNumber(o.itemCount, locale) })}</span>

@@ -28,9 +28,9 @@ export default async function CategoriesPage({ params }: Props) {
   const nav = await getTranslations("nav");
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-4 lg:px-8">
+    <div className="sf-container pb-16 pt-4">
       <Breadcrumbs items={[{ label: nav("home"), href: "/" }, { label: t("categoriesTitle") }]} />
-      <h1 className="py-4 text-[28px] font-semibold leading-[38px] text-heading lg:text-4xl lg:leading-[46px]">{t("categoriesTitle")}</h1>
+      <h1 className="py-5 text-[28px] font-semibold leading-[38px] tracking-tight text-heading lg:py-7 lg:text-[38px] lg:leading-[48px]">{t("categoriesTitle")}</h1>
       {categories.length > 0 ? <CategoryGrid categories={categories} /> : <p>{home("noCategories")}</p>}
     </div>
   );

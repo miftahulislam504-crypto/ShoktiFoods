@@ -39,23 +39,23 @@ export default async function ConfirmationPage({ params }: Props) {
   const wallet = order.payment !== null && order.payment.method !== "cod";
   const e164 = contact.phone ? toE164(contact.phone) : null;
   const whatsapp = contact.whatsapp ? whatsappUrl(contact.whatsapp) : null;
-  const link = "inline-flex min-h-11 items-center rounded-control border border-primary px-5 font-medium text-primary hover:bg-soft";
+  const link = "inline-flex min-h-11 items-center rounded-control border border-primary bg-white px-5 font-medium text-primary transition-colors hover:bg-soft";
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-16 pt-8 lg:px-8">
+    <div className="sf-container max-w-3xl pb-16 pt-8">
       <p className="text-sm font-medium text-primary">{t("confirmedTitle")}</p>
-      <h1 className="mt-1 text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("orderNumber", { number: order.orderNo })}</h1>
+      <h1 className="mt-1 text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[36px]">{t("orderNumber", { number: order.orderNo })}</h1>
       <p className="mt-2 flex flex-wrap items-center gap-2 text-[15px]"><StatusBadge status={order.status} /> {t("placedHint")}</p>
-      <p className="mt-4 rounded-card bg-soft p-4 text-[15px] text-heading">
+      <p className="mt-4 rounded-card border border-line bg-soft p-4 text-[15px] text-heading">
         {wallet ? t("nextWallet") : t("nextCod", { total: formatTaka(order.totalMinor, locale) })}
       </p>
 
-      <div className="mt-8 grid gap-8">
-        <OrderSummary items={order.items.map((i) => ({ key: i.sku, name: i.name, label: i.label, quantity: i.quantity, lineTotalMinor: i.lineTotalMinor }))}
+      <div className="mt-6 grid gap-5">
+        <div className="sf-surface p-5 sm:p-6"><OrderSummary items={order.items.map((i) => ({ key: i.sku, name: i.name, label: i.label, quantity: i.quantity, lineTotalMinor: i.lineTotalMinor }))}
           totals={{ subtotalMinor: order.subtotalMinor, totalMinor: order.totalMinor, remainingForFreeMinor: null }}
-          deliveryMinor={order.deliveryMinor} discountMinor={order.discountMinor} />
-        <OrderInfo order={order} />
-        <section>
+          deliveryMinor={order.deliveryMinor} discountMinor={order.discountMinor} /></div>
+        <div className="sf-surface p-5 sm:p-6"><OrderInfo order={order} /></div>
+        <section className="sf-surface p-5 sm:p-6">
           <h2 className="mb-1 text-lg font-semibold text-heading">{t("helpTitle")}</h2>
           <p className="text-[15px]">{t("helpText")}</p>
           <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">

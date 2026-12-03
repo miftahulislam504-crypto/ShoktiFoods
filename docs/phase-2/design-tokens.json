@@ -1,37 +1,38 @@
 {
   "color": {
-    "primary": "#1F5A3D",
-    "primaryDark": "#174630",
+    "primary": "#245B3B",
+    "primaryDark": "#173E2B",
+    "leaf": "#3F8A5B",
     "accent": "#B84E27",
-    "page": "#F2EFE7",
+    "gold": "#B88A2E",
+    "page": "#F3F7F1",
     "card": "#FFFFFF",
-    "softGreen": "#E5EDE3",
-    "paleSage": "#ECE8DD",
-    "heading": "#1C231F",
-    "body": "#5B645E",
-    "mutedText": "#5F6963",
-    "fieldBorder": "#87938A",
-    "border": "#DDD8CB",
-    "error": "#B3261E"
+    "softGreen": "#EAF3E8",
+    "paleSage": "#E1ECDD",
+    "surfaceMuted": "#F8FAF6",
+    "heading": "#1E2A21",
+    "body": "#3D4A40",
+    "mutedText": "#5C695F",
+    "fieldBorder": "#7D8A80",
+    "border": "#E2EAE0",
+    "error": "#B54747",
+    "success": "#287A4B"
   },
   "font": {
     "bn": "Hind Siliguri",
-    "en": "Inter",
+    "en": "Poppins",
     "fallback": "system-ui, sans-serif"
   },
-  "spacing": [
-    4,
-    8,
-    12,
-    16,
-    24,
-    32,
-    48,
-    64
-  ],
+  "spacing": [4, 8, 12, 16, 24, 32, 48, 64],
   "radius": {
-    "control": 10,
-    "card": 12
+    "control": 12,
+    "card": 18,
+    "panel": 28
+  },
+  "shadow": {
+    "card": "0 1px 2px rgb(23 62 43 / 0.05), 0 8px 20px -10px rgb(23 62 43 / 0.14)",
+    "lift": "0 2px 4px rgb(23 62 43 / 0.06), 0 18px 34px -14px rgb(23 62 43 / 0.26)",
+    "glass": "0 10px 32px -14px rgb(23 62 43 / 0.3)"
   },
   "breakpoints": {
     "sm": 640,
@@ -40,16 +41,17 @@
     "xl": 1280
   },
   "container": {
-    "max": 1200,
+    "max": 1240,
     "padX": {
-      "mobile": 20,
+      "mobile": 16,
+      "tablet": 24,
       "desktop": 32
     }
   },
   "touchTarget": 44,
   "motion": {
     "fastMs": 150,
-    "baseMs": 200,
+    "baseMs": 260,
     "respectReducedMotion": true
   }
 }

@@ -9,7 +9,7 @@ interface Props {
   wallets: { bkash: boolean; nagad: boolean };
 }
 
-const row = "flex justify-between gap-3 border-b border-line py-2.5 text-[15px]";
+const row = "flex justify-between gap-4 border-b border-line py-3 text-[15px] last:border-0";
 
 /** Delivery, payment and return facts. Charges come from site settings; nothing is shown that the business does not offer. */
 export async function InfoRows({ delivery, wallets }: Props) {
@@ -20,7 +20,7 @@ export async function InfoRows({ delivery, wallets }: Props) {
   const threshold = delivery?.freeThresholdMinor ? formatTaka(delivery.freeThresholdMinor, locale) : null;
 
   return (
-    <dl className="my-4">
+    <dl className="sf-surface mt-5 px-5 py-1">
       {charge ? (
         <div className={row}>
           <dt className="font-semibold text-heading">{t("delivery")}</dt>

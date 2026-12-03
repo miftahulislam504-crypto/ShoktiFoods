@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
       hrefLang={target}
       lang={target}
       aria-label={t("language")}
-      className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-heading hover:text-primary"
+      className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-heading transition-colors hover:bg-soft hover:text-primary"
     >
       {t(target)}
     </Link>

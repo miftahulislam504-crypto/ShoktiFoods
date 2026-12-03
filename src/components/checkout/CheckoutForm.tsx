@@ -27,8 +27,9 @@ export function CheckoutForm({ districts, wallets, defaults, summary }: Props) {
   const err = (name: string) => (state?.fieldErrors?.[name] ? t(`errors.${state.fieldErrors[name]}`) : undefined);
 
   return (
-    <form action={action} noValidate className="grid gap-8 lg:grid-cols-[1fr_400px] lg:gap-12">
-      <div className="space-y-8">
+    <form action={action} noValidate className="grid gap-6 lg:grid-cols-[1fr_400px] lg:items-start lg:gap-10">
+      <div className="space-y-5">
+        <div className="sf-surface p-5 sm:p-6">
         <fieldset className="space-y-4">
           <legend className="mb-1 text-lg font-semibold text-heading">{t("detailsTitle")}</legend>
           <Field name="name" label={t("name")} autoComplete="name" defaultValue={value("name")} error={err("name")} />
@@ -40,13 +41,16 @@ export function CheckoutForm({ districts, wallets, defaults, summary }: Props) {
           <TextAreaField name="address" label={t("address")} rows={3} autoComplete="street-address" defaultValue={value("address")} error={err("address")} />
           <TextAreaField name="note" label={t("note")} rows={2} defaultValue={state?.values?.note} error={err("note")} />
         </fieldset>
+        </div>
 
-        <PaymentFields wallets={wallets} initialMethod={state?.values?.payment ?? "cod"}
-          transactionId={state?.values?.transactionId} transactionIdError={err("transactionId")} />
-        {err("payment") ? <p role="alert" className="text-sm text-error">{err("payment")}</p> : null}
+        <div className="sf-surface p-5 sm:p-6">
+          <PaymentFields wallets={wallets} initialMethod={state?.values?.payment ?? "cod"}
+            transactionId={state?.values?.transactionId} transactionIdError={err("transactionId")} />
+          {err("payment") ? <p role="alert" className="mt-3 text-sm text-error">{err("payment")}</p> : null}
+        </div>
       </div>
 
-      <div className="h-fit space-y-4 rounded-card border border-line p-4 lg:sticky lg:top-24">
+      <div className="sf-surface h-fit space-y-4 p-5 lg:sticky lg:top-24">
         <h2 className="text-lg font-semibold text-heading">{t("summaryTitle")}</h2>
         {summary}
         <FormStatus error={state?.error ? t(`errors.${state.error}`) : undefined} />

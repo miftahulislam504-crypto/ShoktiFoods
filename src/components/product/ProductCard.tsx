@@ -13,9 +13,11 @@ interface Props {
 }
 
 /**
- * Product card (Ghorer Bazar style): crisp white card, glossy photo with a green "% off" badge, bold price with the
- * old price struck through, and an outlined "Add to cart" button. The whole card is one link to the product page.
- * The wishlist heart sits over the image corner but outside the link (a button cannot be nested in a link).
+ * Product card: white surface with a thin green-grey border, a square photo that is never cropped (packaging stays
+ * whole), a terracotta "% off" pill only when there is a real previous price, the price with the old one struck
+ * through, and a soft green "Add to cart" button. The whole card lifts on hover; the photo zooms gently.
+ * The card is one link to the product page. The wishlist heart and "Add to cart" sit over it but outside the link
+ * (a button cannot be nested in a link).
  */
 export function ProductCard({ product, priority = false }: Props) {
   const t = useTranslations("card");
@@ -24,36 +26,36 @@ export function ProductCard({ product, priority = false }: Props) {
   const quickAdd = product.inStock;
 
   return (
-    <article className="relative h-full">
+    <article className="sf-surface sf-lift relative h-full">
       <IntentLink
         href={`/products/${product.slug}`}
-        className="group flex h-full flex-col rounded-[10px] border border-line/60 bg-white p-2.5 shadow-[0_1px_3px_rgba(28,35,31,0.06),0_6px_18px_rgba(31,90,61,0.08)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_26px_rgba(31,90,61,0.18)] active:scale-[0.985] sm:p-3"
+        className="group flex h-full flex-col rounded-card p-2.5 sm:p-3"
       >
-        <div className="shine relative aspect-[4/5] overflow-hidden rounded-lg bg-gradient-to-b from-white to-soft/70">
+        <div className="sf-zoom relative aspect-square overflow-hidden rounded-xl bg-surface-muted">
           {product.image ? (
             <FadeImage src={product.image.src} alt={product.image.alt} fill priority={priority}
               sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
-              className="object-cover group-hover:scale-[1.04]" />
+              className="object-contain" />
           ) : null}
           {percent ? (
-            <span className="absolute left-0 top-2 z-[1] rounded-r-md bg-gradient-to-br from-[#3ccf86] to-[#1b8a52] py-1 pl-2 pr-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_6px_rgba(27,138,82,0.4)] sm:text-xs">
+            <span className="absolute left-2 top-2 z-[1] rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold leading-none text-white sm:text-xs">
               {t("discount", { percent })}
             </span>
           ) : null}
           {!product.inStock ? (
-            <span className="absolute bottom-2 left-2 z-[1] rounded-full bg-white/80 px-2.5 py-1 text-xs font-medium leading-none text-heading backdrop-blur-md">
+            <span className="absolute bottom-2 left-2 z-[1] rounded-full bg-white/85 px-2.5 py-1 text-xs font-medium leading-none text-heading backdrop-blur-md">
               {t("outOfStock")}
             </span>
           ) : null}
         </div>
-        <h3 className="mt-3.5 line-clamp-2 min-h-[2.75rem] text-[14px] font-normal leading-[22px] text-heading sm:min-h-12 sm:text-[15px] sm:leading-6">{product.name}</h3>
-        <div className="mb-4 mt-2 min-h-8">
+        <h3 className="mt-3 line-clamp-2 min-h-[2.75rem] text-[14px] font-medium leading-[22px] text-heading sm:min-h-12 sm:text-[15px] sm:leading-6">{product.name}</h3>
+        <div className="mb-3 mt-1.5 min-h-8">
           <Price minor={product.priceMinor} compareAtMinor={product.compareAtMinor} />
         </div>
         {quickAdd ? (
-          <span aria-hidden="true" className="mt-auto block min-h-10" />
+          <span aria-hidden="true" className="mt-auto block min-h-11" />
         ) : (
-          <span className="mt-auto inline-flex min-h-10 items-center justify-center rounded-lg border border-line bg-soft px-3 text-sm font-medium text-muted">
+          <span className="mt-auto inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface-muted px-3 text-sm font-medium text-muted">
             {t("outOfStock")}
           </span>
         )}

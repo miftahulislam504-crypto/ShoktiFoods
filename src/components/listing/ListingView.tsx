@@ -7,6 +7,7 @@ import { hasRefinements, listingQuery, totalPages, type ListingParams } from "@/
 import type { Locale } from "@/i18n/locales";
 import { getPathname, Link, redirect } from "@/i18n/navigation";
 import { ActiveFilters } from "./ActiveFilters";
+import { CategoryChips } from "./CategoryChips";
 import { CategoryNav } from "./CategoryNav";
 import { EmptyState } from "./EmptyState";
 import { FilterForm } from "./FilterForm";
@@ -45,38 +46,37 @@ export async function ListingView({ locale, basePath, params, title, intro, crum
     </>
   );
 
+  const button = "inline-flex min-h-11 items-center rounded-control border border-primary bg-white px-5 font-medium text-primary transition-colors hover:bg-soft";
   return (
-    <div className="mx-auto max-w-[1200px] px-2 pb-16 pt-4 sm:px-5 lg:px-8">
+    <div className="sf-container pb-16 pt-4">
       <Breadcrumbs items={crumbs} />
-      <header className="py-4">
-        <h1 className="text-[28px] font-semibold leading-[38px] text-heading lg:text-4xl lg:leading-[46px]">{title}</h1>
-        {intro ? <p className="mt-1.5 max-w-3xl text-[15px] leading-7 lg:text-base">{intro}</p> : null}
-        {withSearchBox ? <div className="mt-4 max-w-xl"><SearchForm action={action} defaultValue={params.q} /></div> : null}
+      <header className="sf-hero mt-3 rounded-3xl border border-line px-5 py-6 sm:px-8 lg:px-10 lg:py-9">
+        <h1 className="text-[28px] font-semibold leading-[38px] tracking-tight text-heading lg:text-[38px] lg:leading-[48px]">{title}</h1>
+        {intro ? <p className="mt-2 max-w-3xl text-[15px] leading-7 lg:text-base">{intro}</p> : null}
+        {withSearchBox ? <div className="mt-5 max-w-xl"><SearchForm action={action} defaultValue={params.q} /></div> : null}
       </header>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line py-2.5">
+      {withSearchBox ? null : <div className="mt-4"><CategoryChips categories={categories} activeSlug={categorySlug} /></div>}
+
+      <div className="sf-surface mt-4 flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 sm:px-4">
         <FilterSheet>{filterPanel("sheet")}</FilterSheet>
         <p className="order-last w-full text-sm text-muted sm:order-none sm:w-auto" aria-live="polite">{t("count", { count: total })}</p>
         <SortForm action={action} params={params} />
       </div>
       <div className="mt-3"><ActiveFilters basePath={basePath} params={params} /></div>
 
-      <div className="mt-5 lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
-        <aside className="hidden lg:block">{filterPanel("side")}</aside>
+      <div className="mt-5 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
+        <aside className="sf-surface hidden p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">{filterPanel("side")}</aside>
         <div>
           {items.length > 0 ? (
             <ProductGrid products={items} withSidebar />
           ) : refined ? (
             <EmptyState title={t("noResultsTitle")} text={t("noResultsText")}>
-              <Link href={basePath} className="inline-flex min-h-11 items-center rounded-control border border-primary px-5 font-medium text-primary hover:bg-soft">
-                {t("clearAll")}
-              </Link>
+              <Link href={basePath} className={button}>{t("clearAll")}</Link>
             </EmptyState>
           ) : (
             <EmptyState title={t("emptyTitle")} text={t("emptyText")}>
-              <Link href="/categories" className="inline-flex min-h-11 items-center rounded-control border border-primary px-5 font-medium text-primary hover:bg-soft">
-                {t("categoriesTitle")}
-              </Link>
+              <Link href="/categories" className={button}>{t("categoriesTitle")}</Link>
             </EmptyState>
           )}
           <Pagination basePath={basePath} params={params} pages={pages} />

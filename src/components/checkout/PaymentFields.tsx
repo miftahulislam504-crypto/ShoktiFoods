@@ -9,7 +9,7 @@ export interface WalletNumbers {
   nagad: string | null;
 }
 
-const option = "flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-line p-3 has-[:checked]:border-primary has-[:checked]:bg-soft";
+const option = "flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-line p-3.5 transition-colors hover:border-primary/50 has-[:checked]:border-primary has-[:checked]:bg-soft";
 
 /**
  * Payment choice: cash on delivery, or a bKash / Nagad transaction ID. The wallet
@@ -46,11 +46,11 @@ export function PaymentFields({ wallets, transactionId, transactionIdError, init
       ) : null}
 
       {mode === "wallet" ? (
-        <div className="space-y-3 rounded-card border border-line p-3">
+        <div className="space-y-3 rounded-card border border-line bg-surface-muted p-4">
           <div role="group" aria-label={t("walletChoice")} className="flex gap-2">
             {available.map((w) => (
               <button key={w} type="button" aria-pressed={wallet === w} onClick={() => setWallet(w)}
-                className={`min-h-11 flex-1 rounded-control px-4 font-medium ${wallet === w ? "border-2 border-primary bg-soft text-heading" : "border border-field bg-white text-heading"}`}>
+                className={`min-h-11 flex-1 rounded-control px-4 font-medium ${wallet === w ? "border-2 border-primary bg-soft text-primary" : "border border-field bg-white text-heading hover:border-primary"}`}>
                 {t(w)}
               </button>
             ))}

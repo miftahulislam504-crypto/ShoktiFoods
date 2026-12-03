@@ -27,15 +27,15 @@ export default async function TrackOrderPage({ params }: Props) {
   ]);
   const e164 = contact.phone ? toE164(contact.phone) : null;
   const whatsapp = contact.whatsapp ? whatsappUrl(contact.whatsapp) : null;
-  const link = "inline-flex min-h-11 items-center text-primary underline";
+  const link = "inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4";
 
   return (
-    <div className="mx-auto max-w-xl px-5 pb-16 pt-8 lg:px-8">
-      <h1 className="text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("title")}</h1>
+    <div className="sf-container max-w-xl pb-16 pt-8">
+      <h1 className="text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[36px]">{t("title")}</h1>
       <p className="mb-6 mt-2 text-[15px]">{t("intro")}</p>
-      <TrackOrderForm />
+      <div className="sf-surface p-5 sm:p-6"><TrackOrderForm /></div>
 
-      <section className="mt-10 border-t border-line pt-6">
+      <section className="mt-6 rounded-card border border-line bg-soft p-5">
         <h2 className="mb-1 text-lg font-semibold text-heading">{order("helpTitle")}</h2>
         <p className="text-[15px]">{order("helpText")}</p>
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">

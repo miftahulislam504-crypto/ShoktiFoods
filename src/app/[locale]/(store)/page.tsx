@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AllProducts } from "@/components/home/AllProducts";
 import { Banner } from "@/components/home/Banner";
-import { BannerSlider } from "@/components/home/BannerSlider";
 import { BrandStory } from "@/components/home/BrandStory";
 import { CategoryScroller } from "@/components/home/CategoryScroller";
+import { Hero } from "@/components/home/Hero";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { listPublishedCategories } from "@/features/catalog/categories";
 import { listProducts } from "@/features/catalog/listing";
@@ -43,6 +44,7 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "home" });
+  const nav = await getTranslations({ locale, namespace: "nav" });
   const siteUrl = getPublicEnv().NEXT_PUBLIC_SITE_URL;
   const [heroes, categories, products, story, campaign, contact] = await Promise.all([
     getBanners("home_hero", locale),
@@ -57,25 +59,18 @@ export default async function HomePage({ params }: Props) {
   const rootUrl = new URL("/", siteUrl).toString();
   return (
     <>
-      {/* The owner removed the visible headline; this heading is for screen readers and search engines only. */}
-      <h1 className="sr-only">{t("srHeading")}</h1>
-
-      {heroes.length > 0 ? (
-        <div className="mx-auto max-w-[1200px] px-2 pt-3 sm:px-5 lg:px-8 lg:pt-6">
-          <BannerSlider banners={heroes} />
-        </div>
-      ) : null}
+      <Hero banners={heroes} />
 
       {categories.length > 0 ? (
-        <section aria-labelledby="categories-title" className="mx-auto max-w-[1200px] px-2 pt-6 sm:px-4 lg:px-8 lg:pt-12">
-          <h2 id="categories-title" className="mb-6 text-center text-[22px] font-medium leading-8 tracking-tight text-heading lg:text-[28px] lg:leading-10">{t("categoriesTitle")}</h2>
+        <section aria-labelledby="categories-title" className="sf-container pt-10 lg:pt-16">
+          <SectionHeader id="categories-title" title={t("categoriesTitle")} href="/categories" linkLabel={nav("allCategories")} />
           <CategoryScroller categories={categories} />
         </section>
       ) : null}
 
       <AllProducts products={products.items} total={products.total} />
       {story ? <BrandStory story={story} /> : null}
-      {campaign ? <section className="mx-auto mt-12 max-w-[1200px] px-5 lg:mt-16 lg:px-8"><Banner banner={campaign} /></section> : null}
+      {campaign ? <section className="sf-container mt-14 lg:mt-20"><Banner banner={campaign} /></section> : null}
 
       <JsonLd data={organizationLd({
         name: BRAND_NAME,

@@ -19,7 +19,7 @@ export function TrackResult({ order }: { order: OrderView }) {
   useEffect(() => heading.current?.focus(), []);
 
   return (
-    <section aria-labelledby="track-result" className="mt-8 border-t border-line pt-8">
+    <section aria-labelledby="track-result" className="sf-surface mt-8 p-5 sm:p-6">
       <h2 id="track-result" ref={heading} tabIndex={-1} className="text-2xl font-semibold text-heading outline-none focus-visible:underline">
         {o("orderNumber", { number: order.orderNo })}
       </h2>

@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("title"), robots: { index: false, follow: false } };
 }
 
-const button = "inline-flex min-h-11 w-full items-center justify-center rounded-control border px-5 font-medium transition-colors";
+const button = "inline-flex min-h-12 w-full items-center justify-center rounded-control border px-5 font-medium transition-colors";
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">{title}</h2>
+      <h2 className="mb-2 px-1 text-sm font-semibold text-muted">{title}</h2>
       {children}
     </section>
   );
@@ -32,7 +32,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function Row({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <Link href={href} className="flex min-h-12 items-center justify-between gap-3 border-b border-line py-3 text-base text-heading hover:text-primary">
+      <Link href={href} className="flex min-h-12 items-center justify-between gap-3 px-4 py-3 text-base text-heading transition-colors hover:bg-surface-muted hover:text-primary">
         {children}
         <ChevronRightIcon className="h-5 w-5 shrink-0 text-muted" />
       </Link>
@@ -56,10 +56,10 @@ export default async function AccountPage({ params }: Props) {
   const about = pages.find((p) => p.slug === "about");
 
   return (
-    <div className="mx-auto max-w-xl px-5 pb-16 pt-6 lg:px-8 lg:pt-10">
-      <h1 className="text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("title")}</h1>
+    <div className="sf-container max-w-xl pb-16 pt-6 lg:pt-10">
+      <h1 className="text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[36px]">{t("title")}</h1>
 
-      <section className="mt-5 rounded-card border border-line bg-page p-4">
+      <section className="sf-hero mt-5 rounded-card border border-line p-5">
         {user ? (
           <p className="break-all text-base text-heading">{t("signedInAs", { email: user.email ?? "" })}</p>
         ) : (
@@ -75,7 +75,7 @@ export default async function AccountPage({ params }: Props) {
       </section>
 
       <Group title={t("myActivity")}>
-        <ul>
+        <ul className="sf-surface divide-y divide-line overflow-hidden">
           {user ? <Row href="/account/orders">{common("orders")}</Row> : null}
           <Row href="/wishlist">{nav("wishlist")}</Row>
           <Row href="/track-order">{nav("trackOrder")}</Row>
@@ -83,12 +83,12 @@ export default async function AccountPage({ params }: Props) {
       </Group>
 
       <Group title={t("settings")}>
-        <p className="mb-2 text-[15px]">{t("languageHint")}</p>
+        <p className="mb-3 px-1 text-[15px]">{t("languageHint")}</p>
         <LanguageChoice />
       </Group>
 
       <Group title={t("help")}>
-        <ul>
+        <ul className="sf-surface divide-y divide-line overflow-hidden">
           {about ? <Row href="/pages/about">{nav("about")}</Row> : null}
           <Row href="/contact">{nav("contact")}</Row>
           {pages.filter((p) => p.slug !== "about").map((p) => <Row key={p.slug} href={`/pages/${p.slug}`}>{p.title}</Row>)}

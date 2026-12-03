@@ -12,13 +12,13 @@ interface FooterProps {
   contact: ContactInfo;
 }
 
-const heading = "mb-3 text-base font-semibold text-heading after:mt-2 after:block after:h-0.5 after:w-6 after:bg-primary";
-const link = "inline-flex min-h-9 items-center text-body underline-offset-4 transition-colors hover:text-primary hover:underline";
+const heading = "mb-3 text-base font-semibold text-white after:mt-2 after:block after:h-0.5 after:w-8 after:rounded-full after:bg-gold";
+const link = "inline-flex min-h-9 items-center text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline";
 
 /**
- * Footer, drawn on the home page only (see HomeOnly): brand and quick contact, then "Quick links" and "Get in touch"
- * side by side, then a deep green strip with the copyright. Categories and customer care live in the menu and on the
- * Account screen. Only facts that exist in the database are drawn (no number or address that is missing).
+ * Footer, drawn on the home page only (see HomeOnly): deep forest green with the logo on a white tile, then brand and
+ * quick contact, "Quick links" and "Get in touch" side by side, and a darker strip with the copyright. Categories and
+ * customer care live in the menu and on the Account screen. Only facts that exist in the database are drawn.
  */
 export async function Footer({ hasAbout, contact }: FooterProps) {
   const locale = (await getLocale()) as Locale;
@@ -27,11 +27,13 @@ export async function Footer({ hasAbout, contact }: FooterProps) {
   const year = toLocaleDigits(String(new Date().getFullYear()), locale);
 
   return (
-    <footer className="mt-16 border-t border-line bg-page">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-9 px-5 pb-10 pt-10 text-[14px] sm:gap-x-8 sm:text-[15px] lg:grid-cols-[1.5fr_1fr_1.4fr] lg:px-8 lg:pt-14">
+    <footer data-on-dark className="mt-16 bg-primary-dark text-white/80">
+      <div className="sf-container grid grid-cols-2 gap-x-6 gap-y-9 pb-10 pt-12 text-[14px] sm:gap-x-8 sm:text-[15px] lg:grid-cols-[1.5fr_1fr_1.4fr] lg:pt-16">
         <section className="col-span-2 lg:col-span-1">
-          <BrandLogo className="h-14 w-auto mix-blend-multiply" />
-          <p className="mt-4 max-w-sm leading-7">{t("tagline")}</p>
+          <span className="inline-flex rounded-2xl bg-white px-4 py-2.5 shadow-card">
+            <BrandLogo className="h-12 w-auto" />
+          </span>
+          <p className="mt-5 max-w-sm leading-7 text-white/85">{t("tagline")}</p>
           <FooterSocial contact={contact} />
         </section>
 
@@ -49,8 +51,8 @@ export async function Footer({ hasAbout, contact }: FooterProps) {
         <FooterContact contact={contact} locale={locale} headingClass={heading} linkClass={link} />
       </div>
 
-      <div data-footer-end className="bg-primary px-5 py-4 text-sm text-white/90">
-        <p className="mx-auto max-w-[1200px] lg:px-8">{t("copyright", { year })}</p>
+      <div data-footer-end className="border-t border-white/10 bg-black/20 py-4 text-sm text-white/80">
+        <p className="sf-container">{t("copyright", { year })}</p>
       </div>
     </footer>
   );

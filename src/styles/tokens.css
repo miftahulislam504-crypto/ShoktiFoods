@@ -1,0 +1,38 @@
+/* Design tokens: the botanical palette from the redesign master prompt (mirrored in docs/phase-2/design-tokens.json).
+   Soft green-tinted page, white cards with a thin green-grey border, deep forest green for action, one terracotta
+   accent for offers, gold only as a tiny decorative touch. Class names stay semantic (bg-page, text-heading, ...). */
+@theme {
+  --color-primary: #245b3b;
+  --color-primary-dark: #173e2b;
+  --color-leaf: #3f8a5b; /* decoration only (never text): the contrast with white is below 4.5:1 */
+  --color-page: #f3f7f1;
+  --color-soft: #eaf3e8;
+  --color-sage: #e1ecdd;
+  --color-surface-muted: #f8faf6;
+  --color-line: #e2eae0;
+  --color-heading: #1e2a21;
+  --color-body: #3d4a40;
+  --color-muted: #5c695f; /* the master's #6E7A70 reaches only 4.1:1 on the page colour, so it is darkened to pass AA */
+  --color-field: #7d8a80;
+  --color-accent: #b84e27;
+  --color-gold: #b88a2e; /* decoration only */
+  --color-error: #b54747;
+  --color-success: #287a4b;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
+  --shadow-card: 0 1px 2px rgb(23 62 43 / 0.05), 0 8px 20px -10px rgb(23 62 43 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(23 62 43 / 0.06), 0 18px 34px -14px rgb(23 62 43 / 0.26);
+  --shadow-glass: 0 10px 32px -14px rgb(23 62 43 / 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-hind), var(--font-poppins), system-ui, sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sf-glass-bg: rgb(255 255 255 / 0.78);
+  --sf-glass-line: rgb(255 255 255 / 0.65);
+}

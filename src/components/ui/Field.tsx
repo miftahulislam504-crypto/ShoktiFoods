@@ -18,7 +18,7 @@ export function Field({ label, name, error, ...input }: FieldProps) {
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="min-h-11 w-full rounded-control border border-field bg-white px-3 text-base text-heading"
+        className="min-h-11 w-full rounded-control border border-field bg-white px-3.5 text-base text-heading transition-colors duration-150 placeholder:text-muted hover:border-primary/60 aria-[invalid=true]:border-error"
         {...input}
       />
       {error ? (

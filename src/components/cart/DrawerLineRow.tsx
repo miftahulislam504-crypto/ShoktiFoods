@@ -25,8 +25,8 @@ export function DrawerLineRow({ line, onChange, onNavigate }: Props) {
   const href = `/products/${line.productSlug}`;
   return (
     <li className="flex gap-3 py-4">
-      <Link href={href} onClick={onNavigate} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-card bg-soft">
-        {line.image ? <Image src={line.image.src} alt={line.image.alt} fill sizes="80px" className="object-cover" /> : null}
+      <Link href={href} onClick={onNavigate} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface-muted ring-1 ring-line">
+        {line.image ? <Image src={line.image.src} alt={line.image.alt} fill sizes="80px" className="object-contain" /> : null}
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">

@@ -10,9 +10,9 @@ export function SearchForm({ action, defaultValue }: { action: string; defaultVa
         <label htmlFor="search-q" className="sr-only">{t("searchLabel")}</label>
         <input id="search-q" name="q" type="search" defaultValue={defaultValue} maxLength={60}
           placeholder={t("searchPlaceholder")} autoComplete="off"
-          className="min-h-11 w-full rounded-control border border-field bg-white px-3 text-base text-heading" />
+          className="min-h-12 w-full rounded-control border border-field bg-white px-4 text-base text-heading shadow-card transition-colors placeholder:text-muted hover:border-primary/60" />
       </div>
-      <Button type="submit" className="w-auto">{t("searchSubmit")}</Button>
+      <Button type="submit" className="min-h-12 w-auto px-6">{t("searchSubmit")}</Button>
     </form>
   );
 }

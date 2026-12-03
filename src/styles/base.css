@@ -1,0 +1,44 @@
+/* Page defaults: fonts, focus ring, text wrapping, and the spacing the fixed phone bars need. */
+
+/* English pages lead with Poppins; Bengali pages lead with Hind Siliguri. */
+html:lang(en) body {
+  font-family: var(--font-poppins), var(--font-hind), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+body { text-rendering: optimizeLegibility; }
+a, button, summary, [role="button"] { touch-action: manipulation; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-soft); color: var(--color-primary-dark); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+/* On the dark green footer the ring turns white so it stays visible. */
+[data-on-dark] :focus-visible { outline-color: #fff; }
+
+/* Phones have a fixed bottom navigation. The product page has its own fixed purchase bar, which takes its place
+   there, and the floating contact button sits above whichever bar is showing. The footer's last strip is padded
+   so nothing is hidden behind a bar. */
+@media (max-width: 1023px) {
+  [data-footer-end] { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  body:has([data-sticky-bar]) [data-bottom-nav] { display: none; }
+  body:has([data-sticky-bar]) [data-contact-fab] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  /* The footer is only on the home page, so every other page leaves room for the fixed bottom bar itself. */
+  main:not(:has(+ footer)) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* Rows that scroll sideways (home banners and categories) show no scrollbar; touch and the mouse wheel still work. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

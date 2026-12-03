@@ -25,14 +25,14 @@ export default async function WishlistPage({ params }: Props) {
   const unavailable = ids.length - products.length;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-2 pb-16 pt-6 sm:px-5 lg:px-8">
-      <h1 className="text-[28px] font-semibold leading-10 text-heading lg:text-[34px]">{t("title")}</h1>
+    <div className="sf-container pb-16 pt-6">
+      <h1 className="text-[28px] font-semibold leading-10 tracking-tight text-heading lg:text-[36px]">{t("title")}</h1>
       {products.length > 0 ? <p className="mt-1 text-[15px]">{t("count", { count: products.length })}</p> : null}
-      {unavailable > 0 ? <p role="status" className="mt-4 rounded-control bg-soft px-3 py-2 text-sm text-heading">{t("removedNotice")}</p> : null}
+      {unavailable > 0 ? <p role="status" className="mt-4 rounded-control bg-soft px-3.5 py-2.5 text-sm text-heading">{t("removedNotice")}</p> : null}
 
       {products.length === 0 ? (
         <EmptyState title={t("empty")} text={t("emptyText")}>
-          <Link href="/shop" className="inline-flex min-h-11 items-center rounded-control border border-primary px-5 font-medium text-primary hover:bg-soft">{t("browse")}</Link>
+          <Link href="/shop" className="inline-flex min-h-11 items-center rounded-control border border-primary bg-white px-5 font-medium text-primary transition-colors hover:bg-soft">{t("browse")}</Link>
         </EmptyState>
       ) : (
         <div className="mt-6"><ProductGrid products={products} /></div>

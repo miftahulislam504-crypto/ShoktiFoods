@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
 import { formatNumber, formatTaka } from "@/lib/format";
 
-const stepper = "inline-flex h-11 w-11 items-center justify-center rounded-control border border-primary text-primary transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50";
+const stepper = "inline-flex h-11 w-11 items-center justify-center text-primary transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 
 function LineButton({ variantId, intent, label, disabled, className, children }: {
   variantId: string; intent: "increase" | "decrease" | "remove"; label: string; disabled?: boolean; className: string; children: ReactNode;
@@ -28,9 +28,9 @@ export function CartLineRow({ line }: { line: CartLine }) {
   const t = useTranslations("cart");
   const locale = useLocale() as Locale;
   return (
-    <li className="flex gap-3 py-4">
-      <Link href={`/products/${line.productSlug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-card bg-soft sm:h-24 sm:w-24">
-        {line.image ? <Image src={line.image.src} alt={line.image.alt} fill sizes="96px" className="object-cover" /> : null}
+    <li className="flex gap-3.5 py-4 sm:gap-4">
+      <Link href={`/products/${line.productSlug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface-muted ring-1 ring-line sm:h-24 sm:w-24">
+        {line.image ? <Image src={line.image.src} alt={line.image.alt} fill sizes="96px" className="object-contain" /> : null}
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
@@ -45,9 +45,9 @@ export function CartLineRow({ line }: { line: CartLine }) {
         </div>
         {line.inStock ? null : <p role="alert" className="mt-1 text-sm font-medium text-error">{t("unavailableLine")}</p>}
         <div className="mt-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center overflow-hidden rounded-control border border-field bg-white">
             <LineButton variantId={line.variantId} intent="decrease" label={t("decrease", { name: line.name })} disabled={line.quantity <= 1} className={stepper}><MinusIcon /></LineButton>
-            <output className="min-w-6 text-center text-base font-semibold text-heading">{formatNumber(line.quantity, locale)}</output>
+            <output className="min-w-9 text-center text-base font-semibold text-heading">{formatNumber(line.quantity, locale)}</output>
             <LineButton variantId={line.variantId} intent="increase" label={t("increase", { name: line.name })} disabled={line.quantity >= MAX_QUANTITY || !line.inStock} className={stepper}><PlusIcon /></LineButton>
           </div>
           <p className="text-base font-semibold text-heading">{formatTaka(line.lineTotalMinor, locale)}</p>

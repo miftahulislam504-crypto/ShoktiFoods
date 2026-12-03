@@ -36,10 +36,10 @@ export default async function ContentPage({ params }: Props) {
   const nav = await getTranslations("nav");
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-16 pt-4 lg:px-8">
+    <article className="sf-container max-w-3xl pb-16 pt-4">
       <Breadcrumbs items={[{ label: nav("home"), href: "/" }, { label: page.title }]} />
-      <h1 className="py-4 text-[28px] font-semibold leading-[38px] text-heading lg:text-4xl lg:leading-[46px]">{page.title}</h1>
-      <Markdown source={page.body} />
+      <h1 className="py-5 text-[28px] font-semibold leading-[38px] tracking-tight text-heading lg:py-7 lg:text-[38px] lg:leading-[48px]">{page.title}</h1>
+      <div className="sf-surface p-5 sm:p-8"><Markdown source={page.body} /></div>
     </article>
   );
 }

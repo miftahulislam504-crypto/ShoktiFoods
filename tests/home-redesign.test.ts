@@ -35,13 +35,28 @@ test("the footer is drawn on the home page only, with Quick links and Get in tou
   assert.doesNotMatch(footer, /footer-categories|footer-care|t\("support"\)|t\("categories"\)/);
   assert.match(footer, /footer-quick/);
   assert.match(footer, /<FooterContact/);
-  assert.match(footer, /bg-page/);
+  assert.match(footer, /bg-primary-dark/);
   assert.match(read("src/components/layout/FooterContact.tsx"), /<section aria-labelledby="footer-contact">/);
 });
 
-test("the page is white and the warm off-white colour belongs to the footer", () => {
-  assert.match(read("src/app/[locale]/layout.tsx"), /<body className="bg-white /);
-  assert.match(read("src/components/layout/Footer.tsx"), /<footer className="[^"]*bg-page/);
+test("the page is soft green, cards are white, and the footer is deep forest green with a white logo tile", () => {
+  assert.match(read("src/app/[locale]/layout.tsx"), /<body className="bg-page /);
+  const footer = read("src/components/layout/Footer.tsx");
+  assert.match(footer, /<footer [^>]*className="[^"]*bg-primary-dark/);
+  assert.match(footer, /data-on-dark/);
+  assert.match(footer, /bg-white[^"]*"[^>]*>\s*<BrandLogo/);
+  assert.doesNotMatch(footer, /mix-blend-multiply/);
+});
+
+test("the home page opens with a hero: brand heading, shop and categories buttons, then the owner's banners", () => {
+  const hero = read("src/components/home/Hero.tsx");
+  assert.match(hero, /<h1 id="hero-title"/);
+  assert.match(hero, /href="\/shop"/);
+  assert.match(hero, /href="\/categories"/);
+  assert.match(hero, /<BannerSlider banners=\{banners\} \/>/);
+  const page = read("src/app/[locale]/(store)/page.tsx");
+  assert.match(page, /<Hero banners=\{heroes\} \/>/);
+  assert.doesNotMatch(page, /<h1/, "the page has exactly one h1, inside the hero");
 });
 
 test("the announcement strip is for large screens only", () => {
@@ -70,6 +85,30 @@ test("categories are square tiles with the name below, in a row that scrolls sid
   assert.match(read("src/app/[locale]/(store)/page.tsx"), /<CategoryScroller /);
 });
 
+test("product photos are never cropped, and the offer pill is terracotta, not a neon gradient", () => {
+  const card = read("src/components/product/ProductCard.tsx");
+  assert.match(card, /object-contain/);
+  assert.doesNotMatch(card, /object-cover/);
+  assert.match(card, /bg-accent/);
+  assert.doesNotMatch(card, /gradient|#3ccf86/);
+  assert.match(read("src/components/product/Gallery.tsx"), /object-contain/);
+});
+
+test("the phone bottom bar is frosted glass with a soft green active pill", () => {
+  const nav = read("src/components/layout/BottomNav.tsx");
+  assert.match(nav, /sf-glass/);
+  assert.match(nav, /bg-soft font-semibold text-primary/);
+});
+
+test("the phone menu and filter sheet are native dialogs with a slide-in hook; the floating button does not pulse", () => {
+  assert.match(read("src/components/layout/MobileMenu.tsx"), /data-sheet="start"/);
+  assert.match(read("src/components/listing/FilterSheet.tsx"), /data-sheet="bottom"/);
+  const motion = read("src/styles/motion.css");
+  assert.match(motion, /dialog\[data-sheet\]/);
+  assert.match(motion, /prefers-reduced-motion: no-preference/);
+  assert.doesNotMatch(motion, /fab-ring/);
+});
+
 test("the phone menu opens the category list under Categories", () => {
   const menu = read("src/components/layout/MobileMenu.tsx");
   assert.match(menu, /aria-expanded=\{open\}/);
@@ -94,7 +133,7 @@ test("the admin top bar is gone and its items are on the Settings page", () => {
 
 test("every new message exists in both languages", () => {
   for (const messages of [en, bn]) {
-    for (const key of ["allProductsTitle", "bannerOf", "bannerGo", "bannerRegion"]) assert.ok(key in messages.home, key);
+    for (const key of ["allProductsTitle", "bannerOf", "bannerGo", "bannerRegion", "heroEyebrow", "heroText", "heroCta"]) assert.ok(key in messages.home, key);
     assert.ok("allCategories" in messages.nav);
     for (const key of ["title", "signedInAs", "myActivity", "settings", "language", "help", "signOut"]) assert.ok(key in messages.account, key);
     assert.ok("adminAccount" in messages.admin.settings);

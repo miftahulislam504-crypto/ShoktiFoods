@@ -6,7 +6,7 @@ import { ClockIcon, FacebookIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } f
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 const circle =
-  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white";
+  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-primary-dark";
 
 /** Round icon buttons for the channels the shop actually has (Facebook page, WhatsApp number). Draws nothing if neither is set. */
 export function FooterSocial({ contact }: { contact: ContactInfo }) {
@@ -37,12 +37,12 @@ export function FooterContact({ contact, locale, headingClass, linkClass }: Cont
   const t = useTranslations("footer");
   const e164 = contact.phone ? toE164(contact.phone) : null;
   const rows = [
-    contact.address ? { key: "address", Icon: PinIcon, node: <span className="leading-7">{contact.address}</span> } : null,
+    contact.address ? { key: "address", Icon: PinIcon, node: <span className="leading-7 text-white/85">{contact.address}</span> } : null,
     contact.phone
       ? { key: "phone", Icon: PhoneIcon, node: <a href={e164 ? `tel:${e164}` : undefined} className={linkClass}>{formatPhone(contact.phone, locale)}</a> }
       : null,
     contact.email ? { key: "email", Icon: MailIcon, node: <a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>{contact.email}</a> } : null,
-    contact.hours ? { key: "hours", Icon: ClockIcon, node: <span className="leading-7">{contact.hours}</span> } : null,
+    contact.hours ? { key: "hours", Icon: ClockIcon, node: <span className="leading-7 text-white/85">{contact.hours}</span> } : null,
   ].filter((row) => row !== null);
   if (rows.length === 0) return null;
   return (
@@ -51,7 +51,7 @@ export function FooterContact({ contact, locale, headingClass, linkClass }: Cont
       <ul className="space-y-1.5">
         {rows.map(({ key, Icon, node }) => (
           <li key={key} className="flex items-start gap-2.5">
-            <Icon className="mt-[7px] h-5 w-5 shrink-0 text-primary" />
+            <Icon className="mt-[7px] h-5 w-5 shrink-0 text-sage" />
             {node}
           </li>
         ))}

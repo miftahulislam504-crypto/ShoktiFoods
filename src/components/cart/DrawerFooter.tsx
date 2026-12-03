@@ -13,14 +13,14 @@ export function DrawerFooter({ cart, onNavigate }: { cart: DrawerCart; onNavigat
   const locale = useLocale() as Locale;
   const percent = freeDeliveryPercent(cart);
   return (
-    <div className="border-t border-line/70 bg-white/80 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="border-t border-line bg-white/90 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
       {percent !== null ? (
         <div className="mb-3">
           <p className="mb-1.5 text-[13px] text-body">
             {cart.freeDelivery ? t("freeReached") : t("freeHint", { amount: formatTaka(cart.remainingForFreeMinor ?? 0, locale) })}
           </p>
           <div aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-soft">
-            <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-[width] duration-500 ease-out" style={{ width: `${percent}%` }} />
+            <div className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out" style={{ width: `${percent}%` }} />
           </div>
         </div>
       ) : null}

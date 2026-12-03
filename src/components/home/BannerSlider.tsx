@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/locales";
 import { formatNumber } from "@/lib/format";
 
 const SLIDE_MS = 5000;
-const SIZES = "(min-width: 1200px) 1136px, 100vw";
+const SIZES = "(min-width: 1240px) 700px, (min-width: 1024px) 58vw, 100vw";
 
 /**
  * Home banners. A row of full-width slides that snap into place, so a swipe works without any script;
@@ -51,7 +51,7 @@ export function BannerSlider({ banners }: { banners: Banner[] }) {
       onPointerEnter={(e) => e.pointerType === "mouse" && hold()} onPointerLeave={(e) => e.pointerType === "mouse" && release()}
       onTouchStart={hold} onTouchEnd={release} onTouchCancel={release}
       onFocus={(e) => e.target.matches(":focus-visible") && hold()} onBlur={release}>
-      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-3xl shadow-[0_8px_26px_rgba(28,35,31,0.14)]">
+      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl shadow-lift lg:rounded-3xl">
         {banners.map(({ image, linkUrl }, i) => {
           const picture = (
             <FadeImage src={image.src} alt={image.alt} fill priority={i === 0} sizes={SIZES} className="object-cover" />

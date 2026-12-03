@@ -18,7 +18,7 @@ export function Pagination({ basePath, params, pages }: { basePath: string; para
   return (
     <nav aria-label={t("pagination")} className="flex flex-wrap items-center justify-center gap-2 pt-8">
       {params.page > 1 ? (
-        <Link href={href(params.page - 1)} aria-label={t("prev")} className={`${box} border-primary text-primary hover:bg-soft`}>
+        <Link href={href(params.page - 1)} aria-label={t("prev")} className={`${box} border-line bg-white text-primary hover:border-primary hover:bg-soft`}>
           <ChevronLeftIcon className="h-5 w-5" />
         </Link>
       ) : null}
@@ -28,13 +28,13 @@ export function Pagination({ basePath, params, pages }: { basePath: string; para
         ) : (
           <Link key={item} href={href(item)} aria-label={t("goToPage", { page: item })}
             aria-current={item === params.page ? "page" : undefined}
-            className={`${box} ${item === params.page ? "border-primary bg-primary text-white" : "border-line text-heading hover:bg-soft"}`}>
+            className={`${box} ${item === params.page ? "border-primary bg-primary text-white" : "border-line bg-white text-heading hover:border-primary hover:bg-soft"}`}>
             {formatNumber(item, locale)}
           </Link>
         ),
       )}
       {params.page < pages ? (
-        <Link href={href(params.page + 1)} aria-label={t("next")} className={`${box} border-primary text-primary hover:bg-soft`}>
+        <Link href={href(params.page + 1)} aria-label={t("next")} className={`${box} border-line bg-white text-primary hover:border-primary hover:bg-soft`}>
           <ChevronRightIcon className="h-5 w-5" />
         </Link>
       ) : null}

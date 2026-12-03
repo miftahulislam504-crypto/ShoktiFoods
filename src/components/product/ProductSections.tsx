@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { ChevronDownIcon } from "@/components/layout/Icons";
 import type { ProductDetail } from "@/features/catalog/product";
 
 type Props = Pick<ProductDetail, "description" | "origin" | "ingredients" | "storage" | "attributes">;
 
-const summary = "min-h-6 cursor-pointer text-base font-semibold text-heading";
-const text = "mt-2 whitespace-pre-line text-[15px] leading-7";
+const summary = "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-heading [&::-webkit-details-marker]:hidden";
+const text = "mt-1 whitespace-pre-line pb-2 text-[15px] leading-7";
 
-/** Description, ingredients and origin, storage and specification rows. A section with no text in this language is not drawn. */
+/** Description, ingredients and origin, storage and specification rows in one card of folding sections. A section with no text in this language is not drawn. */
 export async function ProductSections({ description, origin, ingredients, storage, attributes }: Props) {
   const t = await getTranslations("product");
   const sections: { key: string; title: string; body: ReactNode }[] = [];
@@ -31,7 +32,7 @@ export async function ProductSections({ description, origin, ingredients, storag
       key: "a",
       title: t("specs"),
       body: (
-        <dl className="mt-2 text-[15px]">
+        <dl className="mt-1 pb-2 text-[15px]">
           {attributes.map((a) => (
             <div key={a.label} className="flex justify-between gap-3 border-b border-line py-2 last:border-0">
               <dt className="text-muted">{a.label}</dt>
@@ -42,12 +43,16 @@ export async function ProductSections({ description, origin, ingredients, storag
       ),
     });
   }
+  if (sections.length === 0) return null;
 
   return (
-    <div>
+    <div className="sf-surface mt-5 divide-y divide-line px-5">
       {sections.map((section, index) => (
-        <details key={section.key} open={index === 0} className="border-b border-line py-3">
-          <summary className={summary}>{section.title}</summary>
+        <details key={section.key} open={index === 0} className="group py-2">
+          <summary className={summary}>
+            {section.title}
+            <ChevronDownIcon className="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" />
+          </summary>
           {section.body}
         </details>
       ))}

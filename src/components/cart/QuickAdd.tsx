@@ -37,8 +37,8 @@ export function QuickAdd({ productId }: { productId: string }) {
   return (
     <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3">
       <button type="button" onClick={add} disabled={pending}
-        className={`inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border-[1.5px] px-2 text-sm font-medium transition duration-200 ease-out active:scale-[0.97] disabled:opacity-70 ${
-          state === "error" ? "border-error bg-white text-error" : state === "added" ? "border-primary bg-primary text-white" : "border-primary bg-white text-primary hover:bg-primary hover:text-white"
+        className={`inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-control border px-2 text-sm font-medium transition duration-200 ease-out active:scale-[0.97] disabled:opacity-70 ${
+          state === "error" ? "border-error bg-white text-error" : state === "added" ? "border-primary bg-primary text-white" : "border-transparent bg-soft text-primary hover:bg-primary hover:text-white"
         }`}>
         {state === "added" ? (
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="badge-pop h-5 w-5"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>

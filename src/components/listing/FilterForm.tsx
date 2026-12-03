@@ -11,7 +11,7 @@ interface Props {
   params: ListingParams;
 }
 
-const input = "min-h-11 w-full rounded-control border border-field bg-white px-3 text-base text-heading";
+const input = "min-h-11 w-full rounded-control border border-field bg-white px-3.5 text-base text-heading transition-colors hover:border-primary/60";
 
 /** Price range and in-stock filter as a plain GET form: state lives in the URL, works without JavaScript. */
 export function FilterForm({ idPrefix, action, basePath, params }: Props) {
@@ -44,7 +44,7 @@ export function FilterForm({ idPrefix, action, basePath, params }: Props) {
       <div className="flex gap-3">
         <Button type="submit">{t("apply")}</Button>
         <Link href={{ pathname: basePath, query: clear }}
-          className="inline-flex min-h-11 items-center justify-center rounded-control border border-line px-5 text-base text-heading hover:bg-sage">
+          className="inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-white px-5 text-base text-heading transition-colors hover:bg-soft">
           {t("reset")}
         </Link>
       </div>

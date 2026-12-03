@@ -7,6 +7,7 @@ import { InfoRows } from "@/components/product/InfoRows";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductSections } from "@/components/product/ProductSections";
 import { PurchasePanel } from "@/components/product/PurchasePanel";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { listProducts } from "@/features/catalog/listing";
@@ -14,6 +15,7 @@ import { getProductDetail } from "@/features/catalog/product";
 import { redirectIfRenamed } from "@/features/catalog/redirects";
 import { getContactInfo, getDeliveryInfo, getPaymentWallets } from "@/features/content/settings";
 import { isLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { formatPhone, toE164 } from "@/lib/contact";
 import { BRAND_NAME } from "@/lib/brand-name";
 import { getPublicEnv } from "@/lib/env";
@@ -64,27 +66,30 @@ export default async function ProductPage({ params }: Props) {
   const e164 = contact.phone ? toE164(contact.phone) : null;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-4 lg:px-8">
+    <div className="sf-container pb-16 pt-4">
       <Breadcrumbs items={[
         { label: nav("home"), href: "/" },
         { label: product.category.name, href: categoryPath },
         { label: product.name },
       ]} />
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="mt-4 grid gap-6 lg:grid-cols-2 lg:gap-10">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <Gallery images={product.images} name={product.name} />
         </div>
         <div>
-          <h1 className="text-[26px] font-semibold leading-[34px] text-heading lg:text-[32px] lg:leading-[42px]">{product.name}</h1>
-          {product.summary ? <p className="mt-1.5 text-[15px] leading-7">{product.summary}</p> : null}
-          <div className="mt-4">
-            <PurchasePanel
-              variants={product.variants}
-              phoneText={contact.phone ? formatPhone(contact.phone, locale) : null}
-              phoneHref={e164 ? `tel:${e164}` : null}
-            />
-            <div className="mt-2"><WishlistButton productId={product.id} name={product.name} variant="text" /></div>
+          <div className="sf-surface p-5 sm:p-6 lg:p-8">
+            <Link href={categoryPath} className="text-sm font-medium text-primary underline-offset-4 hover:underline">{product.category.name}</Link>
+            <h1 className="mt-1 text-[26px] font-semibold leading-[34px] tracking-tight text-heading lg:text-[32px] lg:leading-[42px]">{product.name}</h1>
+            {product.summary ? <p className="mt-2 text-[15px] leading-7">{product.summary}</p> : null}
+            <div className="mt-4">
+              <PurchasePanel
+                variants={product.variants}
+                phoneText={contact.phone ? formatPhone(contact.phone, locale) : null}
+                phoneHref={e164 ? `tel:${e164}` : null}
+              />
+              <div className="mt-2"><WishlistButton productId={product.id} name={product.name} variant="text" /></div>
+            </div>
           </div>
           <InfoRows delivery={delivery} wallets={wallets} />
           <ProductSections description={product.description} origin={product.origin}
@@ -93,8 +98,8 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {related.items.length > 0 ? (
-        <section aria-labelledby="related-title" className="mt-14">
-          <h2 id="related-title" className="mb-5 text-[22px] font-semibold leading-8 text-heading lg:text-3xl lg:leading-10">{t("related")}</h2>
+        <section aria-labelledby="related-title" className="mt-14 lg:mt-20">
+          <SectionHeader id="related-title" title={t("related")} />
           <ProductGrid products={related.items} />
         </section>
       ) : null}
