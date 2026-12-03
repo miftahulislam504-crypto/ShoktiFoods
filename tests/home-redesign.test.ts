@@ -48,15 +48,20 @@ test("the page is soft green, cards are white, and the footer is deep forest gre
   assert.doesNotMatch(footer, /mix-blend-multiply/);
 });
 
-test("the home page opens with a hero: brand heading, shop and categories buttons, then the owner's banners", () => {
+test("the home page opens with a hero: the brand heading in capitals, then the owner's banners", () => {
   const hero = read("src/components/home/Hero.tsx");
-  assert.match(hero, /<h1 id="hero-title"/);
-  assert.match(hero, /href="\/shop"/);
-  assert.match(hero, /href="\/categories"/);
+  assert.match(hero, /<h1 id="hero-title"[^>]*\buppercase\b/, "the heading is shown in capitals; the message itself stays Shokti Foods for the title and search results");
   assert.match(hero, /<BannerSlider banners=\{banners\} \/>/);
+  assert.doesNotMatch(hero, /href="\/shop"|href="\/categories"|heroText|heroCta/, "the hero has no description line and no buttons");
   const page = read("src/app/[locale]/(store)/page.tsx");
   assert.match(page, /<Hero banners=\{heroes\} \/>/);
   assert.doesNotMatch(page, /<h1/, "the page has exactly one h1, inside the hero");
+});
+
+test("hero banners are 16:9 at every screen size", () => {
+  const slider = read("src/components/home/BannerSlider.tsx");
+  assert.match(slider, /aspect-\[16\/9\]/);
+  assert.doesNotMatch(slider, /(?:sm|lg):aspect-/, "no other ratio at larger sizes");
 });
 
 test("the announcement strip is for large screens only", () => {
@@ -133,7 +138,7 @@ test("the admin top bar is gone and its items are on the Settings page", () => {
 
 test("every new message exists in both languages", () => {
   for (const messages of [en, bn]) {
-    for (const key of ["allProductsTitle", "bannerOf", "bannerGo", "bannerRegion", "heroEyebrow", "heroText", "heroCta"]) assert.ok(key in messages.home, key);
+    for (const key of ["allProductsTitle", "bannerOf", "bannerGo", "bannerRegion", "heroEyebrow"]) assert.ok(key in messages.home, key);
     assert.ok("allCategories" in messages.nav);
     for (const key of ["title", "signedInAs", "myActivity", "settings", "language", "help", "signOut"]) assert.ok(key in messages.account, key);
     assert.ok("adminAccount" in messages.admin.settings);
