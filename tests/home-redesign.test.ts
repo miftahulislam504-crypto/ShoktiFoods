@@ -13,8 +13,11 @@ test("the logo is a small file in public/brand, and the sizes in code match the 
   assert.ok(statSync(file).size < 100_000, "the logo should stay under 100 KB");
   const data = readFileSync(file);
   assert.equal(data.subarray(8, 12).toString(), "WEBP");
-  const width = data.readUInt16LE(26) & 0x3fff;
-  const height = data.readUInt16LE(28) & 0x3fff;
+  // A logo with a transparent background is an extended WebP ("VP8X": canvas size minus one, 3 bytes each);
+  // a plain lossy one stores its size in the "VP8 " frame header.
+  const extended = data.subarray(12, 16).toString() === "VP8X";
+  const width = extended ? data.readUIntLE(24, 3) + 1 : data.readUInt16LE(26) & 0x3fff;
+  const height = extended ? data.readUIntLE(27, 3) + 1 : data.readUInt16LE(28) & 0x3fff;
   assert.deepEqual([width, height], [BRAND_LOGO.width, BRAND_LOGO.height]);
 });
 

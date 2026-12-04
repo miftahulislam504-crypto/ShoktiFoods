@@ -59,7 +59,7 @@ export async function TopBar({ categories, signedIn, hasAbout, cartCount }: TopB
           <div className="flex items-center">
             <MobileMenu items={items} categories={categories} />
             <Link href="/" aria-label={t("common.home")} className="px-1">
-              <BrandLogo priority className="h-11 w-auto saturate-[.75] brightness-[1.08] lg:h-[52px]" />
+              <BrandLogo priority className="h-11 w-auto lg:h-[52px]" />
             </Link>
           </div>
           <nav aria-label={t("common.primaryNav")} className="hidden lg:block">

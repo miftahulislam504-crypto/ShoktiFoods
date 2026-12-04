@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main className="mx-auto max-w-md px-4 py-10 sm:py-14">
       <Link href="/" className="mx-auto mb-6 block w-fit rounded-xl">
-        <BrandLogo priority className="h-14 w-auto saturate-[.75] brightness-[1.08]" />
+        <BrandLogo priority className="h-14 w-auto" />
       </Link>
       <div className="sf-surface p-6 sm:p-8">{children}</div>
     </main>

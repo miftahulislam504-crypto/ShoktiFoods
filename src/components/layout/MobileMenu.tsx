@@ -44,7 +44,7 @@ export function MobileMenu({ items, categories }: { items: NavItem[]; categories
         className="m-0 h-full max-h-none w-[86%] max-w-sm overflow-y-auto rounded-r-panel bg-white p-5 shadow-lift backdrop:bg-heading/40 backdrop:backdrop-blur-[2px]"
       >
         <div className="mb-4 flex items-center justify-between">
-          <BrandLogo className="h-10 w-auto saturate-[.75] brightness-[1.08]" />
+          <BrandLogo className="h-10 w-auto" />
           <button type="button" aria-label={t("close")} onClick={() => dialog.current?.close()}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-heading transition-colors hover:bg-soft">
             <CloseIcon />
