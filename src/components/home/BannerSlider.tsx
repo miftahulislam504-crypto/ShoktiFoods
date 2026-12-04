@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/locales";
 import { formatNumber } from "@/lib/format";
 
 const SLIDE_MS = 5000;
-const SIZES = "(min-width: 1240px) 720px, (min-width: 1024px) 62vw, 100vw";
+const SIZES = "(min-width: 1240px) 1110px, 100vw";
 
 /**
  * Home banners. A row of full-width slides that snap into place, so a swipe works without any script;

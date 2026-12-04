@@ -48,9 +48,9 @@ test("the page is soft green, cards are white, and the footer is deep forest gre
   assert.doesNotMatch(footer, /mix-blend-multiply/);
 });
 
-test("the home page opens with a hero: the brand heading in capitals, then the owner's banners", () => {
+test("the home page opens with a hero: an undrawn brand heading, then the owner's banners", () => {
   const hero = read("src/components/home/Hero.tsx");
-  assert.match(hero, /<h1 id="hero-title"[^>]*\buppercase\b/, "the heading is shown in capitals; the message itself stays Shokti Foods for the title and search results");
+  assert.match(hero, /<h1 id="hero-title" className="sr-only">/, "the page keeps its h1 for screen readers and search engines, but it is not drawn");
   assert.match(hero, /<BannerSlider banners=\{banners\} \/>/);
   assert.doesNotMatch(hero, /href="\/shop"|href="\/categories"|heroText|heroCta/, "the hero has no description line and no buttons");
   const page = read("src/app/[locale]/(store)/page.tsx");
