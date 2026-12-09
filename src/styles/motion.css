@@ -1,45 +1,86 @@
-/* Motion layer: snappy and calm, no extra scripts or libraries. Everything below is switched off for people who
-   ask for reduced motion (see base.css). */
+/* Motion layer: smooth and calm, no extra scripts or libraries. Everything below is switched off for people who
+   ask for reduced motion (see base.css). Only transform and opacity are animated, so the GPU does the work. */
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
-main { animation: page-in 200ms ease-out; }
+main { animation: page-in 240ms ease-out; }
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* The banner is the largest picture on the page, so it only moves; it never starts invisible (keeps LCP quick). */
+@keyframes banner-in { from { transform: translateY(16px) scale(0.985); } to { transform: none; } }
+@keyframes orb-a { to { transform: translate3d(-5vmax, 6vmax, 0) scale(1.1); } }
+@keyframes orb-b { to { transform: translate3d(6vmax, -5vmax, 0) scale(1.12); } }
+@keyframes orb-hero { to { transform: translate3d(-2.5rem, 1.5rem, 0) scale(1.15); } }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes strip-shine { to { background-position: -60% 0; } }
+@keyframes icon-pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.22); } 100% { transform: scale(1); } }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Slow floating light behind the page and inside the hero. */
+  .sf-ambient::before { animation: orb-a 28s ease-in-out infinite alternate; will-change: transform; }
+  .sf-ambient::after { animation: orb-b 34s ease-in-out infinite alternate; will-change: transform; }
+  .sf-hero::before { animation: orb-hero 16s ease-in-out infinite alternate; }
+  .sf-hero::after { animation: orb-hero 20s ease-in-out infinite alternate-reverse; }
+
+  /* The hero builds up: tagline first, then the banner glides in. */
+  .sf-hero > :first-child { animation: rise-in 650ms var(--ease-out) both; }
+  .sf-hero > :nth-child(2) { animation: banner-in 800ms var(--ease-out) 90ms both; }
+
+  /* Title bar grows from the left, the top strip lets a band of light pass every few seconds. */
+  .sf-title::after { transform-origin: left; animation: bar-grow 700ms var(--ease-out) 200ms both; }
+  .sf-announce { animation: strip-shine 7s linear infinite; }
+
+  /* Little springs: the current bottom-bar icon, a saved heart and a filled cart tick. */
+  [data-bottom-nav] a[aria-current="page"] svg { animation: icon-pop 460ms var(--ease-spring); }
+  button[aria-pressed="true"] svg { animation: icon-pop 480ms var(--ease-spring); }
+
   /* A soft shadow fades in under the header once the page scrolls. */
   @supports (animation-timeline: scroll()) {
     .glass-header { animation: header-shadow linear both; animation-timeline: scroll(root block); animation-range: 0 90px; }
     @keyframes header-shadow {
-      from { box-shadow: 0 0 0 rgb(23 62 43 / 0); }
-      to { box-shadow: 0 8px 24px rgb(23 62 43 / 0.09); }
+      from { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 rgb(23 62 43 / 0); }
+      to { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 12px 30px -10px rgb(23 62 43 / 0.22); }
     }
   }
-  /* Cards rise and fade in as they enter the screen. Browsers without scroll-driven animations just show them. */
+  /* Cards and headings rise, fade and settle as they enter the screen. Browsers without scroll-driven animations
+     play a short staggered entrance instead, so the page still feels alive. */
   @supports (animation-timeline: view()) {
-    .reveal { animation: reveal-up 1ms var(--ease-out) both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    .reveal { animation: reveal-up 1ms var(--ease-out) both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
     @keyframes reveal-up {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      from { opacity: 0; transform: translateY(26px) scale(0.97); }
       to { opacity: 1; transform: none; }
     }
   }
+  @supports not (animation-timeline: view()) {
+    .reveal { animation: rise-in 560ms var(--ease-out) both; }
+    .reveal:nth-child(2n) { animation-delay: 70ms; }
+    .reveal:nth-child(3n) { animation-delay: 130ms; }
+  }
+  /* Lines in the slide-in cart arrive one after another. */
+  .sf-stagger > * { animation: rise-in 460ms var(--ease-out) both; }
+  .sf-stagger > :nth-child(2) { animation-delay: 60ms; }
+  .sf-stagger > :nth-child(3) { animation-delay: 120ms; }
+  .sf-stagger > :nth-child(4) { animation-delay: 180ms; }
+  .sf-stagger > :nth-child(n+5) { animation-delay: 240ms; }
+
   /* Native <dialog> menus and sheets slide in from their edge while the backdrop fades. */
-  dialog[data-sheet][open] { animation: sheet-in-start 280ms var(--ease-out) both; }
+  dialog[data-sheet][open] { animation: sheet-in-start 340ms var(--ease-out) both; }
   dialog[data-sheet="bottom"][open] { animation-name: sheet-in-bottom; }
-  dialog[data-sheet][open]::backdrop { animation: backdrop-in 240ms ease-out both; }
+  dialog[data-sheet][open]::backdrop { animation: backdrop-in 280ms ease-out both; }
   /* The offer popup grows in from slightly smaller while the backdrop fades. */
-  dialog[data-popup][open] { animation: popup-in 280ms var(--ease-out) both; }
-  dialog[data-popup][open]::backdrop { animation: backdrop-in 240ms ease-out both; }
+  dialog[data-popup][open] { animation: popup-in 380ms var(--ease-spring) both; }
+  dialog[data-popup][open]::backdrop { animation: backdrop-in 280ms ease-out both; }
 }
 @keyframes sheet-in-start { from { transform: translateX(-100%); } }
 @keyframes sheet-in-bottom { from { transform: translateY(100%); } }
 @keyframes backdrop-in { from { opacity: 0; } }
-@keyframes popup-in { from { opacity: 0; transform: translateY(12px) scale(0.94); } }
+@keyframes popup-in { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
 
 /* Cart and wishlist badges pop when the number changes (the element is re-created with a new key). */
 @keyframes badge-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
 .badge-pop { animation: badge-pop 380ms var(--ease-spring); }
 
-/* Loading placeholders shimmer instead of pulsing. */
+/* Loading placeholders shimmer with a band of light instead of pulsing. */
 .skeleton [class*="bg-soft"] {
-  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.8) 50%, transparent 70%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
@@ -48,7 +89,8 @@ main { animation: page-in 200ms ease-out; }
 /* Thin bar at the very top: starts the moment a link is tapped, finishes when the next page is ready. */
 .route-progress {
   position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; pointer-events: none;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-leaf));
+  background: linear-gradient(90deg, var(--color-primary), var(--color-leaf), var(--color-gold));
+  box-shadow: 0 0 12px rgb(63 138 91 / 0.7);
   transform-origin: left; transform: scaleX(0); opacity: 0;
 }
 .route-progress[data-state="loading"] { opacity: 1; transform: scaleX(0.85); transition: transform 8s cubic-bezier(0.1, 0.6, 0.2, 1), opacity 100ms; }

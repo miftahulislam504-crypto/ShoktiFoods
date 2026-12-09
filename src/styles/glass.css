@@ -1,0 +1,74 @@
+/* Glass look for the storefront: a soft coloured glow behind the page (so the glass has something to catch),
+   the hero panel, the bottom bar's active pill, sheets, footer and form focus. Palette colours are unchanged;
+   the glows are low-strength tints of the existing green, gold and terracotta, kept faint so text stays readable. */
+
+/* Two big radial glows fixed behind everything. They are drawn once and only moved with transform, which the GPU
+   does without repainting. The class is set on <body> in the locale layout, so the admin panel stays plain. */
+.sf-ambient::before, .sf-ambient::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%;
+  width: 70vmax; height: 70vmax;
+}
+.sf-ambient::before {
+  top: -26vmax; right: -22vmax;
+  background: radial-gradient(closest-side, rgb(63 138 91 / 0.3), rgb(63 138 91 / 0.1) 52%, transparent 78%);
+}
+.sf-ambient::after {
+  bottom: -32vmax; left: -26vmax;
+  background: radial-gradient(closest-side, rgb(184 138 46 / 0.22), rgb(184 78 39 / 0.06) 58%, transparent 78%);
+}
+
+@layer components {
+  /* Home hero: a mint to sage panel with a lit edge and two slow floating light orbs behind the banner. */
+  .sf-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    background:
+      radial-gradient(60% 90% at 100% 0%, rgb(63 138 91 / 0.26), transparent 70%),
+      radial-gradient(45% 70% at 0% 100%, rgb(184 138 46 / 0.2), transparent 70%),
+      linear-gradient(160deg, #fff, var(--color-soft) 55%, var(--color-sage));
+    box-shadow: var(--shadow-glass), var(--sf-hi);
+  }
+  .sf-hero::before, .sf-hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; }
+  .sf-hero::before {
+    width: 20rem; height: 20rem; right: -6rem; top: -8rem;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(63 138 91 / 0.18) 60%, transparent);
+  }
+  .sf-hero::after {
+    width: 16rem; height: 16rem; left: -5rem; bottom: -7rem;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.8), rgb(184 138 46 / 0.2) 60%, transparent);
+  }
+
+  /* Phone bottom bar: the current section gets a glossy glass pill. */
+  [data-bottom-nav] a[aria-current="page"] {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.3));
+    box-shadow: var(--sf-hi), 0 6px 14px -8px rgb(36 91 59 / 0.5), 0 0 0 1px rgb(36 91 59 / 0.1);
+  }
+
+  /* Native sheets and the slide-in cart: translucent with a frosted blur and a lit edge. */
+  .sf-sheet { box-shadow: var(--shadow-lift), var(--sf-hi); }
+  @supports (backdrop-filter: blur(1px)) {
+    .sf-sheet { -webkit-backdrop-filter: saturate(170%) blur(24px); backdrop-filter: saturate(170%) blur(24px); }
+  }
+
+  /* Section titles get a short green-to-gold bar that grows in with the heading. */
+  .sf-title::after {
+    content: ""; display: block; width: 2.75rem; height: 3px; margin-top: 0.5rem; border-radius: 9999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-gold));
+  }
+
+  /* Dark green footer: two faint light pools so it is not one flat block. */
+  .sf-footer {
+    background-image:
+      radial-gradient(50% 60% at 90% 0%, rgb(63 138 91 / 0.28), transparent 70%),
+      radial-gradient(40% 50% at 5% 100%, rgb(184 138 46 / 0.14), transparent 70%);
+  }
+
+  /* Top strip: a slow band of light passes over it (large screens only, it is hidden on phones). */
+  .sf-announce {
+    background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.14) 50%, transparent 70%);
+    background-size: 250% 100%; background-position: 160% 0;
+  }
+
+  /* Form fields: a soft green halo on focus, fading in. The 2px focus outline from base.css stays. */
+  .sf-ambient :is(input, select, textarea) { transition: border-color 200ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+  .sf-ambient :is(input, select, textarea):focus-visible { box-shadow: 0 0 0 4px rgb(36 91 59 / 0.14); }
+}

@@ -3,7 +3,7 @@
 Visual reference: Design canvas "ShoktiFoods - Phase 2 Design" (link in `Progress.md`; archive copies in `docs/phase-2/design/`). Machine-readable tokens: `docs/phase-2/design-tokens.json`.
 
 ## Principles
-Deep green guides attention on a warm off-white page; white cards are separated by a thin border. Editorial, calm, no emoji, no gradients, glow or glassmorphism, no blurry shadows, motion only where it explains a change. (Revised in Phase 8 from the owner's "UI/UX DESIGN" file; Phases 2 to 7 used a pure white page with `#176B45`.)
+Deep green guides attention on a warm off-white page; white cards are separated by a thin border. Calm and premium, no emoji. (Phase 9b reversed the earlier "no glassmorphism, no gradients, motion only where it explains a change" rule at the owner's request: see `docs/phase-9/04-glass-and-motion.md`. The palette is unchanged.) (Revised in Phase 8 from the owner's "UI/UX DESIGN" file; Phases 2 to 7 used a pure white page with `#176B45`.)
 
 ## Colour
 | Token | Value | Use |

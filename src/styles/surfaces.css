@@ -1,16 +1,19 @@
-/* Shared surfaces: page container, white card, frosted glass, hover lift and image zoom.
-   They sit in the components layer, so any Tailwind utility on the element still wins. */
+/* Shared surfaces: page container, glass card, frosted bars, hover lift with a shine sweep, image zoom.
+   They sit in the components layer, so any Tailwind utility on the element still wins.
+   Real blur (backdrop-filter) is kept for the few fixed bars and panels that float over content. Cards are
+   translucent and lit from the top edge without it: blurring a smooth background changes nothing, and 100 blurred
+   cards would make cheap phones stutter. */
 @layer components {
   .sf-container { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: 1rem; }
   @media (min-width: 640px) { .sf-container { padding-inline: 1.5rem; } }
   @media (min-width: 1024px) { .sf-container { padding-inline: 2rem; } }
 
-  /* White card with a thin green-grey border and a soft shadow. */
+  /* Glass card: milky white fading toward the lower right, a lit top edge and a hairline green edge. */
   .sf-surface {
-    background: #fff;
-    border: 1px solid var(--color-line);
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.72));
+    border: 1px solid var(--sf-glass-line);
     border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-card), var(--sf-hi), 0 0 0 1px var(--sf-edge);
   }
 
   /* Frosted glass for the header, bottom bar and floating panels. A plain white fallback keeps text readable
@@ -18,25 +21,52 @@
   .sf-glass, .glass-header { background: #fff; }
   @supports (backdrop-filter: blur(1px)) {
     .sf-glass, .glass-header {
-      background: var(--sf-glass-bg);
-      -webkit-backdrop-filter: saturate(160%) blur(16px);
-      backdrop-filter: saturate(160%) blur(16px);
+      background: linear-gradient(180deg, rgb(255 255 255 / 0.78), var(--sf-glass-bg));
+      -webkit-backdrop-filter: saturate(190%) blur(22px);
+      backdrop-filter: saturate(190%) blur(22px);
     }
   }
+  .glass-header { border-bottom-color: var(--sf-glass-line); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 rgb(23 62 43 / 0); }
+  .sf-glass { box-shadow: var(--sf-hi); }
 
-  /* Soft botanical tint behind the home hero: two faint colour washes over white-to-soft-green. */
-  .sf-hero {
-    background:
-      radial-gradient(60% 90% at 100% 0%, rgb(63 138 91 / 0.16), transparent 70%),
-      radial-gradient(45% 70% at 0% 100%, rgb(184 138 46 / 0.1), transparent 70%),
-      linear-gradient(180deg, #fff, var(--color-soft));
+  /* Lift and shine. The ::after layer is a diagonal band of light that sweeps across on hover (mouse devices only,
+     so touch screens never get a stuck hover). The element needs position: relative; the layer ignores taps. */
+  .sf-lift { transition: transform 340ms var(--ease-out), box-shadow 340ms var(--ease-out); }
+  .sf-lift::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: var(--sf-sheen) no-repeat 160% 0 / 260% 100%;
+  }
+  .sf-zoom img { transition: transform 700ms var(--ease-out); }
+  @media (hover: hover) {
+    .sf-lift:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift), var(--sf-hi), 0 0 0 1px rgb(36 91 59 / 0.14); }
+    .sf-lift:hover::after { opacity: 1; background-position: -60% 0; transition: background-position 1000ms var(--ease-out), opacity 150ms; }
+    .group:hover .sf-zoom img { transform: scale(1.06); }
+  }
+  @media (hover: none) { .sf-lift:active { transform: scale(0.985); } }
+
+  /* Frosted pill for small labels and the hero tagline. */
+  .sf-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.85rem; border-radius: 9999px;
+    background: rgb(255 255 255 / 0.62); border: 1px solid var(--sf-glass-line);
+    box-shadow: var(--sf-hi), 0 6px 16px -8px rgb(36 91 59 / 0.35);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   }
 
-  /* Card lift and photo zoom run on mouse devices only, so touch screens never get a stuck hover. */
-  .sf-lift { transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out); }
-  .sf-zoom img { transition: transform 600ms var(--ease-out); }
+  /* Glossy primary button: a light band on the upper half, a coloured glow, and the same shine sweep as cards. */
+  .sf-gloss {
+    position: relative; overflow: hidden;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0) 55%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), var(--sf-glow);
+  }
+  .sf-gloss::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--sf-sheen) no-repeat 160% 0 / 260% 100%; }
   @media (hover: hover) {
-    .sf-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-    .group:hover .sf-zoom img { transform: scale(1.04); }
+    .sf-gloss:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 14px 28px -10px rgb(36 91 59 / 0.7); }
+    .sf-gloss:hover::after { background-position: -60% 0; transition: background-position 900ms var(--ease-out); }
+  }
+
+  /* Light glass button (add to cart, soft actions): white sheen over the soft green. */
+  .sf-soft-btn {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.15));
+    box-shadow: var(--sf-hi), 0 4px 12px -6px rgb(36 91 59 / 0.35);
   }
 }

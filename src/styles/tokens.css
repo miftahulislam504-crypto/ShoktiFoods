@@ -30,9 +30,14 @@
   --font-sans: var(--font-hind), var(--font-poppins), system-ui, sans-serif;
 }
 
+/* Glass and shine tokens. They only add light and depth on top of the palette above; no palette colour changes. */
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --sf-glass-bg: rgb(255 255 255 / 0.78);
-  --sf-glass-line: rgb(255 255 255 / 0.65);
+  --sf-glass-bg: rgb(255 255 255 / 0.62);
+  --sf-glass-line: rgb(255 255 255 / 0.8);
+  --sf-edge: rgb(36 91 59 / 0.08); /* hairline green edge that makes white glass visible on a light page */
+  --sf-hi: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(36 91 59 / 0.04); /* lit top edge */
+  --sf-glow: 0 10px 24px -10px rgb(36 91 59 / 0.55); /* soft green glow under primary buttons */
+  --sf-sheen: linear-gradient(115deg, transparent 32%, rgb(63 138 91 / 0.09) 43%, rgb(255 255 255 / 0.7) 50%, rgb(63 138 91 / 0.09) 57%, transparent 68%); /* a light streak with a faint green edge, so it also shows on white */
 }
