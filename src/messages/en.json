@@ -404,7 +404,20 @@
       "noOrders": "No orders yet.",
       "noActivity": "Nothing yet.",
       "changed": "moved from {from} to {to}",
-      "placed": "was placed"
+      "placed": "was placed",
+      "subtitle": "Last 14 days, Bangladesh time",
+      "allOrders": "All orders",
+      "newProduct": "New product",
+      "totalOrders": "Total orders",
+      "viewAll": "View all",
+      "chartTitle": "Sales, last 14 days",
+      "chartSummary": "Orders: {orders} · Sales: {total}",
+      "chartOrders": "Orders: {count}",
+      "chartEmpty": "No sales in the last 14 days yet.",
+      "chartLabel": "Daily sales for the last 14 days",
+      "topTitle": "Top products, 30 days",
+      "topUnits": "{count} sold",
+      "noTop": "No sales yet."
     },
     "pages": {
       "title": "Pages",
@@ -587,6 +600,16 @@
         "review": "Review",
         "staff_roles": "Staff role"
       }
+    },
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "viewStore": "View store",
+    "groups": {
+      "overview": "Overview",
+      "sales": "Sales",
+      "catalog": "Catalog",
+      "content": "Content",
+      "system": "System"
     }
   },
   "notFound": {

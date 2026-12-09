@@ -404,7 +404,20 @@
       "noOrders": "এখনও কোনো অর্ডার নেই।",
       "noActivity": "এখনও কিছু নেই।",
       "changed": "{from} থেকে {to} হয়েছে",
-      "placed": "দেওয়া হয়েছে"
+      "placed": "দেওয়া হয়েছে",
+      "subtitle": "গত ১৪ দিন, বাংলাদেশ সময়",
+      "allOrders": "সব অর্ডার",
+      "newProduct": "নতুন পণ্য",
+      "totalOrders": "মোট অর্ডার",
+      "viewAll": "সব দেখুন",
+      "chartTitle": "বিক্রি, গত ১৪ দিন",
+      "chartSummary": "অর্ডার: {orders} · বিক্রি: {total}",
+      "chartOrders": "অর্ডার: {count}",
+      "chartEmpty": "গত ১৪ দিনে এখনও কোনো বিক্রি নেই।",
+      "chartLabel": "গত ১৪ দিনের দৈনিক বিক্রি",
+      "topTitle": "সেরা পণ্য, ৩০ দিন",
+      "topUnits": "{count}টি বিক্রি",
+      "noTop": "এখনও কোনো বিক্রি নেই।"
     },
     "pages": {
       "title": "পাতা",
@@ -587,6 +600,16 @@
         "review": "রিভিউ",
         "staff_roles": "কর্মীর ভূমিকা"
       }
+    },
+    "menu": "মেনু",
+    "closeMenu": "মেনু বন্ধ করুন",
+    "viewStore": "স্টোর দেখুন",
+    "groups": {
+      "overview": "সারসংক্ষেপ",
+      "sales": "বিক্রি",
+      "catalog": "ক্যাটালগ",
+      "content": "কনটেন্ট",
+      "system": "সিস্টেম"
     }
   },
   "notFound": {

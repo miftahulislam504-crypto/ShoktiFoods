@@ -1,0 +1,83 @@
+/* Admin panel look: icon chips and the dark hero card on the stat cards, the sales chart, top-product meters,
+   the activity timeline and table rows. Colours come from the palette; motion follows the storefront rules. */
+@layer components {
+  .admin-chip {
+    display: inline-flex; height: 2.75rem; width: 2.75rem; flex: none; align-items: center; justify-content: center;
+    border-radius: 14px; border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow: var(--sf-hi), 0 6px 14px -8px rgb(23 62 43 / 0.45);
+    transition: transform 320ms var(--ease-spring);
+  }
+  .admin-chip[data-size="sm"] { height: 2.25rem; width: 2.25rem; border-radius: 12px; }
+  .admin-chip[data-shape="round"] { border-radius: 9999px; }
+  .admin-chip[data-tone="green"] { color: var(--color-primary); background: linear-gradient(145deg, #fff, var(--color-sage)); }
+  .admin-chip[data-tone="leaf"] { color: var(--color-success); background: linear-gradient(145deg, #fff, rgb(63 138 91 / 0.22)); }
+  .admin-chip[data-tone="gold"] { color: color-mix(in srgb, var(--color-gold) 70%, var(--color-heading)); background: linear-gradient(145deg, #fff, rgb(184 138 46 / 0.25)); }
+  .admin-chip[data-tone="terracotta"] { color: var(--color-accent); background: linear-gradient(145deg, #fff, rgb(184 78 39 / 0.18)); }
+  .admin-chip[data-tone="onDark"] { color: #fff; background: rgb(255 255 255 / 0.16); border-color: rgb(255 255 255 / 0.28); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
+  @media (hover: hover) { .sf-lift:hover .admin-chip { transform: rotate(-6deg) scale(1.1); } }
+
+  /* The first stat card: deep green glass with a gloss and a soft glow, so today's sales is what the eye lands on. */
+  .admin-featured {
+    border-radius: var(--radius-card); color: #fff;
+    background:
+      radial-gradient(70% 120% at 100% 0%, rgb(63 138 91 / 0.55), transparent 70%),
+      linear-gradient(150deg, var(--color-primary), var(--color-primary-dark));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 28px -14px rgb(23 62 43 / 0.7);
+  }
+
+  /* Sales chart: dashed grid, rounded bars, a gold peak, and a dark tooltip on hover or tap. */
+  .admin-chart { position: relative; height: 14rem; padding-left: 2.75rem; }
+  @media (min-width: 1280px) { .admin-chart { height: 21rem; } }
+  .admin-grid { position: absolute; inset: 0 0 2.5rem 0; }
+  .admin-grid-line { position: absolute; left: 2.75rem; right: 0; height: 0; border-top: 1px dashed var(--color-line); }
+  .admin-grid-line > span { position: absolute; left: -2.75rem; top: -0.55rem; width: 2.4rem; text-align: right; font-size: 11px; color: var(--color-muted); }
+  .admin-bars { position: absolute; inset: 0 0 0 2.75rem; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .admin-bar { position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; border-radius: 8px; }
+  .admin-bar-track { display: flex; flex: 1; align-items: flex-end; justify-content: center; }
+  .admin-bar-fill {
+    position: relative; width: min(100%, 1.6rem); height: var(--h); min-height: 4px; border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(180deg, var(--color-leaf), var(--color-primary));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45); transform-origin: bottom; transition: filter 200ms;
+  }
+  .admin-bar[data-peak] .admin-bar-fill { background: linear-gradient(180deg, var(--color-gold), var(--color-accent)); }
+  .admin-bar[data-empty] .admin-bar-fill { background: var(--color-sage); box-shadow: none; }
+  .admin-bar:hover .admin-bar-fill, .admin-bar:focus .admin-bar-fill { filter: brightness(1.12) saturate(1.15); }
+  .admin-bar-day { display: flex; height: 2.5rem; flex-direction: column; align-items: center; padding-top: 6px; font-size: 11px; line-height: 1.15; color: var(--color-muted); white-space: nowrap; }
+  .admin-tip {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 5; display: flex; flex-direction: column; gap: 1px;
+    padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.3; color: #fff; white-space: nowrap; pointer-events: none;
+    background: var(--color-heading); box-shadow: 0 10px 24px -10px rgb(23 62 43 / 0.6);
+    opacity: 0; transform: translate(-50%, 4px); transition: opacity 180ms, transform 240ms var(--ease-out);
+  }
+  .admin-bar[data-align="start"] .admin-tip { left: 0; transform: translate(0, 4px); }
+  .admin-bar[data-align="end"] .admin-tip { left: auto; right: 0; transform: translate(0, 4px); }
+  .admin-bar:hover .admin-tip, .admin-bar:focus .admin-tip { opacity: 1; transform: translate(-50%, 0); }
+  .admin-bar[data-align]:hover .admin-tip, .admin-bar[data-align]:focus .admin-tip { transform: translate(0, 0); }
+
+  /* Top products: rank badge and a thin meter that fills toward the best seller. */
+  .admin-rank { display: inline-flex; height: 1.75rem; width: 1.75rem; flex: none; align-items: center; justify-content: center; border-radius: 9999px; font-size: 13px; font-weight: 600; color: var(--color-primary); background: var(--color-soft); }
+  .admin-rank[data-first] { color: #fff; background: linear-gradient(145deg, var(--color-gold), var(--color-accent)); }
+  .admin-meter { display: block; height: 6px; overflow: hidden; border-radius: 9999px; background: var(--color-sage); }
+  .admin-meter > span { display: block; height: 100%; border-radius: inherit; transform-origin: left; background: linear-gradient(90deg, var(--color-primary), var(--color-leaf)); }
+
+  /* Activity: a dot and a thin line down the left. */
+  .admin-timeline > li { position: relative; padding-left: 1.5rem; }
+  .admin-timeline > li::before { content: ""; position: absolute; left: 0.15rem; top: 0.75rem; width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: var(--color-leaf); box-shadow: 0 0 0 3px rgb(63 138 91 / 0.18); }
+  .admin-timeline > li::after { content: ""; position: absolute; left: 0.4rem; top: 1.55rem; bottom: -0.75rem; width: 2px; background: var(--color-line); }
+  .admin-timeline > li:last-child::after { display: none; }
+
+  /* Rows: tables and lists tint softly under the pointer. */
+  .admin-table tbody tr { transition: background-color 200ms; }
+  .admin-table tbody tr:hover { background: rgb(234 243 232 / 0.6); }
+  .admin-row { transition: background-color 200ms, transform 300ms var(--ease-out); }
+  @media (hover: hover) { .admin-row:hover { background: rgb(234 243 232 / 0.6); transform: translateX(3px); } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bar-up { from { transform: scaleY(0); } }
+  @keyframes meter-fill { from { transform: scaleX(0); } }
+  .admin-bar-fill { animation: bar-up 750ms var(--ease-out) calc(var(--i) * 45ms) both; }
+  .admin-meter > span { animation: meter-fill 800ms var(--ease-out) 250ms both; }
+}
+
+@media print { .sf-ambient::before, .sf-ambient::after { display: none; } }

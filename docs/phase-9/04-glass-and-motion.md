@@ -27,3 +27,22 @@ motion were added, in CSS, with no new libraries.
 
 Make the glow stronger or softer in `glass.css` (`.sf-ambient::before/::after` alpha values), the shine in
 `--sf-sheen` (tokens.css), and speed in `motion.css` (the `animation` durations).
+
+## Admin panel (Phase 9c)
+
+The admin panel got the same glass look plus a new frame and dashboard, modelled on the owner's reference screenshot.
+
+- **Frame** (`AdminShell.tsx`, `AdminNav.tsx`, `app/admin/layout.tsx`): a frosted side bar on large screens with the menu in
+  groups (Overview, Sales, Catalog, Content, System); on a phone a slim top bar and a slide-in menu. The current section is a
+  glossy green pill. Both are hidden when printing, so the order print page is unchanged. The language switch and sign out
+  stay on the Settings page (`home-redesign.test.ts` still guards that).
+- **Dashboard** (`app/admin/page.tsx`, `components/admin/dashboard/`): ten figure cards (today's sales is the dark hero card;
+  cards that need a person turn terracotta), a 14-day sales chart, top products of the last 30 days, latest orders with a
+  coloured status pill, and a recent-activity timeline.
+- **Data** (`features/admin/dashboard.ts`, `dashboard-charts.ts`): the chart and the top list are read with two plain queries
+  (no new migration) and counted in Bangladesh time, leaving out cancelled and returned orders, the same rule as
+  `admin_dashboard_stats`. If either query fails the rest of the dashboard still opens. Pure helpers are covered by
+  `tests/admin-dashboard-charts.test.ts`.
+- **Shared pieces** (`components/admin/ui.tsx`, `styles.ts`): `Panel`, `TableWrap`, `Tag`, buttons and a new `StatusPill` use
+  the glass card, so every other admin page picked up the new look without being touched.
+- **Styles**: `src/styles/admin.css` (icon chips, hero card, chart, meters, timeline, row hover).
