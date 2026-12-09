@@ -4,12 +4,12 @@ type Variant = "primary" | "outline" | "soft";
 
 const base =
   "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border px-5 text-base font-medium " +
-  "transition duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
+  "transition duration-300 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "border-primary bg-primary text-white shadow-sm hover:bg-primary-dark hover:shadow-card",
-  outline: "border-primary bg-white text-primary hover:bg-soft",
-  soft: "border-transparent bg-soft text-primary hover:bg-sage",
+  primary: "sf-gloss border-primary bg-primary text-white hover:bg-primary-dark",
+  outline: "border-primary bg-white/70 text-primary shadow-card backdrop-blur-sm hover:bg-soft",
+  soft: "sf-soft-btn border-transparent bg-soft text-primary hover:bg-sage",
 };
 
 export function Button({

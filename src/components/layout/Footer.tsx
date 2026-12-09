@@ -27,7 +27,7 @@ export async function Footer({ hasAbout, contact }: FooterProps) {
   const year = toLocaleDigits(String(new Date().getFullYear()), locale);
 
   return (
-    <footer data-on-dark className="mt-16 bg-primary-dark text-white/80">
+    <footer data-on-dark className="sf-footer mt-16 bg-primary-dark text-white/80">
       <div className="sf-container grid grid-cols-2 gap-x-6 gap-y-9 pb-10 pt-12 text-[14px] sm:gap-x-8 sm:text-[15px] lg:grid-cols-[1.5fr_1fr_1.4fr] lg:pt-16">
         <section className="col-span-2 lg:col-span-1">
           <span className="inline-flex rounded-2xl bg-white px-4 py-2.5 shadow-card">

@@ -18,7 +18,7 @@ export function FilterSheet({ children }: { children: ReactNode }) {
       </button>
       <dialog ref={dialog} data-sheet="bottom" aria-label={t("filterTitle")}
         onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}
-        className="m-0 mt-auto max-h-[88vh] w-full max-w-none overflow-y-auto rounded-t-panel bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift backdrop:bg-heading/40 backdrop:backdrop-blur-[2px]">
+        className="m-0 mt-auto max-h-[88vh] w-full max-w-none overflow-y-auto sf-sheet rounded-t-panel bg-white/80 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop:bg-heading/40 backdrop:backdrop-blur-sm">
         <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-heading">{t("filterTitle")}</h2>

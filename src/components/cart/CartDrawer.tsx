@@ -80,7 +80,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
       <div aria-hidden="true" onClick={close}
         className={`absolute inset-0 bg-heading/40 backdrop-blur-sm transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`} />
       <div ref={panel}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col bg-white/95 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${shown ? "translate-x-0" : "translate-x-full"}`}>
+        className={`absolute inset-y-0 right-0 sf-sheet flex w-full max-w-[420px] flex-col border-l border-white/70 bg-white/80 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${shown ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-line/70 px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
           <h2 className="text-lg font-semibold text-heading">
             {t("drawerTitle")}{cart && cart.count > 0 ? <span className="ml-2 text-sm font-medium text-muted">({formatNumber(cart.count, locale)})</span> : null}
@@ -104,7 +104,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
               <Link href="/shop" onClick={close} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-control border border-primary px-6 font-medium text-primary transition active:scale-[0.97] hover:bg-soft">{t("continue")}</Link>
             </div>
           ) : (
-            <ul className="divide-y divide-line/70">
+            <ul className="sf-stagger divide-y divide-line/70">
               {cart.lines.map((line) => <DrawerLineRow key={line.variantId} line={line} onChange={change} onNavigate={close} />)}
             </ul>
           )}

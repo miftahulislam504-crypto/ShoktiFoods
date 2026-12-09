@@ -22,7 +22,7 @@ export function CategoryTile({ category }: { category: CategoryCard }) {
               sizes={wide ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
               className="block h-auto w-full" />
             <span style={labelStyle(labelBox, wide)}
-              className="absolute flex items-center justify-center bg-soft text-center font-semibold leading-tight text-heading transition-colors group-hover:bg-primary group-hover:text-white">
+              className="absolute flex items-center justify-center bg-soft/80 text-center backdrop-blur-md font-semibold leading-tight text-heading transition-colors group-hover:bg-primary group-hover:text-white">
               {name}
             </span>
           </>

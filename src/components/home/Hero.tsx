@@ -14,7 +14,7 @@ export async function Hero({ banners }: { banners: Banner[] }) {
     <section aria-labelledby="hero-title" className="sf-container pt-3 lg:pt-6">
       <div className="sf-hero grid gap-4 overflow-hidden rounded-panel border border-line p-4 sm:p-6 lg:gap-6 lg:p-8">
         <div>
-          <p className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+          <p className="sf-pill text-sm font-medium text-primary">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
             {t("heroEyebrow")}
           </p>
