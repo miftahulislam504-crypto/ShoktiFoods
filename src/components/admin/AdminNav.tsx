@@ -2,33 +2,52 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AdminIcon, type AdminIconName } from "./AdminIcons";
 
 export interface NavItem {
   href: string;
   label: string;
+  icon: AdminIconName;
 }
 
-/** Section links. Scrolls sideways on a phone; the current section is marked for screen readers too. */
-export function AdminNav({ items, label }: { items: NavItem[]; label: string }) {
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+/**
+ * The admin menu, grouped (Overview, Sales, Catalog, Content, System). Used in the side bar on large screens and in the
+ * slide-in menu on phones. The current section is a glossy green pill and is marked for screen readers too.
+ */
+export function AdminNavList({ groups, label }: { groups: NavGroup[]; label: string }) {
   const pathname = usePathname();
-  const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname === href || pathname.startsWith(`${href}/`));
   return (
-    <nav aria-label={label} className="border-b border-line print:hidden">
-      <ul className="mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-3 lg:px-6">
-        {items.map((item) => (
-          <li key={item.href} className="shrink-0">
-            <Link
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center border-b-2 px-3 text-[15px] font-medium ${
-                isActive(item.href) ? "border-primary text-primary" : "border-transparent text-body hover:text-heading"
-              }`}
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <nav aria-label={label}>
+      {groups.map((group) => (
+        <div key={group.label} className="mb-5 last:mb-0">
+          <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{group.label}</p>
+          <ul className="space-y-0.5">
+            {group.items.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`group flex min-h-11 items-center gap-3 rounded-control px-3 text-[15px] font-medium transition duration-300 ease-out ${
+                      active ? "sf-gloss bg-primary text-white" : "text-body hover:bg-white/80 hover:text-primary hover:shadow-card"
+                    }`}
+                  >
+                    <AdminIcon name={item.icon} className={`h-5 w-5 shrink-0 transition-transform duration-300 ${active ? "" : "group-hover:scale-110"}`} />
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }

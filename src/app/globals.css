@@ -1,8 +1,9 @@
 /* ShoktiFoods styles. The rules live in small files under src/styles so each stays easy to read:
-   tokens (palette, radius, shadow), base (page defaults), surfaces (card, glass, shine), glass (page glow, hero, sheets), motion (animation). */
+   tokens (palette, radius, shadow), base (page defaults), surfaces (card, glass, shine), glass (page glow, hero, sheets), admin (dashboard widgets), motion (animation). */
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 @import "../styles/surfaces.css";
 @import "../styles/glass.css";
+@import "../styles/admin.css";
 @import "../styles/motion.css";

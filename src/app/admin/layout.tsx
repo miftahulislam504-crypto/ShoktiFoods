@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
-import { AdminNav, type NavItem } from "@/components/admin/AdminNav";
+import type { NavGroup } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { adminT } from "@/features/admin/lang";
 import { canViewAudit, canManageStaff } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/session";
@@ -20,27 +21,52 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const { t, locale } = await adminT("admin");
   const messages = (await import(`@/messages/${locale}.json`)).default;
 
-  const items: NavItem[] = [
-    { href: "/admin", label: t("nav.dashboard") },
-    { href: "/admin/orders", label: t("nav.orders") },
-    { href: "/admin/products", label: t("nav.products") },
-    { href: "/admin/categories", label: t("nav.categories") },
-    { href: "/admin/inventory", label: t("nav.inventory") },
-    { href: "/admin/pages", label: t("nav.pages") },
-    { href: "/admin/banners", label: t("nav.banners") },
-    { href: "/admin/settings", label: t("nav.settings") },
-    { href: "/admin/reviews", label: t("nav.reviews") },
-    { href: "/admin/customers", label: t("nav.customers") },
-    ...(canManageStaff(role) ? [{ href: "/admin/staff", label: t("nav.staff") }] : []),
-    ...(canViewAudit(role) ? [{ href: "/admin/audit", label: t("nav.audit") }] : []),
+  const groups: NavGroup[] = [
+    { label: t("groups.overview"), items: [{ href: "/admin", label: t("nav.dashboard"), icon: "dashboard" }] },
+    {
+      label: t("groups.sales"),
+      items: [
+        { href: "/admin/orders", label: t("nav.orders"), icon: "orders" },
+        { href: "/admin/customers", label: t("nav.customers"), icon: "customers" },
+        { href: "/admin/reviews", label: t("nav.reviews"), icon: "reviews" },
+      ],
+    },
+    {
+      label: t("groups.catalog"),
+      items: [
+        { href: "/admin/products", label: t("nav.products"), icon: "products" },
+        { href: "/admin/categories", label: t("nav.categories"), icon: "categories" },
+        { href: "/admin/inventory", label: t("nav.inventory"), icon: "inventory" },
+      ],
+    },
+    {
+      label: t("groups.content"),
+      items: [
+        { href: "/admin/banners", label: t("nav.banners"), icon: "banners" },
+        { href: "/admin/pages", label: t("nav.pages"), icon: "pages" },
+      ],
+    },
+    {
+      label: t("groups.system"),
+      items: [
+        { href: "/admin/settings", label: t("nav.settings"), icon: "settings" },
+        ...(canManageStaff(role) ? [{ href: "/admin/staff", label: t("nav.staff"), icon: "staff" as const }] : []),
+        ...(canViewAudit(role) ? [{ href: "/admin/audit", label: t("nav.audit"), icon: "audit" as const }] : []),
+      ],
+    },
   ];
 
   return (
     <html lang={locale} className={fontVariables}>
-      <body className="bg-white font-sans text-body antialiased">
-        <AdminNav items={items} label={t("navLabel")} />
+      <body className="bg-page sf-ambient font-sans text-body antialiased">
         <NextIntlClientProvider locale={locale} messages={{ admin: messages.admin, common: messages.common }}>
-          <main className="mx-auto max-w-[1200px] px-5 py-8 lg:px-8">{children}</main>
+          <AdminShell
+            groups={groups}
+            roleLabel={t(`roles.${role}`)}
+            labels={{ menu: t("menu"), close: t("closeMenu"), navLabel: t("navLabel"), viewStore: t("viewStore"), settings: t("nav.settings") }}
+          >
+            {children}
+          </AdminShell>
         </NextIntlClientProvider>
       </body>
     </html>
